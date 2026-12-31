@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block title %}{% translate "Goals" %} | StudyMate{% endblock %}
+{% block title %}{% translate "My courses" %} | StudyMate{% endblock %}
 {% block content %}
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h1 class="h3 mb-0">{% translate "Your goals" %}</h1>
-    <a class="btn btn-primary" href="{% url 'goals:start' %}">{% translate "New goal" %}</a>
+    <h1 class="h3 mb-0">{% translate "Your courses" %}</h1>
+    <a class="btn btn-primary" href="{% url 'dashboard:home' %}#ask-text">{% translate "New course" %}</a>
   </div>
   {% include "goals/_load_warning.html" %}
   <nav class="mb-3" aria-label="{% translate 'Filter by status' %}">

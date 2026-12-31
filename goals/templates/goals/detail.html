@@ -10,7 +10,16 @@
       <p>{% include "goals/_status.html" %}</p>
       {% include "goals/_progress.html" %}
       {% if goal.description %}<p class="text-break-lines">{{ goal.description }}</p>{% endif %}
-      <dl class="row">
+      {% if next_topic %}
+        <p><a class="btn btn-primary btn-lg" href="{% url 'tutor:notes' goal.pk next_topic.pk %}">▶ {% if goal.done_count %}{% translate "Go on" %}{% else %}{% translate "Start" %}{% endif %}: {{ next_topic.title }}</a></p>
+      {% endif %}
+      {% if goal.topic_count %}
+        <p class="mb-2">{% blocktranslate with minutes=goal.daily_minutes date=goal.target_date|date:"j F Y" %}With {{ minutes }} minutes on each study day you finish around {{ date }}.{% endblocktranslate %} <a href="{% url 'planner:timetable' %}">{% translate "Full timetable" %}</a></p>
+      {% endif %}
+      {% if goal.ai_course %}<p class="small text-body-secondary">{% translate "The topic list was made by AI. For an exam, compare it with the official syllabus." %}</p>{% endif %}
+      <details class="mb-3">
+      <summary class="small text-body-secondary">{% translate "Details and settings" %}</summary>
+      <dl class="row mt-2">
         <dt class="col-sm-4">{% translate "Subject" %}</dt><dd class="col-sm-8">{{ goal.subject }}</dd>
         <dt class="col-sm-4">{% translate "Level" %}</dt><dd class="col-sm-8">{{ goal.get_level_display }}</dd>
         <dt class="col-sm-4">{% translate "Start date" %}</dt><dd class="col-sm-8">{{ goal.start_date|date:"j F Y" }}</dd>
@@ -34,6 +43,7 @@
         </form>
         <a class="btn btn-outline-danger" href="{% url 'goals:delete' goal.pk %}">{% translate "Delete" %}</a>
       </div>
+      </details>
     </div>
   </div>
   {% include "goals/_topics.html" %}

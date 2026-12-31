@@ -18,6 +18,7 @@ class RegistrationViewTests(AccountTestMixin, TestCase):
             "email": "Asha@Example.com",
             "password1": PASSWORD,
             "password2": PASSWORD,
+            "is_adult": "on",
             **changes,
         }
 
@@ -27,6 +28,7 @@ class RegistrationViewTests(AccountTestMixin, TestCase):
         user = User.objects.get()
         self.assertEqual(user.email, "asha@example.com")
         self.assertFalse(user.is_email_verified)
+        self.assertIsNotNone(user.adult_confirmed_at)
 
         path = self.emailed_path()
         self.assertContains(self.client.get(path), "Verify my email")
@@ -45,6 +47,7 @@ class RegistrationViewTests(AccountTestMixin, TestCase):
             "password1": self.data(password1="12345678", password2="12345678"),
             "email": self.data(email="not-an-email"),
             "first_name": self.data(first_name=""),
+            "is_adult": self.data(is_adult=""),
         }
         for field, data in cases.items():
             with self.subTest(field=field):

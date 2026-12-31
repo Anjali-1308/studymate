@@ -2,18 +2,21 @@
 <section class="mt-4" aria-labelledby="topics-heading">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <h2 class="h4 mb-0" id="topics-heading">{% translate "Topics" %}</h2>
-    <div class="d-flex flex-wrap gap-2">
-      <a class="btn btn-primary btn-sm" href="{% url 'goals:topic_add' goal.pk %}">{% translate "Add a topic" %}</a>
+    <details>
+      <summary class="small text-body-secondary">{% translate "Change the topics" %}</summary>
+      <div class="d-flex flex-wrap gap-2 mt-2">
+      <a class="btn btn-outline-primary btn-sm" href="{% url 'goals:topic_add' goal.pk %}">{% translate "Add a topic" %}</a>
       <a class="btn btn-outline-primary btn-sm" href="{% url 'goals:topic_bulk_add' goal.pk %}">{% translate "Add many topics" %}</a>
       <a class="btn btn-outline-primary btn-sm" href="{% url 'goals:start' %}?goal={{ goal.pk }}">{% translate "Find a ready syllabus" %}</a>
-    </div>
+      </div>
+    </details>
   </div>
   {% if topics %}
     <ol class="list-group list-group-numbered">
       {% for topic in topics %}
         <li class="list-group-item d-flex gap-2">
           <div class="flex-grow-1">
-            <div class="fw-semibold text-break"><a href="{% url 'learning_studio:topic' goal.pk topic.pk %}">{{ topic.title }}</a></div>
+            <div class="fw-semibold text-break"><a href="{% url 'tutor:notes' goal.pk topic.pk %}">{{ topic.title }}</a></div>
             <div class="small text-body-secondary mb-2">
               <span class="badge {% if topic.status == 'completed' %}text-bg-success{% elif topic.status == 'in_progress' %}text-bg-primary{% else %}text-bg-secondary{% endif %}">{{ topic.get_status_display }}</span>
               {% blocktranslate with minutes=topic.estimated_minutes %}{{ minutes }} minutes{% endblocktranslate %} ·
@@ -23,9 +26,12 @@
               {% endif %}
             </div>
             {% if topic.description %}<p class="text-break-lines">{{ topic.description }}</p>{% endif %}
-            <form class="mb-2" method="post" action="{% url 'planner:study_now' goal.pk topic.pk %}">
+            <a class="btn btn-primary btn-sm mb-2" href="{% url 'tutor:notes' goal.pk topic.pk %}">{% translate "Read or listen" %}</a>
+            <details>
+            <summary class="small text-body-secondary">{% translate "More" %}</summary>
+            <form class="my-2" method="post" action="{% url 'planner:study_now' goal.pk topic.pk %}">
               {% csrf_token %}
-              <button class="btn btn-primary btn-sm" type="submit">{% if topic.status == "completed" %}{% translate "Study again" %}{% else %}{% translate "Study now" %}{% endif %}</button>
+              <button class="btn btn-outline-primary btn-sm" type="submit">{% if topic.status == "completed" %}{% translate "Study again" %}{% else %}{% translate "Study now" %}{% endif %}</button>
             </form>
             <form class="d-flex flex-wrap gap-2" method="post" action="{% url 'goals:topic_action' goal.pk topic.pk %}">
               {% csrf_token %}
@@ -41,6 +47,7 @@
               <button class="btn btn-outline-secondary btn-sm" type="submit" name="action" value="down" aria-label="{% translate 'Move down' %}" {% if forloop.last %}disabled{% endif %}>↓</button>
               <a class="btn btn-outline-secondary btn-sm" href="{% url 'goals:topic_edit' goal.pk topic.pk %}">{% translate "Edit" %}</a>
             </form>
+            </details>
           </div>
         </li>
       {% endfor %}

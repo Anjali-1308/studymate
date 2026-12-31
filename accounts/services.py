@@ -38,7 +38,10 @@ logger = logging.getLogger(__name__)
 
 
 def register_user(*, email, password, first_name, last_name="", ip=""):
-    """Create an unverified account and email a verification link."""
+    """Create an unverified account and email a verification link.
+
+    The form and the API have already asked whether the person is 18 or older.
+    """
     email = normalize_email(email)
     if not _may_send_email(email, ip):
         return
@@ -48,7 +51,11 @@ def register_user(*, email, password, first_name, last_name="", ip=""):
         try:
             with transaction.atomic():
                 user = User.objects.create_user(
-                    email=email, password=password, first_name=first_name, last_name=last_name
+                    email=email,
+                    password=password,
+                    first_name=first_name,
+                    last_name=last_name,
+                    adult_confirmed_at=timezone.now(),
                 )
                 create_profile(user, language=get_language())
         except IntegrityError:
@@ -65,6 +72,7 @@ def register_user(*, email, password, first_name, last_name="", ip=""):
             # Nobody has proved ownership yet, so the newest registration wins.
             user.first_name = first_name
             user.last_name = last_name
+            user.adult_confirmed_at = timezone.now()
             user.set_password(password)
             user.save()
 

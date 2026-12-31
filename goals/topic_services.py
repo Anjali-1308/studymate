@@ -53,6 +53,18 @@ def add_many(user, goal_id, titles, *, estimated_minutes):
 
 
 @transaction.atomic
+def add_prepared(user, goal_id, items):
+    """Add complete topics to a new goal, in order."""
+    goal = _locked_goal(user, goal_id)
+    _check_room(goal, len(items))
+    first = _next_sequence(goal)
+    LearningTopic.objects.bulk_create(
+        LearningTopic(goal=goal, sequence=first + index, **_editable(item))
+        for index, item in enumerate(items)
+    )
+
+
+@transaction.atomic
 def update_topic(user, goal_id, topic_id, data):
     _locked_goal(user, goal_id)
     topic = topic_for_user(user, goal_id, topic_id)

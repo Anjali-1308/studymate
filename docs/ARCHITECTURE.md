@@ -46,7 +46,14 @@
 - `tests/test_security.py` calls every address without a login. A new address fails this test until it asks for a login or is added to the list of public ones.
 - The API allows 300 requests a minute for each user.
 - `tests/test_speed.py` checks that lists need the same number of queries for more data.
-- AI-written syllabi are postponed. The Gemini API terms exclude services that people under 18 are likely to use.
+- StudyMate is for people of 18 or older, because the Gemini API terms exclude services that younger people are likely to use. Registration asks for it, and school lists are not offered.
+- `tutor` makes a course from one name. A published syllabus with that name comes first, then a saved AI course, then a new one.
+- Only `tutor/ai.py` knows Gemini. Everything it returns passes the checks in `tutor/content.py` and is shown as escaped text.
+- AI courses and notes are saved without the user and used for everybody. Questions and their answers are private, like `UserNote`.
+- AI texts are always marked as unchecked. How often a topic was asked in past exams is never taken from the AI; it needs counted question papers.
+- Opening a notes page changes nothing. The page itself then sends the form that asks for the notes.
+- Finishing a topic marks today's session as done and makes the timetable again.
+- `tutor` has pages but no API yet.
 - `SyllabusRequest` counts searches without a result. It stores no user.
 - Profile pictures are private and served only by a view to their owner. Nginx must not serve the `media` folder publicly.
 
@@ -58,4 +65,4 @@
 - Every private view and endpoint has a test with two users.
 - Datetimes are stored in UTC and shown in the user's timezone.
 - MySQL has no conditional unique constraints, so duplicates are prevented with plain unique keys.
-- Apps depend on each other in one direction: accounts, syllabus, goals, progress, gamification, planner, learning_studio, notifications, dashboard. Each one imports only from those before it.
+- Apps depend on each other in one direction: accounts, syllabus, goals, progress, gamification, planner, learning_studio, tutor, notifications, dashboard. Each one imports only from those before it.

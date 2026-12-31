@@ -489,3 +489,12 @@ english: vocabulary grammar comprehension technical
 ]
 
 TEMPLATES += read_library(SUBJECTS, TOPICS)
+
+# StudyMate is for adults, because of the terms of the AI provider. The school files stay, since
+# entrance exams share their topics, but children's lists are not offered.
+FOR_CHILDREN = {"navodaya-class-6-entrance-jnvst"}
+TEMPLATES = [
+    template
+    for template in TEMPLATES
+    if template["category"] != Category.SCHOOL and template["slug"] not in FOR_CHILDREN
+]

@@ -30,9 +30,9 @@ class UserAdmin(DjangoUserAdmin):
     ordering = ("email",)
     list_display = ("email", "first_name", "last_name", "email_verified_at", "is_staff")
     search_fields = ("email", "first_name", "last_name")
-    readonly_fields = ("last_login", "date_joined", "updated_at")
+    readonly_fields = ("last_login", "date_joined", "updated_at", "adult_confirmed_at")
     fieldsets = (
-        (None, {"fields": ("email", "password", "email_verified_at")}),
+        (None, {"fields": ("email", "password", "email_verified_at", "adult_confirmed_at")}),
         (_("Personal info"), {"fields": ("first_name", "last_name")}),
         (
             _("Permissions"),

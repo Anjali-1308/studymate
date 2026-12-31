@@ -179,7 +179,7 @@ class TopicPageTests(SyllabusTestMixin, TestCase):
         self.assertNotContains(response, "SSC CGL Tier 1")
         response = self.client.get(f"/goals/start/?category=government&goal={self.goal.pk}")
         self.assertContains(response, "SSC CGL Tier 1")
-        self.assertContains(response, f"category=school&amp;goal={self.goal.pk}")
+        self.assertContains(response, f"category=government&amp;goal={self.goal.pk}")
         self.assertNotContains(response, "Python for beginners")
 
     def test_suggested_dates_are_valid(self):

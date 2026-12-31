@@ -1,0 +1,8 @@
+{% load lesson_text %}
+{% for section in sections %}
+  <section class="my-4{% if section.kind == 'key_points' %} card card-body bg-primary-subtle border-0{% elif section.kind == 'example' %} card card-body bg-body{% endif %}">
+    {% if section.title %}<h3 class="h5" data-read>{{ section.title }}</h3>{% endif %}
+    {% if section.body %}<div data-read>{{ section.body|lesson_text }}</div>{% endif %}
+    {% if section.code %}<pre class="code-block mb-0"><code>{{ section.code }}</code></pre>{% endif %}
+  </section>
+{% endfor %}

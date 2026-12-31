@@ -1,0 +1,12 @@
+{% load i18n %}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3" data-speaker="{{ target }}" hidden>
+  <button class="btn btn-primary btn-sm" type="button" data-speak="play" data-pause="⏸ {% translate 'Pause' %}" data-resume="▶ {% translate 'Go on' %}">🔊 {% translate "Listen" %}</button>
+  <button class="btn btn-outline-secondary btn-sm" type="button" data-speak="stop" disabled>{% translate "Stop" %}</button>
+  <label class="small" for="speed-{{ target }}">{% translate "Speed" %}</label>
+  <select class="form-select form-select-sm w-auto" id="speed-{{ target }}" data-speak="speed">
+    <option value="0.8">{% translate "Slow" %}</option>
+    <option value="1" selected>{% translate "Normal" %}</option>
+    <option value="1.3">{% translate "Fast" %}</option>
+  </select>
+  <span class="small text-body-secondary" role="status" data-speak="status" data-no-voice="{% translate 'This browser has no voice for this language. Try Google Chrome or Microsoft Edge.' %}"></span>
+</div>

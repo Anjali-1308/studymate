@@ -55,6 +55,8 @@ class User(AbstractUser):
     username = None
     email = models.EmailField(_("email address"), unique=True)
     email_verified_at = models.DateTimeField(_("email verified at"), null=True, blank=True)
+    # When the person said that they are 18 or older. The AI provider requires it.
+    adult_confirmed_at = models.DateTimeField(_("18 or older confirmed at"), null=True, blank=True)
     updated_at = models.DateTimeField(_("updated at"), auto_now=True)
 
     USERNAME_FIELD = "email"

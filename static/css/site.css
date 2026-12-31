@@ -1,3 +1,8 @@
+/* Also for elements with a display class, such as d-flex. */
+[hidden] {
+  display: none !important;
+}
+
 .narrow-card {
   max-width: 30rem;
 }
@@ -67,4 +72,23 @@
 .chart-box {
   height: 15rem;
   position: relative;
+}
+
+.ask-box {
+  background: linear-gradient(135deg, #3b2f8f, #6d28d9);
+  border-radius: 1.25rem;
+  color: #fff;
+}
+
+.ask-box .btn-danger,
+.input-group .btn-danger {
+  animation: listening 1.2s ease-in-out infinite;
+}
+
+@keyframes listening {
+  50% { opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-danger { animation: none !important; }
 }

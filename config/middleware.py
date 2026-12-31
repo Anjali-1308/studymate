@@ -18,7 +18,7 @@ CONTENT_SECURITY_POLICY = "; ".join(
         "frame-ancestors 'none'",
     ]
 )
-PERMISSIONS_POLICY = "camera=(), geolocation=(), microphone=(), payment=()"
+PERMISSIONS_POLICY = "camera=(), geolocation=(), microphone=(self), payment=()"
 
 
 class SecurityHeadersMiddleware:

@@ -15,7 +15,7 @@ from syllabus.services import record_missing_syllabus
 from . import selectors, services
 from .exceptions import GoalError
 from .forms import GoalForm
-from .models import LearningGoal
+from .models import LearningGoal, LearningTopic
 
 
 class GoalListView(LoginRequiredMixin, View):
@@ -105,12 +105,16 @@ class GoalCreateView(LoginRequiredMixin, View):
 
 class GoalDetailView(LoginRequiredMixin, View):
     def get(self, request, pk):
+        goal = selectors.goal_for_user(request.user, pk)
+        topics = list(selectors.topics_for_goal(request.user, pk))
+        done = LearningTopic.Status.COMPLETED
         return render(
             request,
             "goals/detail.html",
             {
-                "goal": selectors.goal_for_user(request.user, pk),
-                "topics": selectors.topics_for_goal(request.user, pk),
+                "goal": goal,
+                "topics": topics,
+                "next_topic": next((topic for topic in topics if topic.status != done), None),
                 "daily_load": selectors.daily_load(request.user),
             },
         )

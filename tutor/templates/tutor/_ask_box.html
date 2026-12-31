@@ -1,0 +1,20 @@
+{% load i18n static %}
+<section class="ask-box p-4 p-md-5 mb-4" aria-labelledby="ask-heading">
+  <h2 class="h3 mb-2" id="ask-heading">{% translate "What do you want to learn today?" %}</h2>
+  <p class="mb-3">{% translate "Write or say any subject, skill or exam. You get the topics, the notes and a timetable." %}</p>
+  <form class="row g-2" method="post" action="{% url 'tutor:start' %}" data-busy="ask-busy">
+    {% csrf_token %}
+    <div class="col-md">
+      <div class="input-group input-group-lg">
+        <label class="visually-hidden" for="ask-text">{% translate "Subject, skill or exam" %}</label>
+        <input class="form-control" id="ask-text" name="q" value="{{ ask_text }}" maxlength="150" autocomplete="off" required placeholder="{% translate 'For example: Python, SSC CGL, spoken English' %}">
+        {% include "tutor/_mic.html" with target="ask-text" %}
+      </div>
+    </div>
+    <div class="col-md-auto d-grid"><button class="btn btn-warning btn-lg fw-semibold" type="submit">{% translate "Make my course" %}</button></div>
+  </form>
+  <p class="small mt-2 mb-0" id="ask-text-status" role="status"></p>
+  <p class="mt-2 mb-0" id="ask-busy" role="status" hidden><span class="spinner-border spinner-border-sm" aria-hidden="true"></span> {% translate "Your course is being made. This can take up to a minute." %}</p>
+</section>
+<script src="{% static 'js/voice.js' %}" defer></script>
+<script src="{% static 'js/busy.js' %}" defer></script>

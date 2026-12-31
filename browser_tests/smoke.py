@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
-from django.test import Client
+from django.test import Client, override_settings
 from django.urls import reverse
 from django.utils import timezone
 from playwright.sync_api import sync_playwright
@@ -26,6 +26,7 @@ from planner.selectors import local_today
 from progress.services import record_activity
 from syllabus.models import SyllabusTemplate
 from syllabus.tests.library import load_small_library
+from tutor.tests.base import save_note
 
 SIZES = {"phone": (360, 740), "computer": (1280, 900)}
 SCREENSHOTS = Path("browser-screenshots")
@@ -45,6 +46,7 @@ WITHOUT_NAME = """() => [...document.querySelectorAll("input, select, textarea, 
   .map((item) => item.outerHTML.slice(0, 160)).join(" | ")"""
 
 
+@override_settings(GEMINI_API_KEY="not-a-real-key")
 class BrowserTests(StaticLiveServerTestCase):
     def setUp(self):
         load_small_library()
@@ -74,6 +76,9 @@ class BrowserTests(StaticLiveServerTestCase):
         self.note = notes.create_note(
             self.learner, title="Loops", body="**for** and `while`\n- one\n- two", topic=self.topic
         )
+        for language in ("en", "hi"):
+            save_note(self.topic, language)
+            save_note(self.topic, language, style="easy")
         record_activity(self.learner, kind="session", event_key="session:0", minutes=30)
 
     def make_user(self, email, **extra):
@@ -105,6 +110,7 @@ class BrowserTests(StaticLiveServerTestCase):
             reverse("learning_studio:note", args=[self.note.pk]),
             reverse("learning_studio:note_add"),
             self.studio("topic"),
+            reverse("tutor:notes", args=[self.goal.pk, self.topic.pk]) + "?easy=1",
             self.studio("lesson", "lesson-1"),
             self.studio("lesson", "lesson-1", topic=self.goal.topics.last()),
             self.studio("quiz"),
@@ -186,6 +192,16 @@ class BrowserTests(StaticLiveServerTestCase):
             page.locator(".navbar-toggler").click()
             page.get_by_role("link", name="Timetable", exact=True).first.click()
             page.wait_for_url(f"**{reverse('planner:timetable')}")
+
+        with self.subTest("speaker"):
+            page.goto(base + reverse("tutor:notes", args=[self.goal.pk, self.topic.pk]))
+            page.get_by_role("button", name="Listen").wait_for()
+
+        with self.subTest("one name makes a course"):
+            page.goto(base + reverse("dashboard:home"))
+            page.locator("#ask-text").fill("sql")
+            page.get_by_role("button", name="Make my course").click()
+            page.get_by_role("heading", level=1, name="SQL").wait_for()
 
         with self.subTest("flashcard"):
             page.goto(base + self.studio("flashcards"))

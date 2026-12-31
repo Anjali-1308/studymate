@@ -42,6 +42,10 @@ msgstr "ज़रूरी तारीखें"
 msgid "This field is required."
 msgstr "यह जानकारी ज़रूरी है।"
 
+#: accounts/api/serializers.py accounts/forms.py
+msgid "StudyMate is only for people who are 18 or older."
+msgstr "StudyMate सिर्फ़ 18 साल या उससे बड़े लोगों के लिए है।"
+
 #: accounts/api/views.py
 msgid "Check your email to continue."
 msgstr "आगे बढ़ने के लिए अपना ईमेल देखें।"
@@ -59,7 +63,7 @@ msgid "Your password is changed. You can log in now."
 msgstr "आपका पासवर्ड बदल गया है। अब आप लॉग इन कर सकते हैं।"
 
 #: accounts/exceptions.py goals/exceptions.py learning_studio/exceptions.py
-#: learning_studio/practice_views.py planner/exceptions.py
+#: learning_studio/practice_views.py planner/exceptions.py tutor/exceptions.py
 msgid "Something went wrong. Please try again."
 msgstr "कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।"
 
@@ -106,6 +110,10 @@ msgstr "पासवर्ड"
 #: accounts/forms.py
 msgid "Confirm password"
 msgstr "पासवर्ड दोबारा लिखें"
+
+#: accounts/forms.py
+msgid "I am 18 years old or older"
+msgstr "मेरी उम्र 18 साल या उससे ज़्यादा है"
 
 #: accounts/forms.py
 msgid "Language"
@@ -159,6 +167,10 @@ msgstr "ईमेल पता"
 #: accounts/models.py
 msgid "email verified at"
 msgstr "ईमेल सत्यापन का समय"
+
+#: accounts/models.py
+msgid "18 or older confirmed at"
+msgstr "18+ की पुष्टि का समय"
 
 #: accounts/models.py
 msgid "updated at"
@@ -537,14 +549,21 @@ msgstr "यह टॉपिक प्रकाशित करें"
 msgid "Unpublish this topic"
 msgstr "यह टॉपिक हटाएँ"
 
-#: dashboard/templates/dashboard/home.html templates/base.html
+#: dashboard/templates/dashboard/home.html
 msgid "Dashboard"
 msgstr "डैशबोर्ड"
 
-#: dashboard/templates/dashboard/home.html goals/templates/goals/form.html
-#: goals/templates/goals/list.html planner/templates/planner/timetable.html
-msgid "New goal"
-msgstr "नया लक्ष्य"
+#: dashboard/templates/dashboard/home.html
+msgid "The AI teacher is not connected. Put GEMINI_API_KEY into the .env file and start the site again."
+msgstr "AI टीचर जुड़ा नहीं है। .env फ़ाइल में GEMINI_API_KEY डालें और साइट फिर से चालू करें।"
+
+#: dashboard/templates/dashboard/home.html
+msgid "Shall this computer show your daily study reminder?"
+msgstr "क्या यह कंप्यूटर आपको रोज़ पढ़ाई की याद दिलाए?"
+
+#: dashboard/templates/dashboard/home.html
+msgid "Yes, remind me"
+msgstr "हाँ, याद दिलाएँ"
 
 #: dashboard/templates/dashboard/home.html dashboard/templates/dashboard/progress.html
 msgid "Choose new times"
@@ -554,7 +573,7 @@ msgstr "नए समय चुनें"
 msgid "Today"
 msgstr "आज"
 
-#: dashboard/templates/dashboard/home.html
+#: dashboard/templates/dashboard/home.html goals/templates/goals/detail.html
 msgid "Full timetable"
 msgstr "पूरी समय-सारणी"
 
@@ -566,14 +585,13 @@ msgstr "आज कोई सेशन नहीं है।"
 msgid "Open the notes"
 msgstr "नोट्स खोलें"
 
-#: dashboard/templates/dashboard/home.html dashboard/templates/dashboard/progress.html
-#: goals/templates/goals/list.html planner/templates/planner/timetable.html
-msgid "Your goals"
-msgstr "आपके लक्ष्य"
+#: dashboard/templates/dashboard/home.html goals/templates/goals/list.html
+msgid "Your courses"
+msgstr "आपके कोर्स"
 
-#: dashboard/templates/dashboard/home.html planner/templates/planner/timetable.html
-msgid "You have no active goals. Create one to start learning."
-msgstr "आपका कोई सक्रिय लक्ष्य नहीं है। सीखना शुरू करने के लिए एक लक्ष्य बनाएँ।"
+#: dashboard/templates/dashboard/home.html
+msgid "You have no course yet. Write above what you want to learn."
+msgstr "अभी आपका कोई कोर्स नहीं है। ऊपर लिखें कि आप क्या सीखना चाहते हैं।"
 
 #: dashboard/templates/dashboard/home.html
 #, python-format
@@ -600,12 +618,12 @@ msgid "StudyMate: your personal learning and growth platform"
 msgstr "StudyMate: सीखने और आगे बढ़ने का आपका अपना प्लेटफ़ॉर्म"
 
 #: dashboard/templates/dashboard/landing.html
-msgid "Plan your learning and keep going"
-msgstr "अपनी पढ़ाई की योजना बनाएँ और आगे बढ़ते रहें"
+msgid "Say what you want to learn. We do the rest."
+msgstr "बस बताइए क्या सीखना है। बाक़ी हम करेंगे।"
 
 #: dashboard/templates/dashboard/landing.html
-msgid "StudyMate is your personal learning and growth platform."
-msgstr "StudyMate सीखने और आगे बढ़ने का आपका अपना प्लेटफ़ॉर्म है।"
+msgid "Topics, notes to read or listen to, a timetable and daily reminders, from just one name."
+msgstr "सिर्फ़ एक नाम से टॉपिक, पढ़ने या सुनने के लिए नोट्स, टाइमटेबल और रोज़ के रिमाइंडर।"
 
 #: dashboard/templates/dashboard/management.html
 msgid "Admin site"
@@ -734,7 +752,7 @@ msgstr "अंक"
 msgid "Study time"
 msgstr "पढ़ाई का समय"
 
-#: dashboard/templates/dashboard/progress.html goals/templates/goals/list.html templates/base.html
+#: dashboard/templates/dashboard/progress.html
 msgid "Goals"
 msgstr "लक्ष्य"
 
@@ -774,6 +792,10 @@ msgstr "हाल की क्विज़ के नतीजे, प्रत
 #: dashboard/templates/dashboard/progress.html
 msgid "You have not finished a quiz yet."
 msgstr "आपने अभी तक कोई क्विज़ पूरी नहीं की है।"
+
+#: dashboard/templates/dashboard/progress.html planner/templates/planner/timetable.html
+msgid "Your goals"
+msgstr "आपके लक्ष्य"
 
 #: dashboard/templates/dashboard/progress.html
 msgid "Badges"
@@ -969,6 +991,10 @@ msgstr "प्रगति"
 msgid "%(done)s of %(total)s topics done"
 msgstr "%(total)s में से %(done)s टॉपिक पूरे"
 
+#: goals/templates/goals/_topics.html
+msgid "Change the topics"
+msgstr "टॉपिक बदलें"
+
 #: goals/templates/goals/_topics.html goals/templates/goals/topic_form.html
 msgid "Add a topic"
 msgstr "टॉपिक जोड़ें"
@@ -985,6 +1011,14 @@ msgstr "तैयार सिलेबस खोजें"
 msgid "Study first:"
 msgstr "पहले पढ़ें:"
 
+#: goals/templates/goals/_topics.html
+msgid "Read or listen"
+msgstr "पढ़ें या सुनें"
+
+#: goals/templates/goals/_topics.html
+msgid "More"
+msgstr "और विकल्प"
+
 #: goals/templates/goals/_topics.html planner/templates/planner/_session.html
 msgid "Study again"
 msgstr "फिर से पढ़ें"
@@ -993,8 +1027,8 @@ msgstr "फिर से पढ़ें"
 msgid "Study now"
 msgstr "अभी पढ़ें"
 
-#: goals/templates/goals/_topics.html planner/templates/planner/_session.html
-#: planner/templates/planner/study.html
+#: goals/templates/goals/_topics.html goals/templates/goals/detail.html
+#: planner/templates/planner/_session.html planner/templates/planner/study.html
 msgid "Start"
 msgstr "शुरू करें"
 
@@ -1047,7 +1081,19 @@ msgstr "रद्द करें"
 msgid "All goals"
 msgstr "सभी लक्ष्य"
 
+#: goals/templates/goals/detail.html tutor/templates/tutor/_speaker.html
+msgid "Go on"
+msgstr "आगे बढ़ें"
+
 #: goals/templates/goals/detail.html
+msgid "The topic list was made by AI. For an exam, compare it with the official syllabus."
+msgstr "टॉपिक की सूची AI ने बनाई है। परीक्षा के लिए इसे आधिकारिक सिलेबस से मिला लें।"
+
+#: goals/templates/goals/detail.html
+msgid "Details and settings"
+msgstr "जानकारी और सेटिंग"
+
+#: goals/templates/goals/detail.html tutor/templates/tutor/_speaker.html
 msgid "Pause"
 msgstr "रोकें"
 
@@ -1068,9 +1114,18 @@ msgstr "पूरा हुआ मानें"
 msgid "Delete"
 msgstr "हटाएँ"
 
+#: goals/templates/goals/detail.html
+#, python-format
+msgid "With %(minutes)s minutes on each study day you finish around %(date)s."
+msgstr "पढ़ाई के हर दिन %(minutes)s मिनट देने पर आप लगभग %(date)s तक पूरा कर लेंगे।"
+
 #: goals/templates/goals/form.html
 msgid "Edit goal"
 msgstr "लक्ष्य बदलें"
+
+#: goals/templates/goals/form.html planner/templates/planner/timetable.html
+msgid "New goal"
+msgstr "नया लक्ष्य"
 
 #: goals/templates/goals/form.html
 msgid "Save goal"
@@ -1080,6 +1135,14 @@ msgstr "लक्ष्य सेव करें"
 #, python-format
 msgid "%(number)s topics from “%(title)s” will be added. You can change them later."
 msgstr "“%(title)s” के %(number)s टॉपिक जुड़ेंगे। आप उन्हें बाद में बदल सकते हैं।"
+
+#: goals/templates/goals/list.html templates/base.html
+msgid "My courses"
+msgstr "मेरे कोर्स"
+
+#: goals/templates/goals/list.html
+msgid "New course"
+msgstr "नया कोर्स"
 
 #: goals/templates/goals/list.html
 msgid "Filter by status"
@@ -1097,7 +1160,7 @@ msgstr "आप क्या सीखना चाहते हैं?"
 msgid "The topics will be added to:"
 msgstr "टॉपिक इसमें जुड़ेंगे:"
 
-#: goals/templates/goals/start.html
+#: goals/templates/goals/start.html tutor/templates/tutor/_ask_box.html
 msgid "Subject, skill or exam"
 msgstr "विषय, हुनर या परीक्षा"
 
@@ -2163,8 +2226,8 @@ msgid "Delete session"
 msgstr "सेशन हटाएँ"
 
 #: planner/templates/planner/study.html
-msgid "Open the lessons in a new tab"
-msgstr "पाठ नए टैब में खोलें"
+msgid "Open the notes in a new tab"
+msgstr "नोट्स नए टैब में खोलें"
 
 #: planner/templates/planner/study.html
 msgid "Study it again"
@@ -2211,6 +2274,10 @@ msgid ""
 msgstr ""
 "आपके लक्ष्य, टॉपिक या पढ़ाई का समय बदल गया है। सब कुछ शामिल करने के लिए समय-सारणी फिर से बनाएँ। "
 "पूरे हो चुके और आपके बदले हुए सेशन वैसे ही रहेंगे।"
+
+#: planner/templates/planner/timetable.html
+msgid "You have no active goals. Create one to start learning."
+msgstr "आपका कोई सक्रिय लक्ष्य नहीं है। सीखना शुरू करने के लिए एक लक्ष्य बनाएँ।"
 
 #: planner/templates/planner/timetable.html
 msgid "Weeks"
@@ -2365,6 +2432,10 @@ msgid "Open menu"
 msgstr "मेन्यू खोलें"
 
 #: templates/base.html
+msgid "Home"
+msgstr "होम"
+
+#: templates/base.html
 msgid "Notes"
 msgstr "नोट्स"
 
@@ -2375,6 +2446,191 @@ msgstr "एडमिन"
 #: templates/base.html
 msgid "Log out"
 msgstr "लॉग आउट करें"
+
+#: tutor/exceptions.py
+msgid "Write or say what you want to learn."
+msgstr "लिखें या बोलें कि आप क्या सीखना चाहते हैं।"
+
+#: tutor/exceptions.py tutor/templates/tutor/notes.html
+msgid "The AI teacher is not connected yet, so new courses and notes cannot be made."
+msgstr "AI टीचर अभी जुड़ा नहीं है, इसलिए नए कोर्स और नोट्स नहीं बन सकते।"
+
+#: tutor/exceptions.py
+msgid "The AI teacher refused the key. The administrator has to check it."
+msgstr "AI टीचर ने key नहीं मानी। एडमिन को इसे जाँचना होगा।"
+
+#: tutor/exceptions.py
+msgid "The AI teacher has reached its free limit for now. Please try again later."
+msgstr "AI टीचर की मुफ़्त सीमा अभी पूरी हो गई है। थोड़ी देर बाद फिर कोशिश करें।"
+
+#: tutor/exceptions.py
+msgid "The AI teacher did not answer properly. Please try again."
+msgstr "AI टीचर ने ठीक से जवाब नहीं दिया। फिर कोशिश करें।"
+
+#: tutor/exceptions.py
+msgid "You have reached today's limit for new AI notes. Saved notes still open."
+msgstr "आज के नए AI नोट्स की सीमा पूरी हो गई है। सेव किए हुए नोट्स अब भी खुलेंगे।"
+
+#: tutor/exceptions.py
+msgid "I cannot make a course for this. Try the name of a subject, skill or exam."
+msgstr "इसका कोर्स नहीं बन सकता। किसी विषय, हुनर या परीक्षा का नाम लिखें।"
+
+#: tutor/templates/tutor/_ask_box.html
+msgid "What do you want to learn today?"
+msgstr "आज आप क्या सीखना चाहते हैं?"
+
+#: tutor/templates/tutor/_ask_box.html
+msgid "Write or say any subject, skill or exam. You get the topics, the notes and a timetable."
+msgstr "कोई भी विषय, हुनर या परीक्षा लिखें या बोलें। आपको टॉपिक, नोट्स और टाइमटेबल मिल जाएगा।"
+
+#: tutor/templates/tutor/_ask_box.html
+msgid "For example: Python, SSC CGL, spoken English"
+msgstr "जैसे: Python, SSC CGL, अंग्रेज़ी बोलना"
+
+#: tutor/templates/tutor/_ask_box.html
+msgid "Make my course"
+msgstr "मेरा कोर्स बनाएँ"
+
+#: tutor/templates/tutor/_ask_box.html
+msgid "Your course is being made. This can take up to a minute."
+msgstr "आपका कोर्स बन रहा है। इसमें एक मिनट तक लग सकता है।"
+
+#: tutor/templates/tutor/_mic.html
+msgid "Listening… speak now."
+msgstr "अब बोलिए…"
+
+#: tutor/templates/tutor/_mic.html
+msgid "The microphone is blocked. Allow it in the address bar of the browser."
+msgstr "माइक बंद है। ब्राउज़र के एड्रेस बार में इसकी अनुमति दें।"
+
+#: tutor/templates/tutor/_mic.html
+msgid "I did not hear anything. Please try again."
+msgstr "कुछ सुनाई नहीं दिया। फिर कोशिश करें।"
+
+#: tutor/templates/tutor/_mic.html
+msgid "Speak instead of typing"
+msgstr "टाइप करने की जगह बोलें"
+
+#: tutor/templates/tutor/_speaker.html
+msgid "Listen"
+msgstr "सुनें"
+
+#: tutor/templates/tutor/_speaker.html
+msgid "Stop"
+msgstr "रोकें"
+
+#: tutor/templates/tutor/_speaker.html
+msgid "Speed"
+msgstr "गति"
+
+#: tutor/templates/tutor/_speaker.html
+msgid "Slow"
+msgstr "धीमी"
+
+#: tutor/templates/tutor/_speaker.html
+msgid "Normal"
+msgstr "सामान्य"
+
+#: tutor/templates/tutor/_speaker.html
+msgid "Fast"
+msgstr "तेज़"
+
+#: tutor/templates/tutor/_speaker.html
+msgid "This browser has no voice for this language. Try Google Chrome or Microsoft Edge."
+msgstr "इस ब्राउज़र में इस भाषा की आवाज़ नहीं है। Google Chrome या Microsoft Edge में खोलें।"
+
+#: tutor/templates/tutor/notes.html
+msgid "Written by AI and not checked by a person. Check important facts in an official source."
+msgstr "इसे AI ने लिखा है और किसी इंसान ने नहीं जाँचा। ज़रूरी बातें आधिकारिक स्रोत में जाँच लें।"
+
+#: tutor/templates/tutor/notes.html
+msgid "Show me the notes"
+msgstr "नोट्स दिखाएँ"
+
+#: tutor/templates/tutor/notes.html
+msgid "Your notes are being written. This can take up to a minute, but only the first time."
+msgstr "आपके नोट्स लिखे जा रहे हैं। इसमें एक मिनट तक लग सकता है, पर सिर्फ़ पहली बार।"
+
+#: tutor/templates/tutor/notes.html
+msgid ""
+"Past exams: how often this topic was asked has not been counted from real question papers yet, so"
+" we show no number."
+msgstr ""
+"पिछली परीक्षाएँ: यह टॉपिक कितनी बार पूछा गया, यह असली पेपरों से अभी गिना नहीं गया है, इसलिए हम "
+"कोई संख्या नहीं दिखाते।"
+
+#: tutor/templates/tutor/notes.html
+msgid "Did you not understand something?"
+msgstr "कुछ समझ नहीं आया?"
+
+#: tutor/templates/tutor/notes.html
+msgid "Explain it in an easier way"
+msgstr "और आसान तरीक़े से समझाएँ"
+
+#: tutor/templates/tutor/notes.html
+msgid "Or ask your own question, in writing or by voice"
+msgstr "या अपना सवाल पूछें, लिखकर या बोलकर"
+
+#: tutor/templates/tutor/notes.html
+msgid "Do not write names, phone numbers or other private things. The question goes to Google's AI."
+msgstr "नाम, फ़ोन नंबर या कोई निजी बात न लिखें। सवाल Google के AI के पास जाता है।"
+
+#: tutor/templates/tutor/notes.html
+msgid "Ask"
+msgstr "पूछें"
+
+#: tutor/templates/tutor/notes.html
+msgid "I am thinking about an easy answer…"
+msgstr "आसान जवाब तैयार हो रहा है…"
+
+#: tutor/templates/tutor/notes.html
+msgid "The same topic, much easier"
+msgstr "यही टॉपिक, बहुत आसान तरीक़े से"
+
+#: tutor/templates/tutor/notes.html
+msgid "Your questions"
+msgstr "आपके सवाल"
+
+#: tutor/templates/tutor/notes.html
+msgid "I understood it. Next topic"
+msgstr "समझ आ गया। अगला टॉपिक"
+
+#: tutor/templates/tutor/notes.html
+msgid "Next topic"
+msgstr "अगला टॉपिक"
+
+#: tutor/templates/tutor/notes.html
+msgid "Previous topic"
+msgstr "पिछला टॉपिक"
+
+#: tutor/templates/tutor/notes.html
+msgid "Lessons, quiz and games for this topic"
+msgstr "इस टॉपिक के पाठ, क्विज़ और गेम"
+
+#: tutor/templates/tutor/notes.html
+msgid "My own notes and the study timer"
+msgstr "मेरे अपने नोट्स और टाइमर"
+
+#: tutor/templates/tutor/notes.html
+#, python-format
+msgid "Topic %(number)s of %(total)s"
+msgstr "%(total)s में से टॉपिक %(number)s"
+
+#: tutor/views.py
+msgid "Well done! This was the last topic."
+msgstr "शाबाश! यह आख़िरी टॉपिक था।"
+
+#: tutor/views.py
+msgid "Your course and your timetable are ready."
+msgstr "आपका कोर्स और टाइमटेबल तैयार है।"
+
+#: tutor/views.py
+msgid "You already have this course."
+msgstr "यह कोर्स आपके पास पहले से है।"
+
+#: tutor/views.py
+msgid "Well done! This is the next topic."
+msgstr "शाबाश! यह अगला टॉपिक है।"
 
 #. From Django
 msgid "Your password can’t be too similar to your other personal information."

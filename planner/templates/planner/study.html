@@ -4,7 +4,7 @@
 {% block card %}
   <h1 class="h4 text-break">{{ session.topic.title }}</h1>
   <p class="text-body-secondary text-break">{{ session.goal.title }}</p>
-  <p><a href="{% url 'learning_studio:topic' session.goal_id session.topic_id %}" target="_blank" rel="noopener">{% translate "Open the lessons in a new tab" %}</a></p>
+  <p><a href="{% url 'tutor:notes' session.goal_id session.topic_id %}" target="_blank" rel="noopener">{% translate "Open the notes in a new tab" %}</a></p>
   {% if session.is_completed %}
     <p>{% blocktranslate with minutes=session.counted_minutes %}You studied for {{ minutes }} minutes.{% endblocktranslate %}</p>
     <form method="post" action="{% url 'planner:study_now' session.goal_id session.topic_id %}">

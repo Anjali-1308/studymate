@@ -19,8 +19,12 @@ class BootstrapFormMixin:
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for field in self.fields.values():
-            is_select = isinstance(field.widget, forms.Select)
-            field.widget.attrs["class"] = "form-select" if is_select else "form-control"
+            css = "form-control"
+            if isinstance(field.widget, forms.Select):
+                css = "form-select"
+            elif isinstance(field.widget, forms.CheckboxInput):
+                css = "form-check-input ms-2"
+            field.widget.attrs["class"] = css
 
     def full_clean(self):
         super().full_clean()
@@ -56,6 +60,10 @@ class RegistrationForm(BootstrapFormMixin, forms.Form):
         label=_("Confirm password"),
         strip=False,
         widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
+    )
+    is_adult = forms.BooleanField(
+        label=_("I am 18 years old or older"),
+        error_messages={"required": _("StudyMate is only for people who are 18 or older.")},
     )
 
     def clean_email(self):

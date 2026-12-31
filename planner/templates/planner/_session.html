@@ -2,7 +2,7 @@
 <li class="list-group-item d-flex flex-wrap align-items-center gap-2">
   <div class="session-time fw-semibold">{{ session.starts_at|time:"g:i A" }}</div>
   <div class="flex-grow-1">
-    <div class="text-break{% if session.is_completed %} text-decoration-line-through{% endif %}"><a href="{% url 'learning_studio:topic' session.goal_id session.topic_id %}">{{ session.topic.title }}</a></div>
+    <div class="text-break{% if session.is_completed %} text-decoration-line-through{% endif %}"><a href="{% url 'tutor:notes' session.goal_id session.topic_id %}">{{ session.topic.title }}</a></div>
     <div class="small text-body-secondary text-break">
       {{ session.goal.title }} · {% if session.is_completed %}{% blocktranslate with minutes=session.counted_minutes %}{{ minutes }} minutes{% endblocktranslate %}{% else %}{% blocktranslate with minutes=session.minutes %}{{ minutes }} minutes{% endblocktranslate %}{% endif %}
       {% if session.kind == "revision" %}<span class="badge text-bg-info">{{ session.get_kind_display }}</span>{% endif %}

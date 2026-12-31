@@ -182,7 +182,7 @@ class GoalViewTests(GoalTestMixin, TestCase):
     def test_pages_work_in_hindi(self):
         goal = self.make_goal()
         self.client.post("/accounts/language/", {"language": "hi", "next": "/goals/"})
-        self.assertContains(self.client.get("/goals/"), "आपके लक्ष्य")
+        self.assertContains(self.client.get("/goals/"), "आपके कोर्स")
         self.assertContains(self.client.get(f"/goals/{goal.pk}/"), "सक्रिय")
 
 

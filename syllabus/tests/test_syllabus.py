@@ -27,18 +27,25 @@ class FullLibraryTestCase(TestCase):
 
 
 class StarterLibraryTests(FullLibraryTestCase):
-    def test_there_are_200_syllabi_in_every_category(self):
-        self.assertEqual(len(starter.TEMPLATES), 200)
-        self.assertEqual([value for value, _, _ in category_counts()], Category.values)
+    def test_every_category_but_school_has_syllabi(self):
+        self.assertEqual(len(starter.TEMPLATES), 162)
+        expected = [value for value in Category.values if value != Category.SCHOOL]
+        self.assertEqual([value for value, _, _ in category_counts()], expected)
 
-    def test_exam_and_school_lists_ask_for_a_check(self):
+    def test_nothing_is_for_children(self):
+        for text in ("class 10 maths", "class 12 physics", "navodaya"):
+            with self.subTest(text=text):
+                titles = {template.title for template in search_templates(text)}
+                self.assertFalse([title for title in titles if title.startswith(("Class", "Nav"))])
+
+    def test_exam_lists_ask_for_a_check(self):
         to_check = SyllabusTemplate.objects.filter(needs_check=True)
         self.assertEqual(
-            set(to_check.values_list("category", flat=True)), {"government", "entrance", "school"}
+            set(to_check.values_list("category", flat=True)), {"government", "entrance"}
         )
         self.assertFalse(
             SyllabusTemplate.objects.filter(
-                category__in=["government", "entrance", "school"], needs_check=False
+                category__in=["government", "entrance"], needs_check=False
             ).exists()
         )
 
@@ -97,12 +104,9 @@ class SearchTests(FullLibraryTestCase):
             "bank po": "ibps-po-prelims",
             "UPSC": "upsc-prelims",
             "MCA entrance": "nimcet",
-            "class 10 maths": "class-10-maths",
-            "कक्षा 10 विज्ञान": "class-10-science",
             "english bolna": "spoken-english",
             "अंग्रेज़ी": "spoken-english",
             "website": "web-development",
-            "class 12 physics": "class-12-physics",
             "नीट": "neet-ug",
             "अग्निवीर": "agniveer-army-general-duty",
             "teacher": "ctet-paper-1",
@@ -121,16 +125,15 @@ class SearchTests(FullLibraryTestCase):
                 self.assertIn(slug, [template.slug for template in found])
 
     def test_exact_searches_stay_short(self):
-        self.assertEqual(len(search_templates("class 12 physics")), 1)
         self.assertEqual(search_templates("python")[0].slug, "python-beginner")
         self.assertEqual(search_templates("java")[0].slug, "java-beginner")
         self.assertEqual(search_templates("data analytics")[0].slug, "data-analytics")
         self.assertEqual(search_templates("ai")[0].slug, "artificial-intelligence-ai-basics")
 
     def test_search_inside_a_category(self):
-        found = search_templates("maths", "school")
+        found = search_templates("english", "languages")
         self.assertTrue(found)
-        self.assertEqual({template.category for template in found}, {"school"})
+        self.assertEqual({template.category for template in found}, {"languages"})
 
     def test_government_jobs_find_every_exam(self):
         for text in ("sarkari naukri", "government job", "सरकारी नौकरी"):

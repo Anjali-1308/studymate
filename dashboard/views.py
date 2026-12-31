@@ -12,6 +12,7 @@ from learning_studio.notes import notes_to_revise
 from learning_studio.quiz import weak_topics
 from planner.selectors import local_today, open_missed_sessions, sessions_between
 from planner.services import mark_missed
+from tutor import ai
 
 from .progress import overview
 
@@ -40,6 +41,8 @@ class HomeView(LoginRequiredMixin, TemplateView):
             points=total_points(user),
             note_count=notes_to_revise(user).count(),
             weak_attempts=weak_topics(user),
+            ask_text=self.request.GET.get("q", "")[:150],
+            ai_is_connected=ai.is_connected(),
             missed_count=open_missed_sessions(user).count(),
             **kwargs,
         )

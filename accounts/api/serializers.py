@@ -18,9 +18,19 @@ class RegisterSerializer(serializers.Serializer):
     password = serializers.CharField(trim_whitespace=False, write_only=True)
     first_name = serializers.CharField(max_length=150)
     last_name = serializers.CharField(max_length=150, required=False, allow_blank=True)
+    is_adult = serializers.BooleanField()
+
+    def validate_is_adult(self, value):
+        if not value:
+            raise serializers.ValidationError(
+                _("StudyMate is only for people who are 18 or older.")
+            )
+        return value
 
     def validate(self, attrs):
-        details = {key: value for key, value in attrs.items() if key != "password"}
+        details = {
+            key: value for key, value in attrs.items() if key not in ("password", "is_adult")
+        }
         check_password(attrs["password"], User(**details), "password")
         return attrs
 

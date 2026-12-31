@@ -109,6 +109,11 @@ class HeaderTests(TestCase):
                 with self.subTest(name=name):
                     self.assertIs(type(value), str)
 
+    def test_only_the_microphone_of_this_site_is_allowed(self):
+        policy = self.client.get("/")["Permissions-Policy"]
+        self.assertIn("microphone=(self)", policy)
+        self.assertIn("camera=()", policy)
+
     def test_friendly_pages_for_refused_requests(self):
         self.client.force_login(self.user)
         response = self.client.get("/manage/")

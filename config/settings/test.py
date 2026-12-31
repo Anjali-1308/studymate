@@ -14,3 +14,6 @@ STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.InMemoryStorage"},
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 }
+# Tests never call the real AI, whatever is in .env.
+GEMINI_API_KEY = ""
+GEMINI_MODELS = ["model-a", "model-b"]

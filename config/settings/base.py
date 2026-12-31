@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "gamification",
     "planner",
     "learning_studio",
+    "tutor",
     "notifications",
     "dashboard",
 ]
@@ -130,6 +131,16 @@ MEDIA_ROOT = BASE_DIR / "media"
 # Email
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="StudyMate <no-reply@localhost>")
 EMAIL_TIMEOUT = 10
+
+# The AI teacher. Without a key the site works, but makes no new courses and notes.
+GEMINI_API_KEY = env("GEMINI_API_KEY", default="").strip()
+# Tried in this order. Every model has its own free limit.
+GEMINI_MODELS = env.list(
+    "GEMINI_MODELS",
+    default=["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"],
+)
+# New texts that one learner can ask for in 24 hours. Saved ones do not count.
+AI_DAILY_LIMIT = env.int("AI_DAILY_LIMIT", default=60)
 
 MESSAGE_TAGS = {message_constants.ERROR: "danger"}
 

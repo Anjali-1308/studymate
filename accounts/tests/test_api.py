@@ -18,6 +18,7 @@ class AuthApiTests(AccountTestMixin, APITestCase):
             "email": "asha@example.com",
             "password": PASSWORD,
             "first_name": "Asha",
+            "is_adult": True,
             **changes,
         }
         return self.client.post(url("register"), data)
@@ -45,6 +46,7 @@ class AuthApiTests(AccountTestMixin, APITestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn("password", response.data)
         self.assertEqual(self.register(email="bad").status_code, 400)
+        self.assertIn("is_adult", self.register(is_adult=False).data)
         self.assertFalse(User.objects.exists())
 
         self.register(is_staff=True, is_superuser=True)

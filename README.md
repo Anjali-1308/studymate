@@ -5,7 +5,7 @@ A personal learning and growth platform, built with Django, Django REST Framewor
 - Requirements: [STUDYMATE_SRS.md](STUDYMATE_SRS.md)
 - Architecture decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-**Status:** Phase 13 of 14 (testing, security and speed).
+**Status:** Phase 13 of 14, plus the AI teacher. A learner writes or says one name and gets the topics, notes, a timetable and reminders.
 
 ## Run it locally
 
@@ -44,6 +44,8 @@ You need Python 3.12 or newer, MySQL 8.4 and Git.
    python manage.py runserver
    ```
 
+On Windows, a double click on `start_studymate.bat` starts the site and the reminders.
+
 Open <http://localhost:8000>. In development, emails such as the verification link are printed in the `runserver` terminal.
 
 ### MySQL timezone tables
@@ -53,6 +55,15 @@ Grouping by date in a user's timezone needs these tables. `migrate` warns with `
 - Linux and macOS: `mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root -p mysql`
 - Windows: download the POSIX timezone SQL file from <https://dev.mysql.com/downloads/timezones.html> and load it into the `mysql` database.
 
+### The AI teacher
+
+1. Get a free key at <https://aistudio.google.com/apikey> and put it into `.env` as `GEMINI_API_KEY`.
+2. Run `python manage.py check_ai`. If a model is no longer offered, the command lists those that are; set `GEMINI_MODELS` in `.env`, separated by commas.
+
+Without a key everything else works. Courses and notes are saved and shared, so each one is asked for once per language. On the free tier Google may use the texts, so only the subject and the question are sent, never who asks. The API terms do not allow apps for people under 18, so an account needs a confirmation of the age.
+
+Speaker and microphone are parts of the browser. In some browsers, speech is sent to the browser's maker to be recognised.
+
 ### Ready syllabi
 
 ```bash
@@ -60,7 +71,7 @@ python manage.py load_starter_syllabus             # adds them unpublished
 python manage.py load_starter_syllabus --publish   # local development only
 ```
 
-The library has 200 syllabi in eight categories, stored as text files in `syllabus/library/` and in `syllabus/starter.py`.
+The library has 162 syllabi in seven categories, stored as text files in `syllabus/library/` and in `syllabus/starter.py`.
 
 Learners see only published syllabi. Exam and school lists are marked **Needs check**: compare each one with the official notification or textbook in the admin site under **Syllabus templates**, then run **Mark selected syllabi as checked** and **Publish selected syllabi**. Publishing skips lists that are not checked. Running the command again adds only what is missing. **Syllabus requests** shows what people searched for and did not find.
 

@@ -19,6 +19,7 @@
           {% if result.exercise.kind == "output" %}<pre class="code-block mt-2"><code>{{ result.exercise.code }}</code></pre>{% endif %}
           <pre class="code-block code-output mt-2"><code>{{ result.solution }}</code></pre>
           <div class="text-body-secondary">{{ result.exercise.explanation }}</div>
+          {% include "learning_studio/_report_link.html" with kind="exercise" content=result.exercise %}
         </li>
       {% endfor %}
     </ol>

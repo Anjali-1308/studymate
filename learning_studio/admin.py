@@ -4,9 +4,12 @@ from django.urls import reverse
 from django.utils.html import format_html
 from django.utils.translation import gettext as _
 
+from . import reports
 from .models import (
+    ContentReport,
     ContentSection,
     Flashcard,
+    GameSetting,
     PracticeExercise,
     QuizOption,
     QuizQuestion,
@@ -108,3 +111,55 @@ class PracticeExerciseAdmin(SharedContentAdmin):
     list_display = ("text", "kind", "language", "topic", "level", "review_status", "is_published")
     list_filter = ("is_published", "review_status", "language", "kind", "level", "topic__subject")
     search_fields = ("text", "code", "topic__title")
+
+
+@admin.register(GameSetting)
+class GameSettingAdmin(admin.ModelAdmin):
+    list_display = ("game", "is_enabled", "size", "seconds")
+
+
+@admin.register(ContentReport)
+class ContentReportAdmin(admin.ModelAdmin):
+    """Reports come from learners, so they can only be answered here."""
+
+    list_display = ("title", "kind", "reason", "status", "created_at", "content_link")
+    list_filter = ("status", "kind", "reason")
+    search_fields = ("title", "message")
+    readonly_fields = (
+        "kind",
+        "title",
+        "content_link",
+        "reason",
+        "message",
+        "status",
+        "created_at",
+        "closed_at",
+    )
+    fields = (*readonly_fields, "admin_note")
+    actions = ["resolve", "reject", "unpublish_content"]
+
+    def has_add_permission(self, request):
+        return False
+
+    @admin.display(description="Content")
+    def content_link(self, report):
+        content = reports.content_of(report)
+        if content is None:
+            return "deleted"
+        name = f"admin:{content._meta.app_label}_{content._meta.model_name}_change"
+        return format_html('<a href="{}">Open the content</a>', reverse(name, args=[content.pk]))
+
+    @admin.action(description="Mark selected reports as resolved", permissions=["change"])
+    def resolve(self, request, queryset):
+        count = reports.close_reports(queryset, ContentReport.Status.RESOLVED)
+        self.message_user(request, _("Reports closed: %(count)d") % {"count": count})
+
+    @admin.action(description="Reject selected reports", permissions=["change"])
+    def reject(self, request, queryset):
+        count = reports.close_reports(queryset, ContentReport.Status.REJECTED)
+        self.message_user(request, _("Reports closed: %(count)d") % {"count": count})
+
+    @admin.action(description="Unpublish the content of selected reports", permissions=["change"])
+    def unpublish_content(self, request, queryset):
+        count = reports.unpublish_reported(list(queryset))
+        self.message_user(request, _("Unpublished: %(count)d") % {"count": count})

@@ -13,7 +13,7 @@
         <ul class="list-group">
           {% for item in lessons %}
             <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
-              <a href="{% url 'learning_studio:lesson' goal.pk topic.pk item.lesson.slug %}">{{ item.lesson.title }}</a>
+              <a href="{% url 'learning_studio:lesson' goal.pk topic.pk item.lesson.slug %}">{{ item.lesson.title }}</a>{% if item.lesson.description %} <span class="small text-body-secondary flex-grow-1">{{ item.lesson.description }}</span>{% endif %}
               {% if item.is_completed %}<span class="badge text-bg-success">{% translate "Completed" %}</span>{% endif %}
             </li>
           {% endfor %}
@@ -53,6 +53,17 @@
       {% endif %}
     </div>
   {% endif %}
+  <section class="mb-4" aria-labelledby="notes-heading">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="h5 mb-0" id="notes-heading">{% translate "My notes" %}</h2>
+      <a href="{% url 'learning_studio:note_add' %}?topic={{ topic.pk }}">{% translate "New note" %}</a>
+    </div>
+    {% if notes %}
+      <ul class="list-group">{% for note in notes %}<li class="list-group-item"><a class="text-break" href="{% url 'learning_studio:note' note.pk %}">{{ note.title }}</a></li>{% endfor %}</ul>
+    {% else %}
+      <p class="mb-0">{% translate "You have no notes for this topic yet." %}</p>
+    {% endif %}
+  </section>
   {% if all_done and topic.status != "completed" %}
     <div class="alert alert-success">{% if has_quiz %}{% translate "You have finished all lessons. Pass the quiz to finish this topic, or mark it as done yourself." %}{% else %}{% translate "You have finished all lessons of this topic. If you feel sure, mark the topic as done." %}{% endif %}</div>
   {% endif %}

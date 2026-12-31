@@ -1,0 +1,13 @@
+{% extends "base_card.html" %}
+{% load i18n %}
+{% block title %}{% translate "Delete note" %} | StudyMate{% endblock %}
+{% block card %}
+  <h1 class="h4">{% translate "Delete note" %}</h1>
+  <p class="text-break">{{ note.title }}</p>
+  <p>{% translate "A deleted note cannot be brought back." %}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">{% translate "Delete" %}</button>
+    <a class="btn btn-link" href="{% url 'learning_studio:note' note.pk %}">{% translate "Cancel" %}</a>
+  </form>
+{% endblock %}

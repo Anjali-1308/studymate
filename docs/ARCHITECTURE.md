@@ -29,6 +29,8 @@
 - `progress.record_activity()` is the one place that logs finished activities. Its event key prevents double counting.
 - Code from a learner is never run. Exercises compare the answer with the stored one. Only the tests run code, and only our own from the library.
 - The level in games counts different solved exercises, so repeating one exercise does not raise it.
+- `UserNote` is never registered in the admin site, and its text form shows only ids. A test checks both.
+- Reports name the content by kind and id and keep its title, so they stay readable when the content is deleted.
 - AI-written syllabi are postponed. The Gemini API terms exclude services that people under 18 are likely to use.
 - `SyllabusRequest` counts searches without a result. It stores no user.
 - Profile pictures are private and served only by a view to their owner. Nginx must not serve the `media` folder publicly.

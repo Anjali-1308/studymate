@@ -25,16 +25,21 @@ class GamesView(TopicPageView):
 
     def get(self, request, goal_id, topic_id):
         best = games.best_points(request.user, self.topic)
+        settings = games.game_settings()
         return self.render(
             "learning_studio/games.html",
             games=[
-                {"value": game.value, "label": game.label, "best": best.get(game.value)}
+                {
+                    "value": game.value,
+                    "label": game.label,
+                    "best": best.get(game.value),
+                    "seconds": settings[game.value].seconds,
+                }
                 for game in games.games_for_topic(self.topic)
             ],
             open_round=games.open_round(request.user, self.topic),
             rounds=games.finished_rounds(request.user, self.topic)[:10],
             player=games.player_level(request.user),
-            challenge_minutes=games.CHALLENGE_SECONDS // 60,
         )
 
     def post(self, request, goal_id, topic_id):
@@ -84,7 +89,7 @@ class GameRoundView(TopicPageView):
                 )
             except StudioError as error:
                 messages.error(request, str(error))
-        # In the challenge every second counts, so the explanations wait until the end.
+        # With a time limit every second counts, so the explanations wait until the end.
         if submission is None or game_round.ends_at:
             return redirect("learning_studio:game", goal_id, topic_id, round_id)
         return self.show(game_round, submission)

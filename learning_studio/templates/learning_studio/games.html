@@ -16,7 +16,8 @@
           <div class="col-sm-6">
             <button class="card card-body w-100 h-100 text-start" type="submit" name="game" value="{{ game.value }}">
               <span class="fw-semibold">{{ game.label }}</span>
-              {% if game.value == "challenge" %}<span class="small">{% blocktranslate %}Everything mixed, {{ challenge_minutes }} minutes{% endblocktranslate %}</span>{% endif %}
+              {% if game.value == "challenge" %}<span class="small">{% translate "Everything mixed" %}</span>{% endif %}
+              {% if game.seconds %}<span class="small">{% blocktranslate with seconds=game.seconds %}Time: {{ seconds }} seconds{% endblocktranslate %}</span>{% endif %}
               <span class="small text-body-secondary">{% if game.best is not None %}{% translate "Best result" %}: {% blocktranslate with points=game.best %}{{ points }} points{% endblocktranslate %}{% else %}{% translate "Not played yet" %}{% endif %}</span>
             </button>
           </div>

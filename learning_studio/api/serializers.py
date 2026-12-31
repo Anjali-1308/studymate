@@ -1,7 +1,14 @@
 from rest_framework import serializers
 
 from accounts.models import Level
-from learning_studio.models import ContentSection, GameRound, QuizAttempt
+from learning_studio.models import (
+    ContentReport,
+    ContentSection,
+    GameRound,
+    QuizAttempt,
+    UserNote,
+)
+from learning_studio.notes import REVISION_PAUSES, topics_of
 
 
 class LessonListSerializer(serializers.Serializer):
@@ -84,3 +91,27 @@ class ExerciseAnswerSerializer(serializers.Serializer):
 
 class RoundAnswerSerializer(ExerciseAnswerSerializer):
     submission = serializers.IntegerField(min_value=1)
+
+
+class NoteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserNote
+        fields = ("id", "topic", "title", "body", "revise_on", "created_at", "updated_at")
+        read_only_fields = ("id", "revise_on", "created_at", "updated_at")
+
+    def get_fields(self):
+        fields = super().get_fields()
+        # Topics of other users look like topics that do not exist.
+        fields["topic"].queryset = topics_of(self.context["request"].user)
+        return fields
+
+
+class NoteRevisionSerializer(serializers.Serializer):
+    days = serializers.ChoiceField(choices=(0, *REVISION_PAUSES))
+
+
+class ReportSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ContentReport
+        fields = ("id", "kind", "object_id", "reason", "message", "status", "created_at")
+        read_only_fields = ("id", "status", "created_at")

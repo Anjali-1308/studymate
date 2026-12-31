@@ -46,5 +46,6 @@
         {% if next_slug %}<a class="btn btn-outline-primary" href="{% url 'learning_studio:lesson' topic.goal_id topic.pk next_slug %}">{% translate "Next lesson" %}</a>{% endif %}
       {% endif %}
     </form>
+    {% if not is_preview %}<p class="mt-4">{% include "learning_studio/_report_link.html" with kind="lesson" content=lesson %}</p>{% endif %}
   </article>
 {% endblock %}

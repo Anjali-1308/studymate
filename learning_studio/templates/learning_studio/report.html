@@ -1,0 +1,13 @@
+{% extends "base_card.html" %}
+{% load i18n %}
+{% block title %}{% translate "Report a mistake" %} | StudyMate{% endblock %}
+{% block card %}
+  <h1 class="h4">{% translate "Report a mistake" %}</h1>
+  <p class="text-body-secondary text-break">{{ kind_label }}: {{ content_title|truncatechars:200 }}</p>
+  <form method="post" novalidate>
+    {% include "partials/form_fields.html" %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary" type="submit">{% translate "Send the report" %}</button>
+    <a class="btn btn-link" href="{{ next }}">{% translate "Cancel" %}</a>
+  </form>
+{% endblock %}

@@ -5,7 +5,7 @@ A personal learning and growth platform, built with Django, Django REST Framewor
 - Requirements: [STUDYMATE_SRS.md](STUDYMATE_SRS.md)
 - Architecture decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-**Status:** Phase 8 of 14 (games and practice).
+**Status:** Phase 9 of 14 (notes and content management).
 
 ## Run it locally
 
@@ -166,6 +166,21 @@ All paths start with `/api/v1/timetable/` and need a login. Dates and times you 
 | GET, POST | `/api/v1/learn/<goal>/<topic>/games/<id>/` | For POST: `submission` and `text`, `choices` or `line` |
 | GET | `/api/v1/learn/<goal>/<topic>/practice/` | |
 | POST | `/api/v1/learn/<goal>/<topic>/practice/<slug>/` | `text`, `choices` or `line` |
+| GET, POST | `/api/v1/learn/notes/` | For GET: `?q=`. For POST: `title`, `body`, `topic` |
+| GET, PATCH, DELETE | `/api/v1/learn/notes/<id>/` | Any of `title`, `body`, `topic` |
+| POST | `/api/v1/learn/notes/<id>/revision/` | `days`: 0, 1, 7 or 30 |
+| POST | `/api/v1/learn/reports/` | `kind`, `object_id`, `reason`, `message` |
+
+## Managing content
+
+Administrators work in the admin site:
+
+- **Syllabus:** categories, subjects, topics and syllabus templates.
+- **Learning_Studio:** topic contents (lessons), quiz questions, flashcards and practice exercises. Review an item before you publish it.
+- **Game settings:** switch a game off, or change the size and time of a round. Without a row, the defaults apply.
+- **Content reports:** mistakes that learners reported. Open the content, correct or unpublish it, then close the report.
+
+Do not copy text from paid books or courses. Write down where the content comes from in **Source**. Private notes are not in the admin site, on purpose.
 
 ## Known limitations
 

@@ -22,6 +22,7 @@
               <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:home' %}">{% translate "Dashboard" %}</a></li>
               <li class="nav-item"><a class="nav-link" href="{% url 'goals:list' %}">{% translate "Goals" %}</a></li>
               <li class="nav-item"><a class="nav-link" href="{% url 'planner:timetable' %}">{% translate "Timetable" %}</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'learning_studio:notes' %}">{% translate "Notes" %}</a></li>
               <li class="nav-item"><a class="nav-link" href="{% url 'accounts:profile' %}">{% translate "Profile" %}</a></li>
               {% if user.is_staff %}
                 <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">{% translate "Admin" %}</a></li>

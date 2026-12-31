@@ -3,7 +3,16 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from goals.selectors import topic_for_user
-from learning_studio import exercises, flashcards, games, quiz, selectors, services
+from learning_studio import (
+    exercises,
+    flashcards,
+    games,
+    notes,
+    quiz,
+    reports,
+    selectors,
+    services,
+)
 from learning_studio.exceptions import StudioError
 
 from .serializers import (
@@ -13,9 +22,12 @@ from .serializers import (
     GameRoundSerializer,
     GameStartSerializer,
     LessonListSerializer,
+    NoteRevisionSerializer,
+    NoteSerializer,
     QuizAnswerSerializer,
     QuizAttemptSerializer,
     QuizStartSerializer,
+    ReportSerializer,
     RoundAnswerSerializer,
     SectionSerializer,
 )
@@ -267,3 +279,55 @@ class PracticeView(StudioAPIView):
         return Response(
             checked(games.practise(request.user, topic, exercise, **serializer.validated_data))
         )
+
+
+class NoteListView(StudioAPIView):
+    """Up to 100 notes, the latest first. Use q to search."""
+
+    def get(self, request):
+        found = notes.notes_for_user(request.user, search=request.query_params.get("q", "")[:100])
+        return Response(self.serializer(request, found[:100], many=True).data)
+
+    def post(self, request):
+        serializer = self.serializer(request, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        note = notes.create_note(request.user, **serializer.validated_data)
+        return Response(self.serializer(request, note).data, status=201)
+
+    @staticmethod
+    def serializer(request, *args, **kwargs):
+        return NoteSerializer(*args, context={"request": request}, **kwargs)
+
+
+class NoteView(StudioAPIView):
+    def get(self, request, pk):
+        note = notes.note_for_user(request.user, pk)
+        return Response(NoteListView.serializer(request, note).data)
+
+    def patch(self, request, pk):
+        note = notes.note_for_user(request.user, pk)
+        serializer = NoteListView.serializer(request, note, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        note = notes.update_note(request.user, pk, **serializer.validated_data)
+        return Response(NoteListView.serializer(request, note).data)
+
+    def delete(self, request, pk):
+        notes.delete_note(request.user, pk)
+        return Response(status=204)
+
+
+class NoteRevisionView(StudioAPIView):
+    def post(self, request, pk):
+        notes.note_for_user(request.user, pk)
+        serializer = NoteRevisionSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        note = notes.plan_revision(request.user, pk, serializer.validated_data["days"])
+        return Response(NoteListView.serializer(request, note).data)
+
+
+class ReportView(StudioAPIView):
+    def post(self, request):
+        serializer = ReportSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        report = reports.report_content(request.user, **serializer.validated_data)
+        return Response(ReportSerializer(report).data, status=201)

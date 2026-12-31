@@ -23,6 +23,7 @@
           <strong>{% if answer.is_correct %}{% translate "Right." %}{% elif answer.is_late %}{% translate "The time was over." %}{% else %}{% translate "Not yet." %}{% endif %}</strong> {{ answer.question.explanation }}
         </div>
         <a class="btn btn-primary" href="{% url 'learning_studio:quiz_attempt' topic.goal_id topic.pk attempt.pk %}">{% if attempt.finished_at %}{% translate "See the result" %}{% else %}{% translate "Next question" %}{% endif %}</a>
+        <p class="mt-3 mb-0">{% include "learning_studio/_report_link.html" with kind="question" content=answer.question %}</p>
       {% else %}
         <form method="post" id="quiz-form">
           {% csrf_token %}

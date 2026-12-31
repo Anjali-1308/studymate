@@ -32,6 +32,22 @@ class AnswerIncomplete(StudioError):
     message = _("Your answer is not complete. Fill in everything, and use each place only once.")
 
 
+class TooManyNotes(StudioError):
+    code = "too_many_notes"
+    message = _("You have reached the limit for notes. Delete some old ones first.")
+
+
+class UnknownTopic(StudioError):
+    code = "unknown_topic"
+    message = _("Choose one of your own topics.")
+
+
+class TooManyReports(StudioError):
+    code = "too_many_reports"
+    message = _("You have sent many reports today. Please try again tomorrow.")
+    status_code = 429
+
+
 class AnswersMissing(StudioError):
     code = "answers_missing"
     message = _("Answer every question first.")

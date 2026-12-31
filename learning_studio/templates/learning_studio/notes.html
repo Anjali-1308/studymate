@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "My notes" %} | StudyMate{% endblock %}
+{% block content %}
+  <div class="lesson mx-auto">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h1 class="h3 mb-0">{% translate "My notes" %}</h1>
+      <a class="btn btn-primary" href="{% url 'learning_studio:note_add' %}">{% translate "New note" %}</a>
+    </div>
+    <p class="text-body-secondary">{% translate "Only you can read your notes." %}</p>
+    <form class="d-flex gap-2 mb-4" role="search">
+      <input class="form-control" type="search" name="q" value="{{ search }}" maxlength="100" aria-label="{% translate 'Search your notes' %}" placeholder="{% translate 'Search your notes' %}">
+      <button class="btn btn-outline-primary" type="submit">{% translate "Search" %}</button>
+    </form>
+    {% if to_revise %}
+      <h2 class="h5">{% translate "To revise today" %}</h2>
+      <ul class="list-group mb-4">
+        {% for note in to_revise %}<li class="list-group-item"><a href="{% url 'learning_studio:note' note.pk %}">{{ note.title }}</a></li>{% endfor %}
+      </ul>
+    {% endif %}
+    <ul class="list-group mb-3">
+      {% for note in page %}
+        <li class="list-group-item">
+          <a class="text-break" href="{% url 'learning_studio:note' note.pk %}">{{ note.title }}</a>
+          <div class="small text-body-secondary text-break">{{ note.updated_at|date:"j F Y" }}{% if note.topic %} · {{ note.topic.title }}{% endif %}</div>
+        </li>
+      {% empty %}
+        <li class="list-group-item">{% if search %}{% translate "No note contains all these words." %}{% else %}{% translate "You have no notes yet." %}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% if page.has_other_pages %}
+      <nav class="d-flex justify-content-between" aria-label="{% translate 'Pages' %}">
+        {% if page.has_previous %}<a href="?q={{ search|urlencode }}&amp;page={{ page.previous_page_number }}">{% translate "Newer" %}</a>{% else %}<span></span>{% endif %}
+        {% if page.has_next %}<a href="?q={{ search|urlencode }}&amp;page={{ page.next_page_number }}">{% translate "Older" %}</a>{% endif %}
+      </nav>
+    {% endif %}
+  </div>
+{% endblock %}

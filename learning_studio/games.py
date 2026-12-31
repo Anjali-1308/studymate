@@ -18,10 +18,11 @@ from progress.services import local_date, record_activity
 
 from . import exercises
 from .exceptions import AnswerIncomplete, NoExercises
-from .models import ExerciseSubmission, GameRound
+from .models import ExerciseSubmission, GameRound, GameSetting
 
 Game = GameRound.Game
 
+# Used until an administrator adds a game setting.
 ROUND_SIZE = 5
 CHALLENGE_SIZE = 10
 CHALLENGE_SECONDS = 180
@@ -46,11 +47,28 @@ def exercise_pool(topic):
     return own, [exercise for items in found.values() for exercise in items]
 
 
+def game_settings():
+    """The setting of every game, by its value."""
+    saved = {setting.game: setting for setting in GameSetting.objects.all()}
+    challenge = GameSetting(game=Game.CHALLENGE, size=CHALLENGE_SIZE, seconds=CHALLENGE_SECONDS)
+    return {
+        game.value: saved.get(game.value)
+        or (challenge if game == Game.CHALLENGE else GameSetting(game=game, size=ROUND_SIZE))
+        for game in Game
+    }
+
+
 def games_for_topic(topic):
-    """The games that have at least one exercise of this topic."""
+    """The enabled games that have at least one exercise of this topic."""
     own, _earlier = exercise_pool(topic)
     kinds = {exercise.kind for exercise in own}
-    return [game for game in Game if game in kinds or (game == Game.CHALLENGE and own)]
+    settings = game_settings()
+    return [
+        game
+        for game in Game
+        if settings[game.value].is_enabled
+        and (game.value in kinds or (game == Game.CHALLENGE and own))
+    ]
 
 
 def finished_rounds(user, topic):
@@ -109,17 +127,18 @@ def start_round(user, topic, game):
     if game != Game.CHALLENGE:
         pools = [[item for item in pool if item.kind == game] for pool in pools]
     own, earlier = pools
-    if not own:
+    setting = game_settings()[game]
+    if not own or not setting.is_enabled:
         raise NoExercises
-    size = CHALLENGE_SIZE if game == Game.CHALLENGE else ROUND_SIZE
+    size = setting.size
     chosen = random.sample(own, min(size, len(own)))
     chosen += random.sample(earlier, min(size - len(chosen), len(earlier)))
     random.shuffle(chosen)
 
     GameRound.objects.filter(user=user, topic=topic, finished_at__isnull=True).delete()
     ends_at = None
-    if game == Game.CHALLENGE:
-        ends_at = timezone.now() + datetime.timedelta(seconds=CHALLENGE_SECONDS)
+    if setting.seconds:
+        ends_at = timezone.now() + datetime.timedelta(seconds=setting.seconds)
     game_round = GameRound.objects.create(
         user=user, topic=topic, game=game, total=len(chosen), ends_at=ends_at
     )

@@ -438,6 +438,10 @@ msgid "No sessions today."
 msgstr "आज कोई सेशन नहीं है।"
 
 #: dashboard/templates/dashboard/home.html
+msgid "Open the notes"
+msgstr "नोट्स खोलें"
+
+#: dashboard/templates/dashboard/home.html
 msgid "Worth revising"
 msgstr "दोहराने लायक"
 
@@ -458,6 +462,11 @@ msgstr "आपका कोई सक्रिय लक्ष्य नही�
 #, python-format
 msgid "Missed sessions: %(number)s."
 msgstr "छूटे हुए सेशन: %(number)s।"
+
+#: dashboard/templates/dashboard/home.html
+#, python-format
+msgid "Notes to revise today: %(number)s."
+msgstr "आज दोहराने के नोट्स: %(number)s।"
 
 #: dashboard/templates/dashboard/landing.html
 msgid "StudyMate: your personal learning and growth platform"
@@ -503,7 +512,7 @@ msgstr "ये टॉपिक एक-दूसरे का इंतज़ा�
 msgid "Goal"
 msgstr "लक्ष्य"
 
-#: goals/forms.py
+#: goals/forms.py learning_studio/forms.py
 msgid "Details (optional)"
 msgstr "विवरण (वैकल्पिक)"
 
@@ -667,7 +676,7 @@ msgid "Move down"
 msgstr "नीचे करें"
 
 #: goals/templates/goals/_topics.html goals/templates/goals/detail.html
-#: planner/templates/planner/_session.html
+#: learning_studio/templates/learning_studio/note.html planner/templates/planner/_session.html
 msgid "Edit"
 msgstr "बदलें"
 
@@ -694,7 +703,9 @@ msgstr "इसे वापस नहीं लाया जा सकता। 
 
 #: goals/templates/goals/confirm_delete.html goals/templates/goals/form.html
 #: goals/templates/goals/topic_bulk_form.html goals/templates/goals/topic_form.html
-#: planner/templates/planner/session_form.html
+#: learning_studio/templates/learning_studio/note_delete.html
+#: learning_studio/templates/learning_studio/note_form.html
+#: learning_studio/templates/learning_studio/report.html planner/templates/planner/session_form.html
 msgid "Cancel"
 msgstr "रद्द करें"
 
@@ -718,7 +729,8 @@ msgstr "फिर से खोलें"
 msgid "Mark as completed"
 msgstr "पूरा हुआ मानें"
 
-#: goals/templates/goals/detail.html
+#: goals/templates/goals/detail.html learning_studio/templates/learning_studio/note.html
+#: learning_studio/templates/learning_studio/note_delete.html
 msgid "Delete"
 msgstr "हटाएँ"
 
@@ -860,6 +872,11 @@ msgstr "पब्लिश हुए: %(count)d"
 msgid "Unpublished: %(count)d"
 msgstr "अनपब्लिश हुए: %(count)d"
 
+#: learning_studio/admin.py
+#, python-format
+msgid "Reports closed: %(count)d"
+msgstr "बंद की गई रिपोर्ट: %(count)d"
+
 #: learning_studio/api/views.py
 msgid "This question is not open. Load the quiz again."
 msgstr "यह सवाल अभी खुला नहीं है। क्विज़ फिर से लोड करें।"
@@ -881,8 +898,40 @@ msgid "Your answer is not complete. Fill in everything, and use each place only 
 msgstr "आपका जवाब पूरा नहीं है। सब कुछ भरें, और हर जगह सिर्फ़ एक बार चुनें।"
 
 #: learning_studio/exceptions.py
+msgid "You have reached the limit for notes. Delete some old ones first."
+msgstr "नोट्स की सीमा पूरी हो गई है। पहले कुछ पुराने नोट हटाएँ।"
+
+#: learning_studio/exceptions.py
+msgid "Choose one of your own topics."
+msgstr "अपने ही टॉपिक में से चुनें।"
+
+#: learning_studio/exceptions.py
+msgid "You have sent many reports today. Please try again tomorrow."
+msgstr "आप आज बहुत सी रिपोर्ट भेज चुके हैं। कृपया कल फिर कोशिश करें।"
+
+#: learning_studio/exceptions.py
 msgid "Answer every question first."
 msgstr "पहले हर सवाल का जवाब दें।"
+
+#: learning_studio/forms.py
+msgid "Topic (optional)"
+msgstr "टॉपिक (ज़रूरी नहीं)"
+
+#: learning_studio/forms.py
+msgid "Title"
+msgstr "शीर्षक"
+
+#: learning_studio/forms.py learning_studio/templates/learning_studio/note_form.html
+msgid "Note"
+msgstr "नोट"
+
+#: learning_studio/forms.py
+msgid "Use **bold**, `code`, and lines that start with - for a list."
+msgstr "**मोटा**, `code`, और सूची के लिए - से शुरू होने वाली लाइनें लिख सकते हैं।"
+
+#: learning_studio/forms.py
+msgid "What is the problem?"
+msgstr "समस्या क्या है?"
 
 #: learning_studio/game_views.py learning_studio/templates/learning_studio/game_result.html
 #: learning_studio/templates/learning_studio/game_round.html
@@ -960,6 +1009,66 @@ msgstr "गलती ढूँढें"
 msgid "Timed challenge"
 msgstr "समय वाली चुनौती"
 
+#: learning_studio/models.py progress/models.py
+msgid "Lesson"
+msgstr "पाठ"
+
+#: learning_studio/models.py
+msgid "Quiz question"
+msgstr "क्विज़ का सवाल"
+
+#: learning_studio/models.py
+msgid "Flashcard"
+msgstr "फ़्लैशकार्ड"
+
+#: learning_studio/models.py
+msgid "Exercise"
+msgstr "अभ्यास"
+
+#: learning_studio/models.py
+msgid "Something is wrong"
+msgstr "कुछ गलत है"
+
+#: learning_studio/models.py
+msgid "I do not understand it"
+msgstr "मुझे समझ नहीं आया"
+
+#: learning_studio/models.py
+msgid "Spelling or translation"
+msgstr "वर्तनी या अनुवाद"
+
+#: learning_studio/models.py
+msgid "Copied from somewhere else"
+msgstr "कहीं और से कॉपी किया हुआ"
+
+#: learning_studio/models.py
+msgid "Something else"
+msgstr "कुछ और"
+
+#: learning_studio/models.py
+msgid "Open"
+msgstr "खुली"
+
+#: learning_studio/models.py
+msgid "Resolved"
+msgstr "हल हो गई"
+
+#: learning_studio/models.py
+msgid "Rejected"
+msgstr "अस्वीकृत"
+
+#: learning_studio/note_views.py
+msgid "Your note is deleted."
+msgstr "आपका नोट हटा दिया गया।"
+
+#: learning_studio/note_views.py
+msgid "Your note is saved."
+msgstr "आपका नोट सेव हो गया।"
+
+#: learning_studio/note_views.py
+msgid "Thank you. We will look at it."
+msgstr "धन्यवाद। हम इसे देखेंगे।"
+
 #: learning_studio/templates/learning_studio/_exercise_input.html
 msgid "What belongs in the gap ___?"
 msgstr "खाली जगह ___ में क्या आएगा?"
@@ -979,6 +1088,11 @@ msgstr "हर लाइन की जगह चुनें।"
 #: learning_studio/templates/learning_studio/_exercise_input.html
 msgid "Place"
 msgstr "जगह"
+
+#: learning_studio/templates/learning_studio/_report_link.html
+#: learning_studio/templates/learning_studio/report.html
+msgid "Report a mistake"
+msgstr "गलती बताएँ"
 
 #: learning_studio/templates/learning_studio/exercise.html
 #: learning_studio/templates/learning_studio/practice.html
@@ -1120,6 +1234,10 @@ msgid "Continue"
 msgstr "जारी रखें"
 
 #: learning_studio/templates/learning_studio/games.html
+msgid "Everything mixed"
+msgstr "सब कुछ मिला-जुला"
+
+#: learning_studio/templates/learning_studio/games.html
 msgid "Best result"
 msgstr "सबसे अच्छा नतीजा"
 
@@ -1154,8 +1272,8 @@ msgstr "अगले लेवल के लिए अभी हल करने
 
 #: learning_studio/templates/learning_studio/games.html
 #, python-format
-msgid "Everything mixed, %(challenge_minutes)s minutes"
-msgstr "सब कुछ मिला-जुला, %(challenge_minutes)s मिनट"
+msgid "Time: %(seconds)s seconds"
+msgstr "समय: %(seconds)s सेकंड"
 
 #: learning_studio/templates/learning_studio/lesson.html
 msgid "Preview for administrators. Learners cannot see this page."
@@ -1172,6 +1290,92 @@ msgstr "जाँचें और पाठ पूरा करें"
 #: learning_studio/templates/learning_studio/lesson.html
 msgid "Next lesson"
 msgstr "अगला पाठ"
+
+#: learning_studio/templates/learning_studio/note.html
+#: learning_studio/templates/learning_studio/notes.html
+#: learning_studio/templates/learning_studio/topic.html
+msgid "My notes"
+msgstr "मेरे नोट्स"
+
+#: learning_studio/templates/learning_studio/note.html planner/models.py
+msgid "Revision"
+msgstr "दोहराना"
+
+#: learning_studio/templates/learning_studio/note.html
+msgid "When do you want to see this note again?"
+msgstr "यह नोट फिर कब देखना चाहते हैं?"
+
+#: learning_studio/templates/learning_studio/note.html
+msgid "Do not remind me"
+msgstr "याद न दिलाएँ"
+
+#: learning_studio/templates/learning_studio/note.html
+#, python-format
+msgid "This note comes back on %(date)s."
+msgstr "यह नोट %(date)s को फिर दिखेगा।"
+
+#: learning_studio/templates/learning_studio/note.html
+#, python-format
+msgid "Days: %(days)s"
+msgstr "दिन: %(days)s"
+
+#: learning_studio/templates/learning_studio/note_delete.html
+msgid "Delete note"
+msgstr "नोट हटाएँ"
+
+#: learning_studio/templates/learning_studio/note_delete.html
+msgid "A deleted note cannot be brought back."
+msgstr "हटाया हुआ नोट वापस नहीं लाया जा सकता।"
+
+#: learning_studio/templates/learning_studio/note_form.html
+msgid "Edit note"
+msgstr "नोट बदलें"
+
+#: learning_studio/templates/learning_studio/note_form.html
+#: learning_studio/templates/learning_studio/notes.html
+#: learning_studio/templates/learning_studio/topic.html
+msgid "New note"
+msgstr "नया नोट"
+
+#: learning_studio/templates/learning_studio/note_form.html
+msgid "Save note"
+msgstr "नोट सेव करें"
+
+#: learning_studio/templates/learning_studio/notes.html
+msgid "Only you can read your notes."
+msgstr "आपके नोट्स सिर्फ़ आप पढ़ सकते हैं।"
+
+#: learning_studio/templates/learning_studio/notes.html
+msgid "Search your notes"
+msgstr "अपने नोट्स में खोजें"
+
+#: learning_studio/templates/learning_studio/notes.html
+msgid "Search"
+msgstr "खोजें"
+
+#: learning_studio/templates/learning_studio/notes.html
+msgid "To revise today"
+msgstr "आज दोहराने हैं"
+
+#: learning_studio/templates/learning_studio/notes.html
+msgid "No note contains all these words."
+msgstr "किसी नोट में ये सारे शब्द नहीं हैं।"
+
+#: learning_studio/templates/learning_studio/notes.html
+msgid "You have no notes yet."
+msgstr "अभी आपका कोई नोट नहीं है।"
+
+#: learning_studio/templates/learning_studio/notes.html
+msgid "Pages"
+msgstr "पेज"
+
+#: learning_studio/templates/learning_studio/notes.html
+msgid "Newer"
+msgstr "नए"
+
+#: learning_studio/templates/learning_studio/notes.html
+msgid "Older"
+msgstr "पुराने"
 
 #: learning_studio/templates/learning_studio/practice.html
 msgid "No time limit and no points. Try as often as you like."
@@ -1259,6 +1463,10 @@ msgstr "इस टॉपिक के लिए अभी क्विज़ न
 msgid "With a timer: %(question_seconds)s seconds for each question"
 msgstr "टाइमर के साथ: हर सवाल के लिए %(question_seconds)s सेकंड"
 
+#: learning_studio/templates/learning_studio/report.html
+msgid "Send the report"
+msgstr "रिपोर्ट भेजें"
+
 #: learning_studio/templates/learning_studio/topic.html
 msgid "Learn"
 msgstr "सीखें"
@@ -1294,6 +1502,10 @@ msgstr "खेल खोलें"
 #: learning_studio/templates/learning_studio/topic.html
 msgid "Open the exercises"
 msgstr "अभ्यास खोलें"
+
+#: learning_studio/templates/learning_studio/topic.html
+msgid "You have no notes for this topic yet."
+msgstr "इस टॉपिक के लिए अभी आपका कोई नोट नहीं है।"
 
 #: learning_studio/templates/learning_studio/topic.html
 msgid "You have finished all lessons. Pass the quiz to finish this topic, or mark it as done yourself."
@@ -1385,10 +1597,6 @@ msgstr "ज़रूरत हो तो बदल दें।"
 #: planner/models.py
 msgid "Study"
 msgstr "पढ़ाई"
-
-#: planner/models.py
-msgid "Revision"
-msgstr "दोहराना"
 
 #: planner/models.py
 msgid "Planned"
@@ -1629,10 +1837,6 @@ msgid "The session has a new time."
 msgstr "सेशन को नया समय मिल गया है।"
 
 #: progress/models.py
-msgid "Lesson"
-msgstr "पाठ"
-
-#: progress/models.py
 msgid "Game"
 msgstr "खेल"
 
@@ -1708,6 +1912,10 @@ msgstr "मुख्य"
 #: templates/base.html
 msgid "Open menu"
 msgstr "मेन्यू खोलें"
+
+#: templates/base.html
+msgid "Notes"
+msgstr "नोट्स"
 
 #: templates/base.html
 msgid "Admin"

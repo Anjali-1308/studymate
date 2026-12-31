@@ -21,6 +21,9 @@
       <p class="mb-0">{% translate "No sessions today." %}</p>
     {% endif %}
   </section>
+  {% if note_count %}
+    <div class="alert alert-info">{% blocktranslate with number=note_count %}Notes to revise today: {{ number }}.{% endblocktranslate %} <a href="{% url 'learning_studio:notes' %}">{% translate "Open the notes" %}</a></div>
+  {% endif %}
   {% if weak_attempts %}
     <section class="mb-4" aria-labelledby="weak-heading">
       <h2 class="h5" id="weak-heading">{% translate "Worth revising" %}</h2>

@@ -5,6 +5,10 @@ from . import views
 app_name = "learning_api"
 
 urlpatterns = [
+    path("notes/", views.NoteListView.as_view(), name="notes"),
+    path("notes/<int:pk>/", views.NoteView.as_view(), name="note"),
+    path("notes/<int:pk>/revision/", views.NoteRevisionView.as_view(), name="note_revision"),
+    path("reports/", views.ReportView.as_view(), name="reports"),
     path("<int:goal_id>/<int:topic_id>/", views.LessonListView.as_view(), name="lessons"),
     path("<int:goal_id>/<int:topic_id>/quiz/", views.QuizListView.as_view(), name="quiz"),
     path(

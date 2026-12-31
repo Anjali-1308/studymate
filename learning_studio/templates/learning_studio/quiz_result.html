@@ -25,6 +25,7 @@
           <div>{% translate "Your answer" %}: {{ answer.option.text|default:"–" }}</div>
           {% if not answer.is_correct %}{% for option in answer.question.options.all %}{% if option.is_correct %}<div>{% translate "Right answer" %}: {{ option.text }}</div>{% endif %}{% endfor %}{% endif %}
           <div class="text-body-secondary">{{ answer.question.explanation }}</div>
+          {% include "learning_studio/_report_link.html" with kind="question" content=answer.question %}
         </li>
       {% endfor %}
     </ol>

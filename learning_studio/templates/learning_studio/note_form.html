@@ -1,0 +1,12 @@
+{% extends "base_card.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Note" %} | StudyMate{% endblock %}
+{% block card %}
+  <h1 class="h4">{% if form.instance.pk %}{% translate "Edit note" %}{% else %}{% translate "New note" %}{% endif %}</h1>
+  <form method="post" novalidate data-warn-unsaved>
+    {% include "partials/form_fields.html" %}
+    <button class="btn btn-primary" type="submit">{% translate "Save note" %}</button>
+    <a class="btn btn-link" href="{% if form.instance.pk %}{% url 'learning_studio:note' form.instance.pk %}{% else %}{% url 'learning_studio:notes' %}{% endif %}">{% translate "Cancel" %}</a>
+  </form>
+  <script src="{% static 'js/unsaved.js' %}" defer></script>
+{% endblock %}

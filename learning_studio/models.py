@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -34,6 +35,7 @@ class TopicContent(SharedContent):
 
     topic = models.ForeignKey(CatalogTopic, on_delete=models.PROTECT, related_name="lessons")
     title = models.CharField(max_length=200)
+    description = models.CharField(max_length=300, blank=True)
     level = models.CharField(max_length=20, choices=Level.choices, default=Level.BEGINNER)
     sequence = models.PositiveSmallIntegerField(default=1)
 
@@ -364,7 +366,7 @@ class GameRound(models.Model):
     total = models.PositiveSmallIntegerField()
     points = models.PositiveIntegerField(default=0)
     started_at = models.DateTimeField(auto_now_add=True)
-    # Only for the timed challenge.
+    # Only for games with a time limit.
     ends_at = models.DateTimeField(null=True, blank=True)
     finished_at = models.DateTimeField(null=True, blank=True)
 
@@ -404,3 +406,107 @@ class ExerciseSubmission(models.Model):
 
     def __str__(self):
         return f"Exercise {self.exercise_id} of user {self.user_id}"
+
+
+class GameSetting(models.Model):
+    """Changes the defaults of a game. A game without a row uses the defaults."""
+
+    game = models.CharField(max_length=20, choices=GameRound.Game.choices, unique=True)
+    is_enabled = models.BooleanField(default=True)
+    size = models.PositiveSmallIntegerField(
+        default=5,
+        validators=[MinValueValidator(1), MaxValueValidator(30)],
+        help_text="The most exercises in one round.",
+    )
+    seconds = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(30), MaxValueValidator(3600)],
+        help_text="Time for the whole round. Empty means no time limit.",
+    )
+
+    class Meta:
+        ordering = ["game"]
+
+    def __str__(self):
+        return self.get_game_display()
+
+
+# --- Notes ----------------------------------------------------------------------------
+
+
+class UserNote(models.Model):
+    """Private. Never register this model in the admin site."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="notes"
+    )
+    # Notes stay when the topic is deleted.
+    topic = models.ForeignKey(
+        LearningTopic, on_delete=models.SET_NULL, null=True, blank=True, related_name="notes"
+    )
+    title = models.CharField(max_length=200)
+    body = models.TextField(blank=True, max_length=20000)
+    revise_on = models.DateField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated_at", "-id"]
+        indexes = [
+            models.Index(fields=["user", "-updated_at"], name="notes_newest_first"),
+            models.Index(fields=["user", "revise_on"], name="notes_to_revise"),
+        ]
+
+    def __str__(self):
+        # Without the title, so that it never appears in a log.
+        return f"Note {self.pk} of user {self.user_id}"
+
+
+# --- Reports --------------------------------------------------------------------------
+
+
+class ContentReport(models.Model):
+    """A learner found a mistake in shared content."""
+
+    class Kind(models.TextChoices):
+        LESSON = "lesson", _("Lesson")
+        QUESTION = "question", _("Quiz question")
+        CARD = "card", _("Flashcard")
+        EXERCISE = "exercise", _("Exercise")
+
+    class Reason(models.TextChoices):
+        WRONG = "wrong", _("Something is wrong")
+        UNCLEAR = "unclear", _("I do not understand it")
+        LANGUAGE = "language", _("Spelling or translation")
+        COPYRIGHT = "copyright", _("Copied from somewhere else")
+        OTHER = "other", _("Something else")
+
+    class Status(models.TextChoices):
+        OPEN = "open", _("Open")
+        RESOLVED = "resolved", _("Resolved")
+        REJECTED = "rejected", _("Rejected")
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="content_reports"
+    )
+    kind = models.CharField(max_length=20, choices=Kind.choices)
+    object_id = models.PositiveBigIntegerField()
+    # How the content was called at that time, also after it was changed or deleted.
+    title = models.CharField(max_length=200)
+    reason = models.CharField(max_length=20, choices=Reason.choices)
+    message = models.TextField(blank=True, max_length=1000)
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.OPEN)
+    admin_note = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    closed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        indexes = [
+            models.Index(fields=["status", "-created_at"], name="reports_by_status"),
+            models.Index(fields=["kind", "object_id"], name="reports_of_content"),
+        ]
+
+    def __str__(self):
+        return f"{self.kind}: {self.title}"

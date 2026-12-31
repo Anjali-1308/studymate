@@ -55,7 +55,11 @@ jobs:
       - name: Check the project and database
         run: python manage.py check --database default --fail-level WARNING
       - name: Test
-        run: python manage.py test
+        shell: bash  # with pipefail, so tee does not hide a failure
+        run: python manage.py test 2>&1 | tee test.log
+      - name: Show failed tests
+        if: failure() && hashFiles('test.log') != ''
+        run: python .github/report_failures.py test.log
       - name: Check production settings
         run: python manage.py check --deploy --settings=config.settings.prod
         env:

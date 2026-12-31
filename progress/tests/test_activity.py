@@ -26,7 +26,7 @@ class ActivityLogTests(PlannerTestMixin, TestCase):
         self.assertEqual(entry.local_date, datetime.date(2027, 1, 6))
 
     def test_finished_session_is_logged_and_undo_removes_it(self):
-        session = self.add_own()
+        session, _warning = self.add_own()
         planner.set_done(self.user, session.pk, True, studied_minutes=40)
         entry = StudyActivityLog.objects.get()
         self.assertEqual((entry.minutes, entry.topic, entry.kind), (40, self.first, "session"))
@@ -34,7 +34,7 @@ class ActivityLogTests(PlannerTestMixin, TestCase):
         self.assertFalse(StudyActivityLog.objects.exists())
 
     def test_hours_stay_when_the_topic_is_deleted(self):
-        session = self.add_own()
+        session, _warning = self.add_own()
         planner.set_done(self.user, session.pk, True)
         self.first.delete()
         entry = StudyActivityLog.objects.get()

@@ -9,9 +9,12 @@ MAX_LENGTH = 3000
 
 log = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
 parts = re.split(r"^={70}\n(?=(?:ERROR|FAIL): )", log, flags=re.MULTILINE)[1:]
+# The last part is followed by the totals, and then by whatever the tests printed.
+parts = [re.split(r"^-{70}\n(?=Ran \d)", part, flags=re.MULTILINE)[0] for part in parts]
 reports = [(part.splitlines()[0], part) for part in parts]
-names = "\n".join(title for title, _ in reports)
-reports = [*reports[:MAX_TESTS], ("End of the test log", f"{names}\n{log[-800:]}")]
+totals = re.findall(r"^(?:Ran \d+ tests?|FAILED \().*", log, flags=re.MULTILINE)
+summary = "\n".join([*totals, *(title for title, _ in reports)]) or log[-MAX_LENGTH:]
+reports = [*reports[:MAX_TESTS], ("Summary", summary)]
 
 
 def escape(text):

@@ -21,6 +21,9 @@
 - A finished topic is revised after 2 and 7 days, for 15 minutes each, but not after the target date.
 - The scheduling rules are plain Python in `planner/scheduler.py`, without Django.
 - The generator never exceeds the daily limit. A manual change may, after a warning.
+- A lesson counts as completed when all its checks are answered correctly, in any language. Opening it is not enough.
+- The learner decides when a topic is done; finishing all lessons only suggests it.
+- `progress.record_activity()` is the one place that logs finished activities. Its event key prevents double counting.
 - AI-written syllabi are postponed. The Gemini API terms exclude services that people under 18 are likely to use.
 - `SyllabusRequest` counts searches without a result. It stores no user.
 - Profile pictures are private and served only by a view to their owner. Nginx must not serve the `media` folder publicly.

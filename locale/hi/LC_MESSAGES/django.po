@@ -58,7 +58,7 @@ msgstr "अगर खाता मौजूद है, तो रीसेट �
 msgid "Your password is changed. You can log in now."
 msgstr "आपका पासवर्ड बदल गया है। अब आप लॉग इन कर सकते हैं।"
 
-#: accounts/exceptions.py goals/exceptions.py planner/exceptions.py
+#: accounts/exceptions.py goals/exceptions.py learning_studio/exceptions.py planner/exceptions.py
 msgid "Something went wrong. Please try again."
 msgstr "कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।"
 
@@ -566,7 +566,8 @@ msgstr "सक्रिय"
 msgid "Paused"
 msgstr "रुका हुआ"
 
-#: goals/models.py planner/models.py
+#: goals/models.py learning_studio/templates/learning_studio/lesson.html
+#: learning_studio/templates/learning_studio/topic.html planner/models.py
 msgid "Completed"
 msgstr "पूरा हुआ"
 
@@ -833,6 +834,109 @@ msgstr "आपका लक्ष्य सेव हो गया है।"
 msgid "All"
 msgstr "सभी"
 
+#: learning_studio/admin.py syllabus/admin.py
+#, python-format
+msgid "Marked as checked: %(count)d"
+msgstr "जाँचे हुए माने गए: %(count)d"
+
+#: learning_studio/admin.py syllabus/admin.py
+#, python-format
+msgid "Published: %(count)d"
+msgstr "पब्लिश हुए: %(count)d"
+
+#: learning_studio/admin.py syllabus/admin.py
+#, python-format
+msgid "Unpublished: %(count)d"
+msgstr "अनपब्लिश हुए: %(count)d"
+
+#: learning_studio/exceptions.py
+msgid "Answer every question first."
+msgstr "पहले हर सवाल का जवाब दें।"
+
+#: learning_studio/models.py
+msgid "Draft"
+msgstr "ड्राफ़्ट"
+
+#: learning_studio/models.py
+msgid "Reviewed"
+msgstr "जाँचा हुआ"
+
+#: learning_studio/models.py
+msgid "Explanation"
+msgstr "व्याख्या"
+
+#: learning_studio/models.py
+msgid "Example"
+msgstr "उदाहरण"
+
+#: learning_studio/models.py
+msgid "Diagram"
+msgstr "चित्र"
+
+#: learning_studio/models.py
+msgid "Key points"
+msgstr "मुख्य बातें"
+
+#: learning_studio/models.py
+msgid "Summary"
+msgstr "सारांश"
+
+#: learning_studio/models.py learning_studio/templates/learning_studio/lesson.html
+msgid "Check yourself"
+msgstr "खुद को परखें"
+
+#: learning_studio/templates/learning_studio/lesson.html
+msgid "Preview for administrators. Learners cannot see this page."
+msgstr "एडमिन के लिए पूर्वावलोकन। सीखने वाले यह पेज नहीं देख सकते।"
+
+#: learning_studio/templates/learning_studio/lesson.html
+msgid "Right."
+msgstr "सही।"
+
+#: learning_studio/templates/learning_studio/lesson.html
+msgid "Not yet."
+msgstr "अभी नहीं।"
+
+#: learning_studio/templates/learning_studio/lesson.html
+msgid "Output"
+msgstr "आउटपुट"
+
+#: learning_studio/templates/learning_studio/lesson.html
+msgid "Check and finish the lesson"
+msgstr "जाँचें और पाठ पूरा करें"
+
+#: learning_studio/templates/learning_studio/lesson.html
+msgid "Next lesson"
+msgstr "अगला पाठ"
+
+#: learning_studio/templates/learning_studio/topic.html
+msgid "Learn"
+msgstr "सीखें"
+
+#: learning_studio/templates/learning_studio/topic.html
+msgid "There is no lesson for this topic yet. Study with your own book or notes and use the timer."
+msgstr "इस टॉपिक के लिए अभी कोई पाठ नहीं है। अपनी किताब या नोट्स से पढ़ें और टाइमर का इस्तेमाल करें।"
+
+#: learning_studio/templates/learning_studio/topic.html
+msgid "You have finished all lessons of this topic. If you feel sure, mark the topic as done."
+msgstr "आपने इस टॉपिक के सारे पाठ पूरे कर लिए हैं। अगर आपको भरोसा है, तो टॉपिक को पूरा मानें।"
+
+#: learning_studio/templates/learning_studio/topic.html
+msgid "Start the timer"
+msgstr "टाइमर शुरू करें"
+
+#: learning_studio/templates/learning_studio/topic.html
+msgid "Mark the topic as done"
+msgstr "टॉपिक को पूरा मानें"
+
+#: learning_studio/views.py
+msgid "Well done! This lesson is complete."
+msgstr "शाबाश! यह पाठ पूरा हुआ।"
+
+#: learning_studio/views.py
+msgid "Not all answers are right yet. Read the hints and try again."
+msgstr "अभी सारे जवाब सही नहीं हैं। संकेत पढ़ें और फिर से कोशिश करें।"
+
 #: planner/exceptions.py
 msgid "There is nothing to plan yet. Add topics to an active goal first."
 msgstr "अभी योजना बनाने के लिए कुछ नहीं है। पहले किसी सक्रिय लक्ष्य में टॉपिक जोड़ें।"
@@ -1014,7 +1118,7 @@ msgstr "वापस लें"
 msgid "Moved to %(date)s"
 msgstr "नया समय: %(date)s"
 
-#: planner/templates/planner/session_form.html
+#: planner/templates/planner/session_form.html progress/models.py
 msgid "Study session"
 msgstr "पढ़ाई का सेशन"
 
@@ -1033,6 +1137,10 @@ msgstr "सेशन सेव करें"
 #: planner/templates/planner/session_form.html
 msgid "Delete session"
 msgstr "सेशन हटाएँ"
+
+#: planner/templates/planner/study.html
+msgid "Open the lessons in a new tab"
+msgstr "पाठ नए टैब में खोलें"
 
 #: planner/templates/planner/study.html
 msgid "Study it again"
@@ -1135,20 +1243,9 @@ msgstr "छूटा हुआ सेशन सूची से हटा दि
 msgid "The session has a new time."
 msgstr "सेशन को नया समय मिल गया है।"
 
-#: syllabus/admin.py
-#, python-format
-msgid "Marked as checked: %(count)d"
-msgstr "जाँचे हुए माने गए: %(count)d"
-
-#: syllabus/admin.py
-#, python-format
-msgid "Published: %(count)d"
-msgstr "पब्लिश हुए: %(count)d"
-
-#: syllabus/admin.py
-#, python-format
-msgid "Unpublished: %(count)d"
-msgstr "अनपब्लिश हुए: %(count)d"
+#: progress/models.py
+msgid "Lesson"
+msgstr "पाठ"
 
 #: syllabus/admin.py
 #, python-format

@@ -1,0 +1,591 @@
+# python.intro | Your first Python program | आपका पहला पाइथन प्रोग्राम
+== text | What is Python? | पाइथन क्या है?
+en: A program is a list of instructions for a computer. **Python** is a language for writing those instructions. It reads almost like English, so it is a good first language. People use it for websites, data analysis, automation and AI.
+hi: प्रोग्राम कंप्यूटर के लिए निर्देशों की एक सूची है। **पाइथन** इन निर्देशों को लिखने की भाषा है। यह लगभग सरल अंग्रेज़ी जैसी दिखती है, इसलिए शुरुआत के लिए अच्छी है। इससे वेबसाइट, डेटा एनालिसिस, ऑटोमेशन और AI का काम होता है।
+== text | Setting up | सेटअप
+en: Download Python from python.org and install it. On Windows, tick **Add Python to PATH** during the installation. Then open the program called IDLE, choose File, then New File, and write your code there. Save it with a name that ends in `.py`, and press F5 to run it.
+hi: python.org से पाइथन डाउनलोड करके इंस्टॉल करें। Windows पर इंस्टॉल करते समय **Add Python to PATH** पर टिक करें। फिर IDLE नाम का प्रोग्राम खोलें, File और फिर New File चुनें, और वहाँ कोड लिखें। फ़ाइल को `.py` पर खत्म होने वाले नाम से सेव करें, और चलाने के लिए F5 दबाएँ।
+== example | Showing text | टेक्स्ट दिखाना
+en: `print()` shows something on the screen. Text goes between quotation marks. Python runs the lines from top to bottom.
+hi: `print()` स्क्रीन पर कुछ दिखाता है। टेक्स्ट कोटेशन मार्क के बीच लिखा जाता है। पाइथन लाइनों को ऊपर से नीचे चलाता है।
+code:
+print("Hello!")
+print("I am learning Python.")
+output:
+Hello!
+I am learning Python.
+== example | Comments | कमेंट
+en: Everything after `#` is a comment. Python ignores it. Use comments to explain why your code does something.
+hi: `#` के बाद की हर चीज़ कमेंट है। पाइथन उसे अनदेखा करता है। कमेंट से समझाएँ कि कोड कुछ क्यों कर रहा है।
+code:
+# Greet the learner
+print("Welcome")  # this part is ignored
+output:
+Welcome
+== key_points | Remember | याद रखें
+en: - `print()` shows text on the screen.
+en: - Text needs quotation marks.
+en: - Lines run from top to bottom.
+en: - `#` starts a comment.
+hi: - `print()` स्क्रीन पर टेक्स्ट दिखाता है।
+hi: - टेक्स्ट के लिए कोटेशन मार्क ज़रूरी हैं।
+hi: - लाइनें ऊपर से नीचे चलती हैं।
+hi: - `#` से कमेंट शुरू होता है।
+== check
+en: Which line shows the word Hi?
+hi: कौन सी लाइन Hi शब्द दिखाती है?
+* print("Hi")
+- print(Hi)
+- show "Hi"
+why: Text must be inside quotation marks, and the command is print(). | टेक्स्ट कोटेशन मार्क के अंदर होना चाहिए, और निर्देश print() है।
+== check
+en: What does Python do with a comment?
+hi: पाइथन कमेंट के साथ क्या करता है?
+- It shows it on the screen | उसे स्क्रीन पर दिखाता है
+* It ignores it | उसे अनदेखा करता है
+- It stops the program | प्रोग्राम रोक देता है
+why: Comments are only for people who read the code. | कमेंट सिर्फ़ कोड पढ़ने वाले लोगों के लिए होते हैं।
+
+# python.variables | Variables and input | वेरिएबल और इनपुट
+== text | A name for a value | मान का एक नाम
+en: A **variable** is a name for a value, like a label on a box. The sign `=` puts the value on the right into the name on the left. Later you can use the name instead of the value.
+hi: **वेरिएबल** किसी मान का नाम है, जैसे डिब्बे पर लगा लेबल। `=` चिह्न दाईं ओर का मान बाईं ओर के नाम में रखता है। बाद में आप मान की जगह नाम का इस्तेमाल कर सकते हैं।
+== example | Making and changing a variable | वेरिएबल बनाना और बदलना
+en: The value of a variable can change. The last value counts.
+hi: वेरिएबल का मान बदल सकता है। आखिरी मान गिना जाता है।
+code:
+score = 10
+print(score)
+score = 15
+print("New score:", score)
+output:
+10
+New score: 15
+== text | Good names | अच्छे नाम
+en: Names may contain letters, digits and `_`, but they cannot start with a digit or contain spaces. Capital letters matter: `age` and `Age` are two different names. Choose names that say what is inside, such as `total_marks`.
+hi: नाम में अक्षर, अंक और `_` हो सकते हैं, पर नाम अंक से शुरू नहीं हो सकता और उसमें खाली जगह नहीं हो सकती। बड़े और छोटे अक्षर अलग माने जाते हैं: `age` और `Age` दो अलग नाम हैं। ऐसे नाम चुनें जो बताएँ कि अंदर क्या है, जैसे `total_marks`।
+== example | Text with a variable inside | टेक्स्ट के अंदर वेरिएबल
+en: Put `f` before the quotation marks and the name inside `{}`. Python fills in the value.
+hi: कोटेशन मार्क से पहले `f` लिखें और नाम को `{}` के अंदर। पाइथन वहाँ मान भर देता है।
+code:
+name = "Asha"
+city = "Pune"
+print(f"{name} lives in {city}.")
+output:
+Asha lives in Pune.
+== text | Asking the user | यूज़र से पूछना
+en: `input()` shows a question and waits for an answer: `name = input("Your name: ")`. The answer is always **text**, even if the user types a number. Use `int()` to turn it into a whole number: `age = int(input("Your age: "))`.
+hi: `input()` सवाल दिखाता है और जवाब का इंतज़ार करता है: `name = input("Your name: ")`। जवाब हमेशा **टेक्स्ट** होता है, चाहे यूज़र अंक ही लिखे। उसे पूर्ण संख्या बनाने के लिए `int()` लगाएँ: `age = int(input("Your age: "))`।
+== key_points | Remember | याद रखें
+en: - `=` stores a value under a name.
+en: - A variable can get a new value at any time.
+en: - `input()` always gives text.
+hi: - `=` मान को एक नाम में रखता है।
+hi: - वेरिएबल को कभी भी नया मान मिल सकता है।
+hi: - `input()` हमेशा टेक्स्ट देता है।
+== check
+en: Which name is allowed for a variable?
+hi: वेरिएबल के लिए कौन सा नाम सही है?
+- 2nd_mark
+* second_mark
+- second mark
+why: A name cannot start with a digit or contain a space. | नाम अंक से शुरू नहीं हो सकता और उसमें खाली जगह नहीं हो सकती।
+== check
+en: The user types 5 in x = input(). What is in x?
+hi: x = input() पर यूज़र 5 लिखता है। x में क्या है?
+- The number 5 | संख्या 5
+* The text "5" | टेक्स्ट "5"
+- Nothing | कुछ नहीं
+why: input() always gives text. int(x) makes it a number. | input() हमेशा टेक्स्ट देता है। int(x) उसे संख्या बनाता है।
+
+# python.types | Data types and operators | डेटा टाइप और ऑपरेटर
+== text | Four basic types | चार बुनियादी टाइप
+en: Every value has a type. `int` is a whole number such as 7. `float` is a number with a decimal point such as 3.5. `str` is text such as "hello". `bool` is either `True` or `False`.
+hi: हर मान का एक टाइप होता है। `int` पूर्ण संख्या है, जैसे 7। `float` दशमलव वाली संख्या है, जैसे 3.5। `str` टेक्स्ट है, जैसे "hello"। `bool` या तो `True` होता है या `False`।
+== example | Looking at the type | टाइप देखना
+en: `type()` tells you the type of a value.
+hi: `type()` किसी मान का टाइप बताता है।
+code:
+print(type(7))
+print(type(3.5))
+print(type("hello"))
+print(type(True))
+output:
+<class 'int'>
+<class 'float'>
+<class 'str'>
+<class 'bool'>
+== example | Calculating | हिसाब करना
+en: `/` divides and always gives a decimal number. `//` gives only the whole part, and `%` gives the remainder. `**` means "to the power of".
+hi: `/` भाग देता है और हमेशा दशमलव संख्या देता है। `//` सिर्फ़ पूर्ण भाग देता है, और `%` शेषफल। `**` का मतलब घात है।
+code:
+print(17 + 5)
+print(17 / 5)
+print(17 // 5)
+print(17 % 5)
+print(2 ** 3)
+output:
+22
+3.4
+3
+2
+8
+== example | Same sign, different type | एक चिह्न, अलग टाइप
+en: With text, `+` joins and `*` repeats. Text and a number cannot be added; convert one of them first.
+hi: टेक्स्ट के साथ `+` जोड़ता है और `*` दोहराता है। टेक्स्ट और संख्या को सीधे नहीं जोड़ सकते; पहले किसी एक को बदलें।
+code:
+print("5" + "5")
+print(int("5") + int("5"))
+print("ha" * 3)
+output:
+55
+10
+hahaha
+== key_points | Remember | याद रखें
+en: - `int`, `float`, `str` and `bool` are the basic types.
+en: - `//` gives the whole part and `%` the remainder.
+en: - `int()`, `float()` and `str()` convert values.
+hi: - `int`, `float`, `str` और `bool` बुनियादी टाइप हैं।
+hi: - `//` पूर्ण भाग देता है और `%` शेषफल।
+hi: - `int()`, `float()` और `str()` मान का टाइप बदलते हैं।
+== check
+en: What is 14 % 4?
+hi: 14 % 4 कितना है?
+- 3
+* 2
+- 3.5
+why: 4 goes into 14 three times, and 2 is left over. | 14 में 4 तीन बार जाता है और 2 बचता है।
+== check
+en: What does print("3" + "4") show?
+hi: print("3" + "4") क्या दिखाता है?
+- 7
+* 34
+- An error | एरर
+why: Both values are text, so + joins them. | दोनों मान टेक्स्ट हैं, इसलिए + उन्हें जोड़कर लिखता है।
+
+# python.conditions | Making decisions | फ़ैसले लेना
+== text | Comparing | तुलना करना
+en: A comparison is either `True` or `False`. Use `==` for equal, `!=` for not equal, and `<`, `>`, `<=`, `>=`. Be careful: one `=` stores a value, two `==` compare.
+hi: तुलना का जवाब `True` या `False` होता है। बराबर के लिए `==`, बराबर नहीं के लिए `!=`, और `<`, `>`, `<=`, `>=` का इस्तेमाल करें। ध्यान दें: एक `=` मान रखता है, दो `==` तुलना करते हैं।
+== example | if, elif and else | if, elif और else
+en: Python checks from top to bottom and runs only the first block that is true. The spaces at the start of a line matter: they show what belongs to the condition. Use four spaces.
+hi: पाइथन ऊपर से नीचे जाँचता है और सिर्फ़ पहला सही ब्लॉक चलाता है। लाइन की शुरुआत की खाली जगह ज़रूरी है: उससे पता चलता है कि कौन सी लाइन शर्त के अंदर है। चार स्पेस लगाएँ।
+code:
+marks = 72
+if marks >= 80:
+    print("Excellent")
+elif marks >= 60:
+    print("Good")
+else:
+    print("Keep practising")
+output:
+Good
+== example | Joining conditions | शर्तें जोड़ना
+en: `and` needs both to be true, `or` needs at least one, and `not` turns the answer around.
+hi: `and` में दोनों सही होने चाहिए, `or` में कम से कम एक, और `not` जवाब उल्टा कर देता है।
+code:
+age = 20
+has_ticket = False
+print(age >= 18 and has_ticket)
+print(age >= 18 or has_ticket)
+print(not has_ticket)
+output:
+False
+True
+True
+== key_points | Remember | याद रखें
+en: - `==` compares, `=` stores.
+en: - Only the first true block runs.
+en: - Every condition line ends with `:`, and the block is indented.
+hi: - `==` तुलना करता है, `=` मान रखता है।
+hi: - सिर्फ़ पहला सही ब्लॉक चलता है।
+hi: - शर्त की हर लाइन `:` पर खत्म होती है, और ब्लॉक थोड़ा अंदर लिखा जाता है।
+== check
+en: marks is 85. In the example with if, elif and else, how many messages appear?
+hi: marks 85 है। if, elif और else वाले उदाहरण में कितने संदेश दिखेंगे?
+* 1
+- 2
+- 3
+why: Python stops at the first true condition, although 85 is also more than 60. | पाइथन पहली सही शर्त पर रुक जाता है, भले ही 85, 60 से भी ज़्यादा है।
+== check
+en: Which one compares two values?
+hi: दो मानों की तुलना कौन करता है?
+- a = b
+* a == b
+why: A single = stores a value. | एक = मान रखता है।
+
+# python.loops | Repeating with loops | लूप से दोहराना
+== text | Why loops? | लूप क्यों?
+en: A **loop** repeats lines of code, so you do not have to write them again. Use `for` when you know how often or over which items. Use `while` when you repeat as long as something is true.
+hi: **लूप** कोड की लाइनों को दोहराता है, ताकि आपको उन्हें बार-बार न लिखना पड़े। जब पता हो कि कितनी बार या किन चीज़ों पर दोहराना है, तब `for` लगाएँ। जब तक कोई बात सही रहे तब तक दोहराना हो, तो `while` लगाएँ।
+== example | Counting with range | range से गिनना
+en: `range(1, 4)` gives 1, 2 and 3. The last number is not included.
+hi: `range(1, 4)` से 1, 2 और 3 मिलते हैं। आखिरी संख्या शामिल नहीं होती।
+code:
+for number in range(1, 4):
+    print("Round", number)
+print("Done")
+output:
+Round 1
+Round 2
+Round 3
+Done
+== example | Adding up | जोड़ते जाना
+en: Start with a total of 0 and add one number in each round.
+hi: कुल 0 से शुरू करें और हर बार एक संख्या जोड़ें।
+code:
+total = 0
+for price in [20, 35, 10]:
+    total = total + price
+print(total)
+output:
+65
+== example | Repeating with while | while से दोहराना
+en: Something inside the loop must change. Otherwise the loop never ends. If that happens, press Ctrl and C to stop the program.
+hi: लूप के अंदर कुछ बदलना ज़रूरी है। नहीं तो लूप कभी खत्म नहीं होगा। ऐसा हो जाए तो प्रोग्राम रोकने के लिए Ctrl और C दबाएँ।
+code:
+count = 3
+while count > 0:
+    print(count)
+    count = count - 1
+print("Go!")
+output:
+3
+2
+1
+Go!
+== text | Leaving early | पहले बाहर आना
+en: `break` leaves the loop at once. `continue` skips the rest of this round and goes on with the next one.
+hi: `break` लूप से तुरंत बाहर ले आता है। `continue` इस बार का बाकी हिस्सा छोड़कर अगली बार पर चला जाता है।
+== key_points | Remember | याद रखें
+en: - `for` goes through items, `while` repeats as long as a condition is true.
+en: - `range(a, b)` stops before b.
+en: - `break` ends the loop, `continue` goes to the next round.
+hi: - `for` एक-एक चीज़ पर चलता है, `while` शर्त सही रहने तक।
+hi: - `range(a, b)` b से पहले रुक जाता है।
+hi: - `break` लूप खत्म करता है, `continue` अगली बार पर जाता है।
+== check
+en: What is the last number of range(1, 6)?
+hi: range(1, 6) की आखिरी संख्या क्या है?
+- 6
+* 5
+- 4
+why: range stops before the second number. | range दूसरी संख्या से पहले रुक जाता है।
+== check
+en: When does a while loop run forever?
+hi: while लूप कब कभी नहीं रुकता?
+* When its condition stays true | जब उसकी शर्त हमेशा सही रहे
+- When it contains print | जब उसमें print हो
+- When it counts down | जब वह उल्टी गिनती करे
+why: The loop ends only when the condition becomes false, or at break. | लूप तभी खत्म होता है जब शर्त गलत हो जाए, या break आए।
+
+# python.strings | Working with text | टेक्स्ट के साथ काम
+== text | Text is a row of characters | टेक्स्ट अक्षरों की कतार है
+en: Text in Python is called a **string**. Each character has a position, and counting starts at **0**. `word[0]` is the first character, and `word[-1]` is the last one.
+hi: पाइथन में टेक्स्ट को **स्ट्रिंग** कहते हैं। हर अक्षर की एक जगह होती है, और गिनती **0** से शुरू होती है। `word[0]` पहला अक्षर है, और `word[-1]` आखिरी।
+== example | Positions and slices | जगह और टुकड़े
+en: `word[0:3]` takes the characters at positions 0, 1 and 2. The end position is not included. `len()` counts the characters.
+hi: `word[0:3]` जगह 0, 1 और 2 के अक्षर लेता है। आखिरी जगह शामिल नहीं होती। `len()` अक्षर गिनता है।
+code:
+word = "Python"
+print(word[0])
+print(word[-1])
+print(word[0:3])
+print(len(word))
+output:
+P
+n
+Pyt
+6
+== example | Useful methods | काम के मेथड
+en: A method is a command that belongs to a value. You write it after a dot.
+hi: मेथड वह निर्देश है जो किसी मान के साथ जुड़ा होता है। उसे डॉट के बाद लिखते हैं।
+code:
+text = "  Good Morning  "
+print(text.strip())
+print(text.strip().lower())
+print("red,green,blue".split(","))
+print("cat".replace("c", "b"))
+output:
+Good Morning
+good morning
+['red', 'green', 'blue']
+bat
+== text | Strings do not change | स्ट्रिंग बदलती नहीं
+en: A method gives you a **new** string. The old one stays as it is. To keep the result, store it: `text = text.strip()`.
+hi: मेथड आपको एक **नई** स्ट्रिंग देता है। पुरानी वैसी ही रहती है। नतीजा रखना हो तो उसे सेव करें: `text = text.strip()`।
+== key_points | Remember | याद रखें
+en: - Positions start at 0.
+en: - `len()` gives the number of characters.
+en: - Methods return a new string.
+hi: - जगह की गिनती 0 से शुरू होती है।
+hi: - `len()` अक्षरों की गिनती देता है।
+hi: - मेथड नई स्ट्रिंग देते हैं।
+== check
+en: word = "Delhi". What is word[1]?
+hi: word = "Delhi"। word[1] क्या है?
+- D
+* e
+- l
+why: Counting starts at 0, so position 1 is the second character. | गिनती 0 से शुरू होती है, इसलिए जगह 1 दूसरा अक्षर है।
+== check
+en: name = "asha" and then name.upper(). What is in name now?
+hi: name = "asha" और फिर name.upper()। अब name में क्या है?
+- ASHA
+* asha
+why: upper() returns a new string. Without name = name.upper() the old one stays. | upper() नई स्ट्रिंग देता है। name = name.upper() लिखे बिना पुरानी ही रहती है।
+
+# python.lists | Lists and tuples | लिस्ट और टपल
+== text | Many values under one name | एक नाम में कई मान
+en: A **list** keeps several values in order, inside square brackets. You can add, change and remove values. A **tuple** looks similar but uses round brackets and cannot be changed.
+hi: **लिस्ट** कई मानों को क्रम से रखती है, चौकोर ब्रैकेट के अंदर। आप मान जोड़, बदल और हटा सकते हैं। **टपल** मिलता-जुलता है, पर गोल ब्रैकेट में लिखा जाता है और बदला नहीं जा सकता।
+== example | Changing a list | लिस्ट बदलना
+en: `append()` adds at the end, and `remove()` takes a value out. Positions start at 0, as in strings.
+hi: `append()` आखिर में जोड़ता है, और `remove()` मान निकालता है। स्ट्रिंग की तरह जगह 0 से शुरू होती है।
+code:
+fruits = ["apple", "mango"]
+fruits.append("banana")
+fruits[0] = "orange"
+fruits.remove("mango")
+print(fruits)
+print(len(fruits))
+output:
+['orange', 'banana']
+2
+== example | Going through a list | लिस्ट पर एक-एक करके जाना
+en: A `for` loop visits every value. `in` checks whether a value is in the list.
+hi: `for` लूप हर मान पर जाता है। `in` जाँचता है कि मान लिस्ट में है या नहीं।
+code:
+marks = [70, 45, 90]
+for mark in marks:
+    if mark >= 60:
+        print(mark, "passed")
+print(45 in marks)
+print(max(marks), sum(marks))
+output:
+70 passed
+90 passed
+True
+90 205
+== example | Sorting and slicing | क्रम में लगाना और टुकड़े
+en: `sorted()` gives a new sorted list and leaves the old one alone.
+hi: `sorted()` क्रम में लगी नई लिस्ट देता है और पुरानी को नहीं छेड़ता।
+code:
+numbers = [3, 1, 2]
+print(sorted(numbers))
+print(numbers)
+print(numbers[0:2])
+output:
+[1, 2, 3]
+[3, 1, 2]
+[3, 1]
+== key_points | Remember | याद रखें
+en: - Lists use `[]` and can change. Tuples use `()` and cannot.
+en: - `append()` adds one value at the end.
+en: - `in` checks whether a value is there.
+hi: - लिस्ट `[]` में होती है और बदल सकती है। टपल `()` में होता है और नहीं बदलता।
+hi: - `append()` आखिर में एक मान जोड़ता है।
+hi: - `in` जाँचता है कि मान मौजूद है या नहीं।
+== check
+en: a = [1, 2] and then a.append(3). What is a?
+hi: a = [1, 2] और फिर a.append(3)। a क्या है?
+* [1, 2, 3]
+- [3, 1, 2]
+- [1, 2]
+why: append() adds the value at the end of the same list. | append() उसी लिस्ट के आखिर में मान जोड़ता है।
+== check
+en: Which values fit best in a tuple?
+hi: टपल में कौन से मान रखना सबसे सही है?
+- A shopping list that changes | बदलती रहने वाली खरीदारी की सूची
+* A date of birth: day, month, year | जन्म तारीख: दिन, महीना, साल
+why: A date of birth never changes, and a tuple cannot be changed by mistake. | जन्म तारीख कभी नहीं बदलती, और टपल गलती से भी नहीं बदल सकता।
+
+# python.dicts | Dictionaries and sets | डिक्शनरी और सेट
+== text | Looking up by name | नाम से खोजना
+en: A **dictionary** stores pairs: a **key** and its **value**. You find a value by its key, as you find a phone number by a name. Each key appears only once.
+hi: **डिक्शनरी** जोड़े रखती है: एक **की** (key) और उसका **मान**। मान को उसकी की से खोजते हैं, जैसे नाम से फ़ोन नंबर। हर की सिर्फ़ एक बार होती है।
+== example | Reading and changing | पढ़ना और बदलना
+en: The same way of writing adds a new pair or changes an existing one.
+hi: लिखने का एक ही तरीका नया जोड़ा जोड़ता है या पुराने को बदलता है।
+code:
+marks = {"maths": 80, "science": 75}
+print(marks["maths"])
+marks["english"] = 90
+marks["science"] = 78
+print(marks)
+output:
+80
+{'maths': 80, 'science': 78, 'english': 90}
+== example | When a key is missing | जब की मौजूद न हो
+en: `marks["hindi"]` stops the program with an error when the key is missing. `get()` gives a value of your choice instead.
+hi: की मौजूद न हो तो `marks["hindi"]` एरर देकर प्रोग्राम रोक देता है। `get()` उसकी जगह आपका चुना हुआ मान देता है।
+code:
+marks = {"maths": 80}
+print(marks.get("hindi", 0))
+for subject, mark in marks.items():
+    print(subject, mark)
+output:
+0
+maths 80
+== example | Sets keep each value once | सेट हर मान एक बार रखता है
+en: A **set** has no order and no repeated values. It is useful for removing duplicates.
+hi: **सेट** में कोई क्रम नहीं होता और मान दोहराए नहीं जाते। दोहराव हटाने के लिए यह काम आता है।
+code:
+names = ["Ravi", "Asha", "Ravi"]
+unique = set(names)
+print(len(unique))
+print("Asha" in unique)
+output:
+2
+True
+== key_points | Remember | याद रखें
+en: - A dictionary connects keys with values.
+en: - `get()` is safe when a key may be missing.
+en: - A set keeps every value only once.
+hi: - डिक्शनरी की को मान से जोड़ती है।
+hi: - की न होने की आशंका हो तो `get()` सुरक्षित है।
+hi: - सेट हर मान को सिर्फ़ एक बार रखता है।
+== check
+en: d = {"a": 1} and then d["a"] = 5. How many pairs does d have?
+hi: d = {"a": 1} और फिर d["a"] = 5। d में कितने जोड़े हैं?
+* 1
+- 2
+why: The key "a" exists already, so its value is replaced. | "a" की पहले से है, इसलिए उसका मान बदल जाता है।
+== check
+en: What is len(set([1, 1, 2]))?
+hi: len(set([1, 1, 2])) कितना है?
+- 3
+* 2
+- 1
+why: The set contains only 1 and 2. | सेट में सिर्फ़ 1 और 2 हैं।
+
+# python.functions | Writing functions | फ़ंक्शन लिखना
+== text | One name for several steps | कई चरणों का एक नाम
+en: A **function** is a piece of code with a name. You write it once and use it as often as you like. `print()` and `len()` are functions that Python brings with it. With `def` you make your own.
+hi: **फ़ंक्शन** कोड का एक टुकड़ा है जिसका एक नाम होता है। उसे एक बार लिखें और जितनी बार चाहें इस्तेमाल करें। `print()` और `len()` पाइथन के अपने फ़ंक्शन हैं। `def` से आप अपना फ़ंक्शन बनाते हैं।
+== example | Giving values to a function | फ़ंक्शन को मान देना
+en: The names in the brackets are parameters. They receive the values when you call the function.
+hi: ब्रैकेट में लिखे नाम पैरामीटर हैं। फ़ंक्शन को बुलाते समय उन्हें मान मिलते हैं।
+code:
+def greet(name):
+    print(f"Hello, {name}!")
+
+greet("Ravi")
+greet("Asha")
+output:
+Hello, Ravi!
+Hello, Asha!
+== example | Getting a value back | मान वापस पाना
+en: `return` gives a result back and ends the function. A parameter can have a default value, which is used when you give none.
+hi: `return` नतीजा वापस देता है और फ़ंक्शन खत्म करता है। पैरामीटर का एक डिफ़ॉल्ट मान हो सकता है, जो तब काम आता है जब आप कोई मान न दें।
+code:
+def total_price(price, count=1):
+    return price * count
+
+print(total_price(50))
+print(total_price(50, 3))
+bill = total_price(20, 2) + 10
+print(bill)
+output:
+50
+150
+50
+== text | Inside and outside | अंदर और बाहर
+en: Variables that you make inside a function exist only there. Give the function what it needs as parameters, and take the result with `return`. Then the function is easy to test and to use again.
+hi: फ़ंक्शन के अंदर बनाए वेरिएबल सिर्फ़ वहीं रहते हैं। फ़ंक्शन को जो चाहिए वह पैरामीटर से दें, और नतीजा `return` से लें। तब फ़ंक्शन को जाँचना और दोबारा इस्तेमाल करना आसान होता है।
+== key_points | Remember | याद रखें
+en: - `def` makes a function, and `name()` runs it.
+en: - `print()` only shows a value; `return` gives it back.
+en: - Default values make parameters optional.
+hi: - `def` फ़ंक्शन बनाता है, और `name()` उसे चलाता है।
+hi: - `print()` मान सिर्फ़ दिखाता है; `return` उसे वापस देता है।
+hi: - डिफ़ॉल्ट मान होने पर पैरामीटर देना ज़रूरी नहीं।
+== check
+en: A function prints its result but has no return. What does x = f() store?
+hi: फ़ंक्शन नतीजा प्रिंट करता है पर उसमें return नहीं है। x = f() में क्या आएगा?
+- The printed text | प्रिंट किया हुआ टेक्स्ट
+* None
+why: Without return, a function gives back None. | return के बिना फ़ंक्शन None वापस देता है।
+== check
+en: def add(a, b=2): return a + b. What is add(3)?
+hi: def add(a, b=2): return a + b। add(3) कितना है?
+* 5
+- 3
+- An error | एरर
+why: b is not given, so its default value 2 is used. | b नहीं दिया गया, इसलिए उसका डिफ़ॉल्ट मान 2 काम आता है।
+
+# python.first-project | Project: a marks report | प्रोजेक्ट: अंकों की रिपोर्ट
+== text | What you will build | आप क्या बनाएँगे
+en: You will write a small program that stores marks, works out the average and shows a grade. It uses everything so far: variables, a dictionary, a loop, conditions and functions. Build it step by step and run it after every step.
+hi: आप एक छोटा प्रोग्राम लिखेंगे जो अंक रखता है, औसत निकालता है और ग्रेड दिखाता है। इसमें अब तक का सब कुछ काम आएगा: वेरिएबल, डिक्शनरी, लूप, शर्तें और फ़ंक्शन। इसे एक-एक चरण में बनाएँ और हर चरण के बाद चलाएँ।
+== diagram | The plan | योजना
+code:
+marks (dictionary)
+   |
+   v
+average(marks) ----> a number
+   |
+   v
+grade(number) -----> "A", "B" or "C"
+   |
+   v
+report on the screen
+== example | Step 1: the average | चरण 1: औसत
+en: `marks.values()` gives all the marks without the subjects. An empty dictionary would mean dividing by zero, so the function checks that first.
+hi: `marks.values()` विषयों के बिना सारे अंक देता है। खाली डिक्शनरी में शून्य से भाग देना पड़ता, इसलिए फ़ंक्शन पहले यही जाँचता है।
+code:
+def average(marks):
+    if len(marks) == 0:
+        return 0
+    return sum(marks.values()) / len(marks)
+
+print(average({"maths": 80, "science": 70}))
+print(average({}))
+output:
+75.0
+0
+== example | Step 2: the whole program | चरण 2: पूरा प्रोग्राम
+en: `:.1f` shows one digit after the decimal point.
+hi: `:.1f` दशमलव के बाद एक अंक दिखाता है।
+code:
+def average(marks):
+    if len(marks) == 0:
+        return 0
+    return sum(marks.values()) / len(marks)
+
+def grade(value):
+    if value >= 80:
+        return "A"
+    elif value >= 60:
+        return "B"
+    return "C"
+
+marks = {"maths": 82, "science": 74, "english": 90}
+for subject, mark in marks.items():
+    print(subject, mark)
+result = average(marks)
+print(f"Average: {result:.1f}, grade {grade(result)}")
+output:
+maths 82
+science 74
+english 90
+Average: 82.0, grade A
+== text | Now make it your own | अब इसे अपना बनाएँ
+en: Try these changes: ask for the marks with `input()`, show the best subject, or add a grade D below 40. When something breaks, read the last line of the error message first. It says what went wrong.
+hi: ये बदलाव करके देखें: `input()` से अंक पूछें, सबसे अच्छा विषय दिखाएँ, या 40 से कम पर ग्रेड D जोड़ें। कुछ गड़बड़ हो तो एरर संदेश की आखिरी लाइन पहले पढ़ें। वह बताती है कि गलती क्या है।
+== summary | What you can do now | अब आप क्या कर सकते हैं
+en: You can store data, make decisions, repeat steps and put them into functions. That is the base of every Python program. Next come files, errors and classes.
+hi: अब आप डेटा रख सकते हैं, फ़ैसले ले सकते हैं, चरण दोहरा सकते हैं और उन्हें फ़ंक्शन में रख सकते हैं। हर पाइथन प्रोग्राम की यही नींव है। आगे फ़ाइलें, एरर और क्लास आएँगे।
+== check
+en: Why does average() check for an empty dictionary?
+hi: average() खाली डिक्शनरी की जाँच क्यों करता है?
+- To make the program faster | प्रोग्राम तेज़ करने के लिए
+* To avoid dividing by zero | शून्य से भाग देने से बचने के लिए
+why: With no subjects, len(marks) is 0, and dividing by 0 is an error. | विषय न हों तो len(marks) 0 होता है, और 0 से भाग देना एरर है।
+== check
+en: grade(60) gives which letter?
+hi: grade(60) कौन सा अक्षर देता है?
+- A
+* B
+- C
+why: 60 is not at least 80, but it is at least 60. | 60, 80 से कम है, पर 60 या उससे ज़्यादा वाली शर्त सही है।

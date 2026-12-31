@@ -12,6 +12,8 @@ from accounts.profile_services import get_availability, get_profile
 from goals.models import LearningGoal, LearningTopic
 from goals.selectors import active_goals
 from goals.topic_services import set_status
+from progress.models import StudyActivityLog
+from progress.services import record_activity, remove_activity
 
 from . import scheduler
 from .exceptions import (
@@ -144,8 +146,18 @@ def set_done(user, session_id, done, *, studied_minutes=None):
         session.status = Status.PLANNED
         session.completed_at = session.studied_minutes = session.started_at = None
     session.save()
+    event_key = f"session:{session.pk}"
     if done:
         _topic_in_progress(user, session.topic)
+        record_activity(
+            user,
+            kind=StudyActivityLog.Kind.SESSION,
+            event_key=event_key,
+            topic=session.topic,
+            minutes=session.studied_minutes,
+        )
+    else:
+        remove_activity(user, event_key)
     return session
 
 

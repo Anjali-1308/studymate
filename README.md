@@ -5,7 +5,7 @@ A personal learning and growth platform, built with Django, Django REST Framewor
 - Requirements: [STUDYMATE_SRS.md](STUDYMATE_SRS.md)
 - Architecture decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-**Status:** Phase 5 of 14 (missed sessions and study timer).
+**Status:** Phase 6 of 14 (Learning Studio: lessons).
 
 ## Run it locally
 
@@ -63,6 +63,15 @@ python manage.py load_starter_syllabus --publish   # local development only
 The library has 200 syllabi in eight categories, stored as text files in `syllabus/library/` and in `syllabus/starter.py`.
 
 Learners see only published syllabi. Exam and school lists are marked **Needs check**: compare each one with the official notification or textbook in the admin site under **Syllabus templates**, then run **Mark selected syllabi as checked** and **Publish selected syllabi**. Publishing skips lists that are not checked. Running the command again adds only what is missing. **Syllabus requests** shows what people searched for and did not find.
+
+### Lessons
+
+```bash
+python manage.py load_starter_lessons             # after load_starter_syllabus
+python manage.py load_starter_lessons --publish   # local development only
+```
+
+The first course is Python for beginners: 10 lessons in English and Hindi. AI wrote them, so they load as drafts. In the admin site under **Topic contents**, open **Read it as a learner**, then run **Mark selected lessons as reviewed** and **Publish selected lessons**. New lessons go into a text file in `learning_studio/library/`; its `__init__.py` explains the format.
 
 ## Test
 
@@ -143,6 +152,13 @@ All paths start with `/api/v1/timetable/` and need a login. Dates and times you 
 | POST | `missed/<id>/accept/` | `start`: the suggested time |
 | POST | `missed/<id>/reschedule/` | `date`, `start_time`, `minutes` |
 | POST | `missed/<id>/reject/` | |
+
+## Lessons API
+
+| Method | Path | Body |
+| --- | --- | --- |
+| GET | `/api/v1/learn/<goal>/<topic>/` | |
+| GET, POST | `/api/v1/learn/<goal>/<topic>/<slug>/` | For POST, `answers`: `{"<section id>": <option index>}` |
 
 ## Known limitations
 

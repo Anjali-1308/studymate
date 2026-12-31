@@ -13,7 +13,7 @@
       {% for topic in topics %}
         <li class="list-group-item d-flex gap-2">
           <div class="flex-grow-1">
-            <div class="fw-semibold text-break">{{ topic.title }}</div>
+            <div class="fw-semibold text-break"><a href="{% url 'learning_studio:topic' goal.pk topic.pk %}">{{ topic.title }}</a></div>
             <div class="small text-body-secondary mb-2">
               <span class="badge {% if topic.status == 'completed' %}text-bg-success{% elif topic.status == 'in_progress' %}text-bg-primary{% else %}text-bg-secondary{% endif %}">{{ topic.get_status_display }}</span>
               {% blocktranslate with minutes=topic.estimated_minutes %}{{ minutes }} minutes{% endblocktranslate %} ·

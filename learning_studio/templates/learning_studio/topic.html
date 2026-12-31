@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ topic.title }} | StudyMate{% endblock %}
+{% block content %}
+  <p><a href="{% url 'goals:detail' goal.pk %}">← {{ goal.title }}</a></p>
+  <h1 class="h3 text-break">{{ topic.title }}</h1>
+  <p class="text-body-secondary">{{ topic.get_status_display }}</p>
+  {% if topic.description %}<p class="text-break-lines">{{ topic.description }}</p>{% endif %}
+  <section class="card mb-4" aria-labelledby="learn-heading">
+    <div class="card-body">
+      <h2 class="h5" id="learn-heading">{% translate "Learn" %}</h2>
+      {% if lessons %}
+        <ul class="list-group">
+          {% for item in lessons %}
+            <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+              <a href="{% url 'learning_studio:lesson' goal.pk topic.pk item.lesson.slug %}">{{ item.lesson.title }}</a>
+              {% if item.is_completed %}<span class="badge text-bg-success">{% translate "Completed" %}</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="mb-0">{% translate "There is no lesson for this topic yet. Study with your own book or notes and use the timer." %}</p>
+      {% endif %}
+    </div>
+  </section>
+  {% if all_done and topic.status != "completed" %}
+    <div class="alert alert-success">{% translate "You have finished all lessons of this topic. If you feel sure, mark the topic as done." %}</div>
+  {% endif %}
+  <div class="d-flex flex-wrap gap-2">
+    <form method="post" action="{% url 'planner:study_now' goal.pk topic.pk %}">
+      {% csrf_token %}
+      <button class="btn btn-primary" type="submit">{% translate "Start the timer" %}</button>
+    </form>
+    {% if topic.status != "completed" %}
+      <form method="post" action="{% url 'goals:topic_action' goal.pk topic.pk %}">
+        {% csrf_token %}
+        <button class="btn btn-success" type="submit" name="action" value="completed">{% translate "Mark the topic as done" %}</button>
+      </form>
+    {% endif %}
+  </div>
+{% endblock %}

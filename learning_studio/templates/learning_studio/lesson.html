@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n lesson_text %}
+{% block title %}{{ lesson.title }} | StudyMate{% endblock %}
+{% block content %}
+  <article class="lesson mx-auto" lang="{{ lesson.language }}">
+    {% if is_preview %}
+      <div class="alert alert-info">{% translate "Preview for administrators. Learners cannot see this page." %}</div>
+    {% else %}
+      <p><a href="{% url 'learning_studio:topic' topic.goal_id topic.pk %}">← {{ topic.title }}</a></p>
+    {% endif %}
+    <h1 class="h3">{{ lesson.title }}{% if is_completed %} <span class="badge text-bg-success fs-6">{% translate "Completed" %}</span>{% endif %}</h1>
+    <form method="post">
+      {% csrf_token %}
+      {% for item in sections %}
+        {% with section=item.section %}
+          <section class="my-4{% if section.kind == 'key_points' or section.kind == 'summary' %} card card-body bg-body{% endif %}">
+            {% if section.kind == "check" %}
+              <fieldset class="card card-body">
+                <legend class="h6">{% translate "Check yourself" %}: {{ section.body }}</legend>
+                {% for index, option in item.options %}
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="check-{{ section.pk }}" id="check-{{ section.pk }}-{{ index }}" value="{{ index }}" required {% if item.result and item.result.chosen == index %}checked{% endif %}>
+                    <label class="form-check-label" for="check-{{ section.pk }}-{{ index }}">{{ option }}</label>
+                  </div>
+                {% endfor %}
+                {% if item.result %}
+                  <div class="alert {% if item.result.is_right %}alert-success{% else %}alert-warning{% endif %} mt-3 mb-0">
+                    <strong>{% if item.result.is_right %}{% translate "Right." %}{% else %}{% translate "Not yet." %}{% endif %}</strong> {{ section.explanation }}
+                  </div>
+                {% endif %}
+              </fieldset>
+            {% else %}
+              {% if section.title %}<h2 class="h5">{{ section.title }}</h2>{% endif %}
+              {{ section.body|lesson_text }}
+              {% if section.code %}<pre class="code-block"><code>{{ section.code }}</code></pre>{% endif %}
+              {% if section.output %}
+                <p class="mb-1 small text-body-secondary">{% translate "Output" %}</p>
+                <pre class="code-block code-output"><samp>{{ section.output }}</samp></pre>
+              {% endif %}
+            {% endif %}
+          </section>
+        {% endwith %}
+      {% endfor %}
+      {% if not is_preview %}
+        <button class="btn btn-primary" type="submit">{% translate "Check and finish the lesson" %}</button>
+        {% if next_slug %}<a class="btn btn-outline-primary" href="{% url 'learning_studio:lesson' topic.goal_id topic.pk next_slug %}">{% translate "Next lesson" %}</a>{% endif %}
+      {% endif %}
+    </form>
+  </article>
+{% endblock %}

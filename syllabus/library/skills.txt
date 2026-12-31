@@ -1,0 +1,40 @@
+# Advanced Excel | एडवांस एक्सेल | i | excel spreadsheet ms office एक्सेल
+Formula refresher=फ़ॉर्मूले दोहराना; *Lookup functions=लुकअप फ़ंक्शन; Text and date functions=टेक्स्ट और तारीख फ़ंक्शन; Data validation=डेटा वैलिडेशन; Conditional formatting=कंडीशनल फ़ॉर्मेटिंग; *Pivot tables=पिवट टेबल; Charts=चार्ट; Power Query=Power Query; Macros=मैक्रो; Dashboard project=डैशबोर्ड प्रोजेक्ट
+# Tally and bookkeeping | टैली और बहीखाता | b | tally accounts gst टैली
+Accounting basics=लेखांकन की बुनियाद; Company setup=कंपनी सेटअप; *Ledgers and groups=लेजर और ग्रुप; *Voucher entry=वाउचर एंट्री; Stock items=स्टॉक आइटम; Bank entries=बैंक एंट्री; Tax entries=टैक्स एंट्री; Reports=रिपोर्ट; Backup=बैकअप
+# English typing | अंग्रेज़ी टाइपिंग | b | typing keyboard speed टाइपिंग
+Posture and finger positions=बैठने का तरीका और उँगलियों की जगह; *Home row=होम रो; Top row=ऊपर की पंक्ति; Bottom row=नीचे की पंक्ति; Capitals and punctuation=बड़े अक्षर और चिह्न; Numbers=अंक; Speed practice=गति का अभ्यास; *Accuracy practice=शुद्धता का अभ्यास; Timed tests=समय वाले टेस्ट
+# Hindi typing | हिन्दी टाइपिंग | b | typing keyboard mangal inscript टाइपिंग
+Fonts and keyboard layouts=फ़ॉन्ट और कीबोर्ड लेआउट; Home row=होम रो; *Vowels and signs=स्वर और मात्राएँ; Consonants=व्यंजन; Joined letters=संयुक्त अक्षर; Numbers and punctuation=अंक और विराम चिह्न; Speed practice=गति का अभ्यास; *Timed tests=समय वाले टेस्ट
+# Graphic design | ग्राफ़िक डिज़ाइन | b | design photoshop illustrator डिज़ाइन
+Design principles=डिज़ाइन के सिद्धांत; Colour=रंग; Typography=टाइपोग्राफ़ी; *Layout=लेआउट; Working with photos=फ़ोटो के साथ काम; Vector drawing=वेक्टर ड्रॉइंग; *Logo design=लोगो डिज़ाइन; Social media designs=सोशल मीडिया डिज़ाइन; Print designs=प्रिंट डिज़ाइन; Portfolio=पोर्टफ़ोलियो
+# Video editing | वीडियो एडिटिंग | b | video premiere capcut reels वीडियो
+Editing basics=एडिटिंग की बुनियाद; Organising clips=क्लिप सँभालना; *Cutting and trimming=काटना और ट्रिम करना; Transitions=ट्रांज़िशन; Titles and captions=टाइटल और कैप्शन; *Sound=साउंड; Colour correction=रंग सुधार; Short videos=छोटे वीडियो; Export=एक्सपोर्ट
+# Digital marketing | डिजिटल मार्केटिंग | b | marketing seo social media ads मार्केटिंग
+Marketing basics=मार्केटिंग की बुनियाद; Websites and landing pages=वेबसाइट और लैंडिंग पेज; *Search engine optimisation=सर्च इंजन ऑप्टिमाइज़ेशन; Social media=सोशल मीडिया; Content marketing=कंटेंट मार्केटिंग; Email marketing=ईमेल मार्केटिंग; *Paid ads=पेड विज्ञापन; Analytics=एनालिटिक्स; Campaign plan=कैंपेन योजना
+# Search engine optimisation (SEO) | सर्च इंजन ऑप्टिमाइज़ेशन (SEO) | i | seo google ranking blog
+How search works=सर्च कैसे काम करता है; *Keyword research=कीवर्ड रिसर्च; On-page SEO=ऑन-पेज SEO; Technical SEO=टेक्निकल SEO; Useful content=उपयोगी कंटेंट; Links=लिंक; Local SEO=लोकल SEO; *Measuring results=नतीजे मापना
+# Content writing | कंटेंट राइटिंग | b | writing blog copywriting lekhan लेखन
+Knowing the reader=पाठक को समझना; Research=रिसर्च; Headlines=हेडलाइन; *Clear writing=साफ़ लिखना; Blog posts=ब्लॉग पोस्ट; Web pages=वेब पेज; Social media posts=सोशल मीडिया पोस्ट; *Editing=संपादन; Portfolio=पोर्टफ़ोलियो
+# YouTube channel basics | यूट्यूब चैनल की बुनियाद | b | youtube creator video यूट्यूब
+Choosing a topic=विषय चुनना; Channel setup=चैनल सेटअप; *Planning and scripts=योजना और स्क्रिप्ट; Recording=रिकॉर्डिंग; Editing=एडिटिंग; Titles and thumbnails=टाइटल और थंबनेल; *Copyright=कॉपीराइट; Analytics=एनालिटिक्स; Safety and comments=सुरक्षा और कमेंट
+# Public speaking | सार्वजनिक भाषण | b | speech speaking stage confidence bhashan भाषण
+Handling nervousness=घबराहट सँभालना; Knowing the audience=श्रोताओं को समझना; *Structuring a talk=भाषण की रूपरेखा; Openings and endings=शुरुआत और अंत; Voice=आवाज़; Body language=हाव-भाव; Slides=स्लाइड; Answering questions=सवालों के जवाब; *Practice talks=अभ्यास भाषण
+# Communication skills | संवाद कौशल | b | communication personality development soft skills
+*Listening=सुनना; Speaking clearly=साफ़ बोलना; Asking questions=सवाल पूछना; Body language=हाव-भाव; Email and messages=ईमेल और संदेश; *Giving feedback=फ़ीडबैक देना; Handling disagreement=असहमति सँभालना; Group discussions=समूह चर्चा; Meetings=मीटिंग
+# Job interview preparation | इंटरव्यू की तैयारी | b | interview resume cv job naukri इंटरव्यू
+Understanding the job=नौकरी को समझना; *Resume=रिज़्यूमे; Cover letter=कवर लेटर; Common questions=आम सवाल; *Talking about your experience=अपने अनुभव के बारे में बताना; Technical rounds=टेक्निकल राउंड; Online interviews=ऑनलाइन इंटरव्यू; Salary discussion=वेतन की बात; Mock interviews=मॉक इंटरव्यू
+# Study skills and time management | पढ़ाई के तरीके और समय प्रबंधन | b | productivity study time management
+Setting goals=लक्ष्य तय करना; *Planning a week=हफ़्ते की योजना; Focus=ध्यान लगाना; Notes=नोट्स बनाना; *Active recall=याद करके दोहराना; Spaced revision=अंतराल पर दोहराना; Exam planning=परीक्षा की योजना; Rest and balance=आराम और संतुलन
+# Personal finance | व्यक्तिगत वित्त | b | money budget saving paisa पैसा बचत
+Income and spending=आय और खर्च; *Budget=बजट; Emergency fund=आपातकालीन बचत; Bank accounts=बैंक खाते; Loans and interest=लोन और ब्याज; Insurance basics=बीमा की बुनियाद; Investment types and risk=निवेश के प्रकार और जोखिम; Tax basics=टैक्स की बुनियाद; *Avoiding fraud=धोखाधड़ी से बचना
+# Stock market basics | शेयर बाज़ार की बुनियाद | b | share market trading invest शेयर
+What a share is=शेयर क्या है; How exchanges work=एक्सचेंज कैसे काम करते हैं; *Risk=जोखिम; Orders and fees=ऑर्डर और शुल्क; Reading company results=कंपनी के नतीजे पढ़ना; Funds and indices=फ़ंड और इंडेक्स; Chart basics=चार्ट की बुनियाद; *Fraud and tips to ignore=धोखाधड़ी और अनदेखी करने लायक टिप्स; Practice without money=बिना पैसे अभ्यास
+# Starting a business | व्यवसाय शुरू करना | b | startup business entrepreneur vyapar व्यापार
+Finding a problem=समस्या खोजना; *Talking to customers=ग्राहकों से बात; Business model=बिज़नेस मॉडल; Costs and pricing=लागत और कीमत; First version=पहला रूप; Registration and rules=पंजीकरण और नियम; *Selling=बेचना; Money management=पैसे का प्रबंधन; Growing=आगे बढ़ना
+# Freelancing | फ्रीलांसिंग | b | freelance work from home online earning
+Choosing a service=सेवा चुनना; Portfolio=पोर्टफ़ोलियो; Finding clients=ग्राहक ढूँढना; *Proposals=प्रस्ताव; Pricing=कीमत तय करना; *Contracts and payments=अनुबंध और भुगतान; Delivering work=काम पूरा करना; Avoiding scams=ठगी से बचना
+# Project management | प्रोजेक्ट मैनेजमेंट | i | agile scrum pmp management
+Project basics=प्रोजेक्ट की बुनियाद; Goals and scope=लक्ष्य और दायरा; *Planning tasks=काम की योजना; Schedule=समय-सारणी; Budget=बजट; *Risk=जोखिम; Working with people=लोगों के साथ काम; Agile and Scrum=एजाइल और स्क्रम; Closing a project=प्रोजेक्ट पूरा करना
+# AutoCAD | ऑटोकैड | b | cad drawing civil mechanical design
+Interface and setup=इंटरफ़ेस और सेटअप; *Drawing tools=ड्रॉइंग टूल; Editing tools=एडिटिंग टूल; Layers=लेयर; Dimensions and text=माप और टेक्स्ट; *Blocks=ब्लॉक; Layouts and printing=लेआउट और प्रिंटिंग; 3D basics=3D की बुनियाद; Practice plan=अभ्यास नक्शा

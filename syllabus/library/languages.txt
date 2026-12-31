@@ -1,0 +1,17 @@
+# Hindi for beginners | शुरुआती लोगों के लिए हिन्दी | b | hindi हिन्दी हिंदी
+# Sanskrit for beginners | शुरुआती लोगों के लिए संस्कृत | b | sanskrit संस्कृत
+# Urdu for beginners | शुरुआती लोगों के लिए उर्दू | b | urdu उर्दू
+# Punjabi for beginners | शुरुआती लोगों के लिए पंजाबी | b | punjabi gurmukhi पंजाबी
+# Bengali for beginners | शुरुआती लोगों के लिए बांग्ला | b | bengali bangla बंगाली बांग्ला
+# Marathi for beginners | शुरुआती लोगों के लिए मराठी | b | marathi मराठी
+# Gujarati for beginners | शुरुआती लोगों के लिए गुजराती | b | gujarati गुजराती
+# Tamil for beginners | शुरुआती लोगों के लिए तमिल | b | tamil तमिल
+# Telugu for beginners | शुरुआती लोगों के लिए तेलुगु | b | telugu तेलुगु
+# Kannada for beginners | शुरुआती लोगों के लिए कन्नड़ | b | kannada कन्नड़
+# Malayalam for beginners | शुरुआती लोगों के लिए मलयालम | b | malayalam मलयालम
+# French for beginners | शुरुआती लोगों के लिए फ़्रेंच | b | french फ्रेंच foreign
+# German for beginners | शुरुआती लोगों के लिए जर्मन | b | german जर्मन foreign
+# Spanish for beginners | शुरुआती लोगों के लिए स्पैनिश | b | spanish स्पेनिश foreign
+# Japanese for beginners | शुरुआती लोगों के लिए जापानी | b | japanese जापानी foreign
+# Korean for beginners | शुरुआती लोगों के लिए कोरियाई | b | korean कोरियन foreign
+# Arabic for beginners | शुरुआती लोगों के लिए अरबी | b | arabic अरबी foreign

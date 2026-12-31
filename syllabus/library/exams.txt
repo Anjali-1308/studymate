@@ -1,0 +1,74 @@
+@ QUANT = quant: numbers simplification percentage! ratio average profit-loss! interest time-work speed! mensuration data!
+@ REASON = reasoning: analogy classification series! coding! relations direction ranking venn syllogism! statements figures
+@ ENGLISH = english: grammar! errors blanks vocabulary! idioms comprehension!
+@ GK = gk: current! early-history modern-history! culture geography! polity! economy science! sports
+@ BANKQ = quant: simplification! number-series! percentage ratio average profit-loss interest! time-work speed quadratic! data! sufficiency
+@ BANKR = reasoning: inequality! syllogism! coding relations direction ranking series seating! puzzles! input-output
+@ BANKE = english: comprehension! errors! blanks! jumbles vocabulary idioms
+# SSC CGL Tier 2 | SSC CGL टियर 2 | a | ssc cgl एसएससी
+QUANT; quant: hcf-lcm mixture partnership algebra! geometry! trigonometry! statistics; REASON; ENGLISH; english: jumbles; GK; computer: hardware! os networks files
+# SSC CHSL Tier 1 | SSC CHSL टियर 1 | i | ssc chsl 12th एसएससी
+QUANT; quant: algebra geometry trigonometry; REASON; ENGLISH; GK
+# SSC MTS | SSC MTS | b | ssc mts multi tasking 10th एसएससी
+QUANT; quant: hcf-lcm; REASON; ENGLISH; GK
+# SSC GD Constable | SSC GD कांस्टेबल | b | ssc gd constable police paramilitary एसएससी
+QUANT; REASON; english: grammar errors vocabulary comprehension; GK; Hindi grammar and comprehension=हिन्दी व्याकरण और गद्यांश; Physical test preparation=शारीरिक परीक्षा की तैयारी
+# SSC CPO (Sub-Inspector) Paper 1 | SSC CPO (सब-इंस्पेक्टर) पेपर 1 | i | ssc cpo si sub inspector police एसएससी
+QUANT; quant: algebra geometry trigonometry; REASON; ENGLISH; GK; Physical test preparation=शारीरिक परीक्षा की तैयारी
+# SSC Stenographer | SSC स्टेनोग्राफ़र | i | ssc steno stenographer shorthand एसएससी
+REASON; reasoning: analytical; ENGLISH; GK; *Shorthand basics=आशुलिपि की बुनियाद; *Dictation practice=श्रुतलेख अभ्यास; Transcription=लिप्यंतरण
+# RRB Group D | RRB ग्रुप D | b | railway rrb group d rail रेलवे
+QUANT; quant: hcf-lcm algebra geometry trigonometry statistics; REASON; gk: current! science! modern-history geography polity economy sports; Physical test preparation=शारीरिक परीक्षा की तैयारी
+# RRB ALP CBT 1 | RRB ALP CBT 1 | b | railway rrb alp loco pilot technician रेलवे
+QUANT; quant: hcf-lcm algebra geometry trigonometry statistics; REASON; gk: current! science! sports economy polity
+# RPF Constable | RPF कांस्टेबल | b | railway rpf constable police रेलवे
+QUANT; REASON; GK; Physical test preparation=शारीरिक परीक्षा की तैयारी
+# IBPS Clerk Prelims | IBPS क्लर्क प्रीलिम्स | b | bank banking ibps clerk बैंक
+BANKQ; BANKR; BANKE
+# SBI PO Prelims | SBI PO प्रीलिम्स | i | bank banking sbi po state बैंक
+BANKQ; quant: mixture partnership; BANKR; reasoning: statements; BANKE
+# IBPS RRB Office Assistant Prelims | IBPS RRB ऑफ़िस असिस्टेंट प्रीलिम्स | b | bank banking gramin rural rrb clerk बैंक ग्रामीण
+BANKQ; BANKR
+# RBI Assistant Prelims | RBI असिस्टेंट प्रीलिम्स | i | bank banking rbi reserve बैंक
+BANKQ; BANKR; BANKE
+# LIC AAO Prelims | LIC AAO प्रीलिम्स | i | insurance lic aao bima बीमा
+BANKQ; BANKR; BANKE; gk: current economy; Insurance awareness=बीमा जागरूकता
+# NDA | NDA | i | defence army navy airforce fauj 12th सेना फौज एनडीए
+class-11-mathematics: sets trigonometric-functions! complex-numbers-and-quadratic-equations permutations-and-combinations sequences-and-series straight-lines statistics; class-12-mathematics: matrices determinants continuity-and-differentiability integrals! differential-equations vector-algebra three-dimensional-geometry conditional-probability; ENGLISH; GK; Physical and SSB preparation=शारीरिक और SSB की तैयारी
+# CDS | CDS | i | defence army navy airforce graduate सेना फौज सीडीएस
+QUANT; quant: hcf-lcm algebra geometry trigonometry statistics; ENGLISH; english: jumbles; GK; gk: environment; Physical and SSB preparation=शारीरिक और SSB की तैयारी
+# AFCAT | AFCAT | i | defence airforce air force वायुसेना
+quant: percentage! ratio average profit-loss interest mixture time-work speed!; REASON; ENGLISH; GK; Physical and AFSB preparation=शारीरिक और AFSB की तैयारी
+# Agniveer Army General Duty | अग्निवीर सेना जनरल ड्यूटी | b | agniveer agnipath defence army gd fauj अग्निवीर सेना फौज
+quant: numbers simplification hcf-lcm percentage! ratio average profit-loss interest time-work speed mensuration algebra; reasoning: series! coding relations direction figures; GK; Physical test preparation=शारीरिक परीक्षा की तैयारी
+# State PSC Prelims (general) | राज्य PSC प्रीलिम्स (सामान्य) | a | psc pcs uppsc bpsc mppsc rpsc state राज्य
+GK; gk: environment technology schemes; State history and culture=राज्य का इतिहास और संस्कृति; State geography=राज्य का भूगोल; State economy and administration=राज्य की अर्थव्यवस्था और प्रशासन; english: comprehension; reasoning: analytical statements series; quant: numbers percentage ratio average speed data
+# State Police Constable (general) | राज्य पुलिस कांस्टेबल (सामान्य) | b | police constable state पुलिस राज्य
+quant: numbers simplification percentage ratio average profit-loss interest time-work speed; REASON; GK; State general knowledge=राज्य का सामान्य ज्ञान; Hindi grammar and comprehension=हिन्दी व्याकरण और गद्यांश; Physical test preparation=शारीरिक परीक्षा की तैयारी
+# Patwari and Lekhpal (general) | पटवारी और लेखपाल (सामान्य) | b | patwari lekhpal revenue state पटवारी लेखपाल राज्य
+quant: numbers simplification hcf-lcm percentage ratio average profit-loss interest mensuration; REASON; GK; State general knowledge=राज्य का सामान्य ज्ञान; Hindi grammar and comprehension=हिन्दी व्याकरण और गद्यांश; Rural society and development=ग्रामीण समाज और विकास; computer: hardware files internet
+# CTET Paper 1 | CTET पेपर 1 | i | ctet tet teacher teaching shikshak primary शिक्षक सीटेट
+*Child development=बाल विकास; *Learning and pedagogy=अधिगम और शिक्षाशास्त्र; Inclusive education=समावेशी शिक्षा; Language 1 comprehension=भाषा 1 गद्यांश; Language teaching methods=भाषा शिक्षण विधियाँ; Language 2 comprehension=भाषा 2 गद्यांश; Primary mathematics=प्राथमिक गणित; Teaching mathematics=गणित शिक्षण; Environmental studies=पर्यावरण अध्ययन; Teaching environmental studies=पर्यावरण अध्ययन शिक्षण
+# CTET Paper 2 | CTET पेपर 2 | i | ctet tet teacher teaching shikshak upper primary शिक्षक सीटेट
+*Child development=बाल विकास; *Learning and pedagogy=अधिगम और शिक्षाशास्त्र; Inclusive education=समावेशी शिक्षा; Language 1 comprehension=भाषा 1 गद्यांश; Language teaching methods=भाषा शिक्षण विधियाँ; Language 2 comprehension=भाषा 2 गद्यांश; Mathematics (or social science)=गणित (या सामाजिक विज्ञान); Science (or social science)=विज्ञान (या सामाजिक विज्ञान); Teaching your subject=अपने विषय का शिक्षण
+# UGC NET Paper 1 | UGC NET पेपर 1 | a | ugc net jrf professor lecturer नेट
+*Teaching aptitude=शिक्षण अभिवृत्ति; *Research aptitude=शोध अभिवृत्ति; Comprehension=बोध; Communication=संचार; Mathematical reasoning=गणितीय तर्क; *Logical reasoning=तार्किक विवेचन; Data interpretation=आँकड़ों की व्याख्या; Information and communication technology=सूचना और संचार प्रौद्योगिकी; People, development and environment=लोग, विकास और पर्यावरण; Higher education system=उच्च शिक्षा प्रणाली
+@@ entrance
+# CUET (UG) General Test | CUET (UG) सामान्य परीक्षा | i | cuet university admission 12th
+quant: numbers percentage ratio average profit-loss interest time-work speed mensuration data; REASON; GK
+# CAT | CAT | a | cat mba management iim कैट
+english: comprehension! jumbles!; reasoning: seating! puzzles! analytical! venn; quant: numbers! percentage! ratio average profit-loss interest mixture time-work speed! algebra! quadratic surds geometry! mensuration data!
+# CLAT (UG) | CLAT (UG) | i | clat law llb nlu vakil कानून क्लैट
+english: comprehension! vocabulary grammar; gk: current! polity modern-history organisations; *Legal reasoning=विधिक तर्क; Legal passages practice=विधिक गद्यांश अभ्यास; reasoning: statements! syllogism analytical! series; quant: percentage ratio average data!
+# NEET (UG) | NEET (UG) | a | neet medical doctor mbbs biology डॉक्टर नीट
+class-11-physics: ALL; class-12-physics: ALL; class-11-chemistry: ALL; class-12-chemistry: ALL; class-11-biology: ALL; class-12-biology: ALL
+# JEE Main | JEE Main | a | jee iit nit engineering btech इंजीनियरिंग जेईई
+class-11-physics: ALL; class-12-physics: ALL; class-11-chemistry: ALL; class-12-chemistry: ALL; class-11-mathematics: ALL; class-12-mathematics: ALL
+# GATE Computer Science | GATE कंप्यूटर साइंस | a | gate cs mtech psu btech engineering गेट
+discrete-mathematics: ALL; engineering-mathematics: matrices differential-calculus integral-calculus probability; computer-organisation-and-architecture: digital-logic cpu-design pipelining cache; dsa: complexity arrays recursion searching stacks trees! graphs! dp; theory-of-computation: ALL; compiler-design: parsing intermediate-code code-generation; operating-systems: cpu-scheduling! synchronisation deadlocks virtual-memory; database-management-systems: er-model sql normalisation! transactions; computer-networks-college: data-link-layer network-layer transport-layer
+# Navodaya Class 6 entrance (JNVST) | नवोदय कक्षा 6 प्रवेश (JNVST) | b | navodaya jnvst jnv school नवोदय
+*Figure matching and patterns=आकृति मिलान और पैटर्न; Odd figure out=अलग आकृति पहचानना; Mirror and hidden figures=दर्पण और छिपी आकृतियाँ; *Whole numbers and operations=पूर्ण संख्याएँ और संक्रियाएँ; Fractions and decimals=भिन्न और दशमलव; Percentage and profit=प्रतिशत और लाभ; Perimeter, area and volume=परिमाप, क्षेत्रफल और आयतन; *Language passages=भाषा के गद्यांश; Practice papers=अभ्यास पत्र
+# IELTS | IELTS | i | ielts english abroad visa study foreign अंग्रेजी विदेश
+Test format=परीक्षा का स्वरूप; *Listening=सुनना; Reading for main ideas=मुख्य विचार के लिए पढ़ना; Reading for details=विवरण के लिए पढ़ना; Writing task 1=लेखन कार्य 1; *Writing task 2=लेखन कार्य 2; Speaking parts 1 and 2=बोलना भाग 1 और 2; Speaking part 3=बोलना भाग 3; Vocabulary=शब्दावली; Full practice tests=पूरे अभ्यास टेस्ट
+# CA Foundation | CA फ़ाउंडेशन | i | ca chartered accountant commerce icai सीए
+financial-accounting: ALL; *Indian Contract Act=भारतीय संविदा अधिनियम; Sale of goods and partnership law=माल विक्रय और साझेदारी कानून; Company law basics=कंपनी कानून की बुनियाद; quant: ratio interest! data; reasoning: series coding direction relations seating; Business statistics=व्यावसायिक सांख्यिकी; *Business economics=व्यावसायिक अर्थशास्त्र

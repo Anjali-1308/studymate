@@ -14,9 +14,8 @@ from goals.exceptions import (
 )
 from goals.models import LearningGoal, LearningTopic
 from goals.selectors import goal_for_user
-from syllabus import starter
 from syllabus.models import SyllabusRequest, SyllabusTemplate
-from syllabus.services import load_starter_library
+from syllabus.tests.library import load_small_library
 
 from .test_goals import GoalTestMixin
 
@@ -40,7 +39,7 @@ class TopicTestMixin(GoalTestMixin):
 class SyllabusTestMixin(TopicTestMixin):
     @classmethod
     def setUpTestData(cls):
-        load_starter_library(starter.SUBJECTS, starter.TOPICS, starter.TEMPLATES, publish=True)
+        load_small_library()
         cls.python = SyllabusTemplate.objects.get(slug="python-beginner")
 
 
@@ -174,6 +173,15 @@ class TopicPageTests(SyllabusTestMixin, TestCase):
         self.assertContains(page, "Dictionaries and sets")
         self.assertContains(page, "Study first:")
 
+    def test_start_page_lists_categories_before_syllabi(self):
+        response = self.client.get("/goals/start/")
+        self.assertContains(response, "Government exams (4)")
+        self.assertNotContains(response, "SSC CGL Tier 1")
+        response = self.client.get(f"/goals/start/?category=government&goal={self.goal.pk}")
+        self.assertContains(response, "SSC CGL Tier 1")
+        self.assertContains(response, f"category=school&amp;goal={self.goal.pk}")
+        self.assertNotContains(response, "Python for beginners")
+
     def test_suggested_dates_are_valid(self):
         for template in SyllabusTemplate.objects.all():
             response = self.client.get(f"/goals/new/?template={template.pk}")
@@ -181,10 +189,10 @@ class TopicPageTests(SyllabusTestMixin, TestCase):
             self.assertGreater(initial["target_date"], initial["start_date"])
 
     def test_search_without_result_offers_own_topics(self):
-        response = self.client.get("/goals/start/", {"q": "Guitar & piano"})
+        response = self.client.get("/goals/start/", {"q": "Surfing & skating"})
         self.assertContains(response, "There is no ready syllabus for this yet")
-        self.assertContains(response, "/goals/new/?title=Guitar%20%26%20piano")
-        self.assertEqual(SyllabusRequest.objects.get().text, "guitar & piano")
+        self.assertContains(response, "/goals/new/?title=Surfing%20%26%20skating")
+        self.assertEqual(SyllabusRequest.objects.get().text, "surfing & skating")
         self.assertContains(self.client.get("/goals/new/?title=Guitar"), 'value="Guitar"')
 
     def test_unpublished_syllabus_cannot_be_used(self):

@@ -1,0 +1,44 @@
+# Operating systems | ऑपरेटिंग सिस्टम | i | os bca btech mca computer science
+Processes and threads=प्रोसेस और थ्रेड; *CPU scheduling=CPU शेड्यूलिंग; Synchronisation=सिंक्रोनाइज़ेशन; *Deadlocks=डेडलॉक; Memory management=मेमोरी मैनेजमेंट; Virtual memory=वर्चुअल मेमोरी; File systems=फ़ाइल सिस्टम; Disk and input-output=डिस्क और इनपुट-आउटपुट; Security=सुरक्षा
+# Database management systems | डेटाबेस मैनेजमेंट सिस्टम | i | dbms bca btech mca computer science
+Database concepts=डेटाबेस की अवधारणाएँ; *ER model=ER मॉडल; Relational model=रिलेशनल मॉडल; SQL=SQL; *Normalisation=नॉर्मलाइज़ेशन; Transactions=ट्रांज़ैक्शन; Concurrency control=कॉनकरेंसी कंट्रोल; Indexing=इंडेक्सिंग; Recovery=रिकवरी
+# Computer networks (college) | कंप्यूटर नेटवर्क (कॉलेज) | i | bca btech mca computer science
+Network models=नेटवर्क मॉडल; Physical layer=फ़िज़िकल लेयर; *Data link layer=डेटा लिंक लेयर; *Network layer=नेटवर्क लेयर; Routing=राउटिंग; Transport layer=ट्रांसपोर्ट लेयर; Application layer=एप्लिकेशन लेयर; Network security=नेटवर्क सुरक्षा
+# Computer organisation and architecture | कंप्यूटर संगठन और आर्किटेक्चर | i | coa bca btech computer science
+Number systems=संख्या पद्धति; Digital logic=डिजिटल लॉजिक; Instruction sets=इंस्ट्रक्शन सेट; *CPU design=CPU डिज़ाइन; *Pipelining=पाइपलाइनिंग; Memory hierarchy=मेमोरी हायरार्की; Cache=कैश; Input-output=इनपुट-आउटपुट
+# Theory of computation | थ्योरी ऑफ़ कंप्यूटेशन | a | toc automata btech computer science
+Finite automata=फ़ाइनाइट ऑटोमेटा; Regular expressions=रेगुलर एक्सप्रेशन; *Context-free grammars=कॉन्टेक्स्ट-फ़्री ग्रामर; Pushdown automata=पुशडाउन ऑटोमेटा; *Turing machines=ट्यूरिंग मशीन; Decidability=डिसाइडेबिलिटी; Complexity classes=कॉम्प्लेक्सिटी क्लास
+# Compiler design | कंपाइलर डिज़ाइन | a | btech computer science
+Phases of a compiler=कंपाइलर के चरण; Lexical analysis=लेक्सिकल एनालिसिस; *Parsing=पार्सिंग; Syntax-directed translation=सिंटैक्स-डायरेक्टेड ट्रांसलेशन; Type checking=टाइप चेकिंग; Intermediate code=इंटरमीडिएट कोड; *Optimisation=ऑप्टिमाइज़ेशन; Code generation=कोड जेनरेशन
+# Discrete mathematics | विविक्त गणित | i | maths bca btech mca computer science
+Logic=तर्क; Sets and relations=समुच्चय और संबंध; Functions=फलन; *Counting=गणना; Recurrence relations=पुनरावृत्ति संबंध; *Graph theory=ग्राफ़ सिद्धांत; Trees in graph theory=ग्राफ़ सिद्धांत में ट्री; Groups=समूह; Boolean algebra=बूलियन बीजगणित
+# Engineering mathematics | इंजीनियरिंग गणित | i | maths btech diploma
+Matrices=आव्यूह; Differential calculus=अवकलन; Integral calculus=समाकलन; *Differential equations=अवकल समीकरण; Vector calculus=सदिश कलन; Complex numbers=सम्मिश्र संख्याएँ; *Laplace transforms=लाप्लास रूपांतरण; Fourier series=फ़ूरियर श्रेणी; Probability=प्रायिकता; Numerical methods=संख्यात्मक विधियाँ
+# Linear algebra | रैखिक बीजगणित | i | maths college bsc
+Vectors=सदिश; Systems of equations=समीकरण निकाय; *Matrices=आव्यूह; Determinants=सारणिक; Vector spaces=सदिश समष्टि; Linear transformations=रैखिक रूपांतरण; *Eigenvalues and eigenvectors=आइगेन मान और आइगेन सदिश; Orthogonality=लांबिकता
+# Statistics | सांख्यिकी | b | stats college maths bsc
+Types of data=आँकड़ों के प्रकार; Averages=औसत; Spread=प्रसरण; Charts=चार्ट; *Probability=प्रायिकता; Distributions=वितरण; Sampling=प्रतिचयन; *Hypothesis testing=परिकल्पना परीक्षण; Correlation and regression=सहसंबंध और समाश्रयण
+# Digital electronics | डिजिटल इलेक्ट्रॉनिक्स | i | electronics btech diploma
+Number systems and codes=संख्या पद्धति और कोड; *Logic gates=लॉजिक गेट; Boolean simplification=बूलियन सरलीकरण; Combinational circuits=कॉम्बिनेशनल सर्किट; *Flip-flops=फ़्लिप-फ़्लॉप; Counters and registers=काउंटर और रजिस्टर; Memory devices=मेमोरी डिवाइस; Converters=कन्वर्टर
+# Basic electrical engineering | बुनियादी इलेक्ट्रिकल इंजीनियरिंग | i | electrical btech diploma iti
+Voltage, current and resistance=वोल्टेज, करंट और प्रतिरोध; *Circuit laws=सर्किट के नियम; Network theorems=नेटवर्क प्रमेय; AC circuits=AC सर्किट; Three-phase systems=थ्री-फ़ेज़ सिस्टम; Magnetic circuits=चुंबकीय परिपथ; *Transformers=ट्रांसफ़ॉर्मर; Motors and generators=मोटर और जनरेटर; Measurement=मापन; Electrical safety=विद्युत सुरक्षा
+# Thermodynamics | ऊष्मागतिकी | i | mechanical btech diploma
+Basic concepts=बुनियादी अवधारणाएँ; Properties of substances=पदार्थों के गुण; *First law=पहला नियम; *Second law=दूसरा नियम; Entropy=एन्ट्रॉपी; Power cycles=पावर चक्र; Refrigeration=प्रशीतन; Gas mixtures=गैस मिश्रण
+# Engineering drawing | इंजीनियरिंग ड्राइंग | b | btech diploma iti
+Instruments and lettering=उपकरण और लेखन; Scales=पैमाने; Curves=वक्र; *Projection of points and lines=बिंदु और रेखा का प्रक्षेप; Projection of planes and solids=तल और ठोस का प्रक्षेप; Sections=काट; *Isometric views=आइसोमेट्रिक दृश्य; Orthographic views=ऑर्थोग्राफ़िक दृश्य
+# Financial accounting | वित्तीय लेखांकन | b | accounts bcom commerce accounting लेखा
+Accounting concepts=लेखांकन की अवधारणाएँ; *Journal=रोज़नामचा; Ledger=खाता बही; Trial balance=तलपट; Depreciation=मूल्यह्रास; Bank reconciliation=बैंक समाधान विवरण; Correcting errors=अशुद्धियों का सुधार; *Final accounts=अंतिम खाते; Company accounts=कंपनी खाते; Ratio analysis=अनुपात विश्लेषण
+# Cost accounting | लागत लेखांकन | i | accounts bcom commerce cma
+Cost concepts=लागत की अवधारणाएँ; Material cost=सामग्री लागत; Labour cost=श्रम लागत; Overheads=उपरिव्यय; *Cost sheet=लागत पत्रक; Process costing=प्रक्रिया लागत; *Marginal costing=सीमांत लागत; Standard costing=मानक लागत; Budgets=बजट
+# Microeconomics | सूक्ष्म अर्थशास्त्र | b | economics ba bcom अर्थशास्त्र
+Basic economic problems=मूल आर्थिक समस्याएँ; *Demand and supply=माँग और पूर्ति; Elasticity=लोच; Consumer behaviour=उपभोक्ता व्यवहार; Production and cost=उत्पादन और लागत; Perfect competition=पूर्ण प्रतियोगिता; *Monopoly and oligopoly=एकाधिकार और अल्पाधिकार; Factor markets=साधन बाज़ार; Market failure=बाज़ार की विफलता
+# Macroeconomics | समष्टि अर्थशास्त्र | i | economics ba bcom अर्थशास्त्र
+*National income=राष्ट्रीय आय; Consumption and investment=उपभोग और निवेश; Money and banking=मुद्रा और बैंकिंग; Inflation=मुद्रास्फीति; Unemployment=बेरोज़गारी; *Fiscal and monetary policy=राजकोषीय और मौद्रिक नीति; Trade and exchange rates=व्यापार और विनिमय दर; Growth=आर्थिक वृद्धि
+# Marketing management | विपणन प्रबंधन | b | marketing bba mba
+Marketing basics=मार्केटिंग की बुनियाद; Understanding customers=ग्राहकों को समझना; Market research=बाज़ार अनुसंधान; *Segmentation and positioning=विभाजन और पोज़िशनिंग; Product decisions=उत्पाद के निर्णय; Pricing=मूल्य निर्धारण; Distribution=वितरण; *Promotion=प्रचार; Marketing plan=मार्केटिंग योजना
+# Management principles | प्रबंधन के सिद्धांत | b | management bba mba
+What managers do=प्रबंधक क्या करते हैं; Management thinkers=प्रबंधन विचारक; *Planning=नियोजन; Organising=संगठन; Staffing=नियुक्ति; *Leading and motivation=नेतृत्व और प्रेरणा; Controlling=नियंत्रण; Communication=संचार; Business ethics=व्यावसायिक नैतिकता
+# Indian Constitution | भारतीय संविधान | b | polity law llb samvidhan संविधान
+Making of the Constitution=संविधान का निर्माण; Preamble=उद्देशिका; *Fundamental rights=मौलिक अधिकार; Directive principles and duties=नीति निदेशक तत्व और कर्तव्य; *Parliament and executive=संसद और कार्यपालिका; Judiciary=न्यायपालिका; States and federalism=राज्य और संघवाद; Local government=स्थानीय शासन; Amendments=संशोधन; Constitutional bodies=संवैधानिक निकाय
+# Psychology basics | मनोविज्ञान की बुनियाद | b | psychology ba मनोविज्ञान
+What is psychology=मनोविज्ञान क्या है; Research methods=शोध विधियाँ; Brain and behaviour=मस्तिष्क और व्यवहार; Perception=प्रत्यक्षण; *Learning=अधिगम; Memory=स्मृति; Emotion and motivation=संवेग और प्रेरणा; Personality=व्यक्तित्व; Social behaviour=सामाजिक व्यवहार

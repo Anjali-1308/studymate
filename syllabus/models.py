@@ -16,6 +16,17 @@ class Priority(models.IntegerChoices):
     HIGH = 3, _("High")
 
 
+class Category(models.TextChoices):
+    AI_DATA = "ai-data", _("AI, data and cloud")
+    GOVERNMENT = "government", _("Government exams")
+    ENTRANCE = "entrance", _("Entrance exams")
+    SCHOOL = "school", _("School")
+    CODING = "coding", _("Coding and technology")
+    COLLEGE = "college", _("College")
+    LANGUAGES = "languages", _("Languages")
+    SKILLS = "skills", _("Career skills")
+
+
 class BilingualModel(models.Model):
     """English is required. Hindi is shown to Hindi users when it is filled in."""
 
@@ -59,12 +70,17 @@ class SyllabusTemplate(BilingualModel):
     subject = models.ForeignKey(Subject, on_delete=models.PROTECT, related_name="templates")
     slug = models.SlugField(max_length=80, unique=True)
     level = models.CharField(max_length=20, choices=Level.choices, default=Level.BEGINNER)
+    category = models.CharField(max_length=20, choices=Category.choices, blank=True)
     keywords = models.TextField(
         blank=True,
         help_text="Words people may type, in English, Hindi or Hinglish, separated by spaces.",
     )
     source = models.TextField(
         blank=True, help_text="Where the topic list comes from, and when it was checked."
+    )
+    needs_check = models.BooleanField(
+        default=False,
+        help_text="Not yet compared with the official source. Untick it after checking.",
     )
     is_published = models.BooleanField(
         default=False, help_text="Learners see only published syllabi. Review the topics first."

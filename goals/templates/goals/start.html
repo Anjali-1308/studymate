@@ -12,8 +12,19 @@
     </div>
     <div class="col-sm-auto d-grid"><button class="btn btn-primary btn-lg" type="submit">{% translate "Find topics" %}</button></div>
   </form>
+  {% if categories %}
+    <nav class="mb-4" aria-label="{% translate 'Categories' %}">
+      <ul class="nav nav-pills">
+        {% for value, label, number in categories %}
+          <li class="nav-item">
+            <a class="nav-link{% if value == category %} active{% endif %}" {% if value == category %}aria-current="page"{% endif %} href="{% url 'goals:start' %}?category={{ value }}{% if goal %}&amp;goal={{ goal.pk }}{% endif %}">{{ label }} ({{ number }})</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
   {% if templates %}
-    <h2 class="h5">{% if query %}{% translate "Matching syllabi" %}{% else %}{% translate "All ready syllabi" %}{% endif %}</h2>
+    <h2 class="h5">{% translate "Ready syllabi" %}</h2>
     <div class="row g-3 mb-4">
       {% for template in templates %}
         <div class="col-md-6 col-lg-4">

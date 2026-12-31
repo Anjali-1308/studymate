@@ -8,7 +8,8 @@ with the official notification before publishing it.
 
 from accounts.models import Level
 
-from .models import Priority
+from .library import read_library
+from .models import Category, Priority
 
 LEVELS = {"b": Level.BEGINNER, "i": Level.INTERMEDIATE, "a": Level.ADVANCED}
 
@@ -254,6 +255,20 @@ def _parse_topics(text):
 TOPICS = {subject: _parse_topics(text) for subject, text in _TOPICS.items()}
 
 
+CATEGORIES = {
+    "ssc": Category.GOVERNMENT,
+    "railway": Category.GOVERNMENT,
+    "banking": Category.GOVERNMENT,
+    "upsc": Category.GOVERNMENT,
+    "mca": Category.ENTRANCE,
+    "maths-10": Category.SCHOOL,
+    "science-10": Category.SCHOOL,
+    "english": Category.LANGUAGES,
+    "computer": Category.SKILLS,
+}
+TO_CHECK = {Category.GOVERNMENT, Category.ENTRANCE, Category.SCHOOL}
+
+
 def _template(slug, subject, titles, level, keywords, items, *, source="", in_order=False):
     parsed = []
     for line in items.strip().splitlines():
@@ -261,8 +276,11 @@ def _template(slug, subject, titles, level, keywords, items, *, source="", in_or
         for key in keys.split():
             priority = Priority.HIGH if key.endswith("!") else Priority.MEDIUM
             parsed.append((f"{topic_subject.strip()}.{key.rstrip('!')}", priority))
+    category = CATEGORIES.get(subject, Category.CODING)
     return {
         "slug": slug,
+        "category": category,
+        "needs_check": category in TO_CHECK,
         "subject": subject,
         "title": titles[0],
         "title_hi": titles[1],
@@ -469,3 +487,5 @@ english: vocabulary grammar comprehension technical
         "Compare with the current book at ncert.nic.in.",
     ),
 ]
+
+TEMPLATES += read_library(SUBJECTS, TOPICS)

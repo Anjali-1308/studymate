@@ -60,7 +60,9 @@ python manage.py load_starter_syllabus             # adds them unpublished
 python manage.py load_starter_syllabus --publish   # local development only
 ```
 
-Learners see only published syllabi. Review them in the admin site under **Syllabus templates**, compare exam lists with the official notification in the Source field, then run **Publish selected syllabi**. Running the command again adds only what is missing. **Syllabus requests** shows what people searched for and did not find.
+The library has 200 syllabi in eight categories, stored as text files in `syllabus/library/` and in `syllabus/starter.py`.
+
+Learners see only published syllabi. Exam and school lists are marked **Needs check**: compare each one with the official notification or textbook in the admin site under **Syllabus templates**, then run **Mark selected syllabi as checked** and **Publish selected syllabi**. Publishing skips lists that are not checked. Running the command again adds only what is missing. **Syllabus requests** shows what people searched for and did not find.
 
 ## Test
 
@@ -121,7 +123,7 @@ All paths start with `/api/v1/goals/` and need a login.
 | POST | `<id>/topics/<topic>/status/` | `status`: `pending`, `in_progress` or `completed` |
 | POST | `<id>/topics/<topic>/move/` | `direction`: `up` or `down` |
 
-`GET /api/v1/syllabus/templates/?q=python` lists the published syllabi that match.
+`GET /api/v1/syllabus/templates/?q=python&category=coding` lists the published syllabi that match. Both filters are optional.
 
 ## Known limitations
 

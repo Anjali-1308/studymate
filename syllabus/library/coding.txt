@@ -1,0 +1,72 @@
+# C programming | C प्रोग्रामिंग | b | c language सी
+Introduction and setup=परिचय और सेटअप; Variables and data types=वेरिएबल और डेटा टाइप; Operators=ऑपरेटर; Conditions=कंडीशन; *Loops=लूप; Functions=फ़ंक्शन; Arrays and strings=ऐरे और स्ट्रिंग; *Pointers=पॉइंटर; Structures=स्ट्रक्चर; Memory management=मेमोरी मैनेजमेंट; File handling=फ़ाइल हैंडलिंग
+# C++ (CPP) programming | C++ प्रोग्रामिंग | b | c++ cpp
+Basics and input-output=बुनियाद और इनपुट-आउटपुट; Conditions and loops=कंडीशन और लूप; Functions=फ़ंक्शन; Arrays and strings=ऐरे और स्ट्रिंग; Pointers and references=पॉइंटर और रेफ़रेंस; *Classes and objects=क्लास और ऑब्जेक्ट; Inheritance and polymorphism=इनहेरिटेंस और पॉलीमॉर्फ़िज़्म; Templates=टेम्पलेट; *Standard library (STL)=स्टैंडर्ड लाइब्रेरी (STL); Exceptions and files=एक्सेप्शन और फ़ाइलें
+# C# (C Sharp) programming | C# प्रोग्रामिंग | b | c# csharp dotnet .net
+Setup and first program=सेटअप और पहला प्रोग्राम; Types and variables=टाइप और वेरिएबल; Conditions and loops=कंडीशन और लूप; Methods=मेथड; *Classes and objects=क्लास और ऑब्जेक्ट; Interfaces and inheritance=इंटरफ़ेस और इनहेरिटेंस; Collections and LINQ=कलेक्शन और LINQ; Exceptions=एक्सेप्शन; Async programming=Async प्रोग्रामिंग; Small project=छोटा प्रोजेक्ट
+# JavaScript | जावास्क्रिप्ट | b | js web
+Variables and types=वेरिएबल और टाइप; Conditions and loops=कंडीशन और लूप; *Functions=फ़ंक्शन; Arrays=ऐरे; Objects=ऑब्जेक्ट; Working with the page (DOM)=पेज के साथ काम (DOM); Events=इवेंट; *Promises and async=प्रॉमिस और async; Modules=मॉड्यूल; Error handling=एरर हैंडलिंग; Small project=छोटा प्रोजेक्ट
+# TypeScript | टाइपस्क्रिप्ट | i | ts javascript web
+Setup and compiler=सेटअप और कंपाइलर; *Basic types=बुनियादी टाइप; Functions and types=फ़ंक्शन और टाइप; Interfaces and type aliases=इंटरफ़ेस और टाइप एलियास; Unions and narrowing=यूनियन और नैरोइंग; *Generics=जेनेरिक्स; Classes=क्लास; Modules and libraries=मॉड्यूल और लाइब्रेरी; Convert a project=प्रोजेक्ट को बदलना
+# PHP | PHP | b | web backend
+Setup and syntax=सेटअप और सिंटैक्स; Conditions and loops=कंडीशन और लूप; Functions=फ़ंक्शन; Arrays=ऐरे; *Forms and validation=फ़ॉर्म और वैलिडेशन; Sessions and cookies=सेशन और कुकी; *Working with MySQL=MySQL के साथ काम; Object-oriented PHP=ऑब्जेक्ट-ओरिएंटेड PHP; Security basics=सुरक्षा की बुनियाद; Small website=छोटी वेबसाइट
+# Go programming | Go प्रोग्रामिंग | b | golang backend
+Setup and basics=सेटअप और बुनियाद; Types and variables=टाइप और वेरिएबल; Conditions and loops=कंडीशन और लूप; Functions and errors=फ़ंक्शन और एरर; Slices and maps=स्लाइस और मैप; Structs and methods=स्ट्रक्ट और मेथड; Interfaces=इंटरफ़ेस; *Goroutines and channels=गोरूटीन और चैनल; Testing=टेस्टिंग; Build a web API=वेब API बनाना
+# Rust programming | Rust प्रोग्रामिंग | i | systems
+Setup and Cargo=सेटअप और Cargo; Variables and types=वेरिएबल और टाइप; *Ownership and borrowing=ओनरशिप और बॉरोइंग; Structs and enums=स्ट्रक्ट और एनम; Pattern matching=पैटर्न मैचिंग; Error handling=एरर हैंडलिंग; Traits and generics=ट्रेट और जेनेरिक्स; Lifetimes=लाइफ़टाइम; Collections and iterators=कलेक्शन और इटरेटर; Concurrency=कॉनकरेंसी; Small project=छोटा प्रोजेक्ट
+# Kotlin | कोटलिन | b | android jvm
+Setup and syntax=सेटअप और सिंटैक्स; Variables and null safety=वेरिएबल और नल सेफ़्टी; Conditions and loops=कंडीशन और लूप; Functions and lambdas=फ़ंक्शन और लैम्ब्डा; *Classes and objects=क्लास और ऑब्जेक्ट; Data and sealed classes=डेटा और सील्ड क्लास; Collections=कलेक्शन; Coroutines=कोरूटीन; Small project=छोटा प्रोजेक्ट
+# Swift | स्विफ़्ट | b | ios apple iphone
+Setup and playgrounds=सेटअप और प्लेग्राउंड; Variables and types=वेरिएबल और टाइप; Optionals=ऑप्शनल; Conditions and loops=कंडीशन और लूप; Functions and closures=फ़ंक्शन और क्लोज़र; *Structs and classes=स्ट्रक्ट और क्लास; Protocols=प्रोटोकॉल; Error handling=एरर हैंडलिंग; Small project=छोटा प्रोजेक्ट
+# R programming | R प्रोग्रामिंग | b | statistics data
+Setup and RStudio=सेटअप और RStudio; Vectors and types=वेक्टर और टाइप; Data frames=डेटा फ़्रेम; Importing data=डेटा इंपोर्ट करना; *Cleaning data=डेटा साफ़ करना; *Charts with ggplot2=ggplot2 से चार्ट; Functions=फ़ंक्शन; Basic statistics=बुनियादी सांख्यिकी; Regression=रिग्रेशन; Reports=रिपोर्ट बनाना
+# HTML and CSS | HTML और CSS | b | website web frontend
+Page structure=पेज की संरचना; Text, links and images=टेक्स्ट, लिंक और इमेज; Tables and lists=टेबल और लिस्ट; *Forms=फ़ॉर्म; CSS selectors=CSS सिलेक्टर; Box model=बॉक्स मॉडल; *Flexbox=फ़्लेक्सबॉक्स; Grid=ग्रिड; Responsive pages=रिस्पॉन्सिव पेज; Accessibility=एक्सेसिबिलिटी; Build a portfolio page=पोर्टफ़ोलियो पेज बनाना
+# React | रिएक्ट | i | reactjs frontend web javascript
+Setup and JSX=सेटअप और JSX; *Components and props=कंपोनेंट और प्रॉप्स; *State=स्टेट; Events and forms=इवेंट और फ़ॉर्म; Lists and keys=लिस्ट और की; Effects=इफ़ेक्ट; Loading data=डेटा लोड करना; Routing=राउटिंग; Context and shared state=कॉन्टेक्स्ट और साझा स्टेट; Testing=टेस्टिंग; Build and deploy an app=ऐप बनाकर डिप्लॉय करना
+# Angular | एंगुलर | i | frontend web typescript
+Setup and project structure=सेटअप और प्रोजेक्ट की संरचना; Components and templates=कंपोनेंट और टेम्पलेट; Data binding=डेटा बाइंडिंग; Directives and pipes=डायरेक्टिव और पाइप; *Services and dependency injection=सर्विस और डिपेंडेंसी इंजेक्शन; Routing=राउटिंग; Forms=फ़ॉर्म; HTTP and observables=HTTP और ऑब्ज़र्वेबल; Testing=टेस्टिंग; Small project=छोटा प्रोजेक्ट
+# Vue.js | Vue.js | i | vue vuejs frontend web javascript
+Setup and first component=सेटअप और पहला कंपोनेंट; Template syntax=टेम्पलेट सिंटैक्स; *Reactivity=रिएक्टिविटी; Props and events=प्रॉप्स और इवेंट; Forms=फ़ॉर्म; Composition API=कंपोज़िशन API; Routing=राउटिंग; Shared state=साझा स्टेट; Small project=छोटा प्रोजेक्ट
+# Node.js and Express | Node.js और Express | i | nodejs backend javascript api
+Node basics and npm=Node की बुनियाद और npm; Modules and files=मॉड्यूल और फ़ाइलें; Async code=Async कोड; *Express routes=Express राउट; Middleware=मिडलवेयर; Validation and errors=वैलिडेशन और एरर; Working with a database=डेटाबेस के साथ काम; *Login and sessions=लॉगिन और सेशन; Testing an API=API टेस्ट करना; Deployment=डिप्लॉयमेंट
+# Django | जैंगो | i | python backend web framework
+Project and apps=प्रोजेक्ट और ऐप; Views and URLs=व्यू और URL; Templates=टेम्पलेट; *Models and migrations=मॉडल और माइग्रेशन; Admin site=एडमिन साइट; Forms=फ़ॉर्म; Users and permissions=यूज़र और अनुमतियाँ; Testing=टेस्टिंग; REST APIs=REST API; Security and deployment=सुरक्षा और डिप्लॉयमेंट
+# Flask and FastAPI | Flask और FastAPI | i | python backend api
+Setup and first route=सेटअप और पहला राउट; Requests and responses=रिक्वेस्ट और रिस्पॉन्स; Templates=टेम्पलेट; *Data validation=डेटा वैलिडेशन; Database access=डेटाबेस का उपयोग; Login and tokens=लॉगिन और टोकन; Async endpoints=Async एंडपॉइंट; Testing=टेस्टिंग; Deployment=डिप्लॉयमेंट
+# Spring Boot | स्प्रिंग बूट | i | java backend api
+Setup and project structure=सेटअप और प्रोजेक्ट की संरचना; *Dependency injection=डिपेंडेंसी इंजेक्शन; REST controllers=REST कंट्रोलर; Validation and errors=वैलिडेशन और एरर; *Data access with JPA=JPA से डेटा का उपयोग; Security=सिक्योरिटी; Configuration=कॉन्फ़िगरेशन; Testing=टेस्टिंग; Deployment=डिप्लॉयमेंट
+# Android app development | एंड्रॉइड ऐप डेवलपमेंट | i | mobile app kotlin ऐप
+Android Studio and setup=Android Studio और सेटअप; App structure=ऐप की संरचना; *Screens with Jetpack Compose=Jetpack Compose से स्क्रीन; State and events=स्टेट और इवेंट; Navigation=नेविगेशन; Loading data from an API=API से डेटा लाना; Storing data=डेटा सेव करना; Permissions=अनुमतियाँ; Testing=टेस्टिंग; Publishing an app=ऐप पब्लिश करना
+# iOS app development | iOS ऐप डेवलपमेंट | i | iphone mobile app swift ऐप
+Xcode and setup=Xcode और सेटअप; *Screens with SwiftUI=SwiftUI से स्क्रीन; State and data flow=स्टेट और डेटा फ़्लो; Navigation and lists=नेविगेशन और लिस्ट; Loading data from an API=API से डेटा लाना; Storing data=डेटा सेव करना; Testing=टेस्टिंग; Publishing an app=ऐप पब्लिश करना
+# Flutter and Dart | फ़्लटर और डार्ट | i | mobile app android ios ऐप
+Dart basics=डार्ट की बुनियाद; Flutter setup=फ़्लटर सेटअप; *Widgets and layout=विजेट और लेआउट; State management=स्टेट मैनेजमेंट; Navigation=नेविगेशन; Forms=फ़ॉर्म; Loading data from an API=API से डेटा लाना; Storing data=डेटा सेव करना; Testing and publishing=टेस्टिंग और पब्लिशिंग
+# React Native | रिएक्ट नेटिव | i | mobile app android ios ऐप
+Setup and first app=सेटअप और पहला ऐप; Core components=मुख्य कंपोनेंट; *Layout and styles=लेआउट और स्टाइल; State and events=स्टेट और इवेंट; Navigation=नेविगेशन; Lists and data=लिस्ट और डेटा; Device features=डिवाइस के फ़ीचर; Testing and publishing=टेस्टिंग और पब्लिशिंग
+# MongoDB | मॉन्गोडीबी | b | nosql database
+Documents and collections=डॉक्यूमेंट और कलेक्शन; *Adding and finding data=डेटा जोड़ना और खोजना; Updating and deleting=बदलना और हटाना; Query operators=क्वेरी ऑपरेटर; Aggregation=एग्रीगेशन; Indexes=इंडेक्स; Schema design=स्कीमा डिज़ाइन; Backup and security=बैकअप और सुरक्षा
+# PostgreSQL | पोस्टग्रेSQL | i | postgres database sql
+Setup and tools=सेटअप और टूल; Data types=डेटा टाइप; Queries and joins=क्वेरी और जॉइन; *Window functions=विंडो फ़ंक्शन; JSON data=JSON डेटा; *Indexes and query plans=इंडेक्स और क्वेरी प्लान; Transactions and locks=ट्रांज़ैक्शन और लॉक; Roles and security=रोल और सुरक्षा; Backup=बैकअप
+# Git and GitHub | Git और GitHub | b | version control
+Why version control=वर्ज़न कंट्रोल क्यों; First repository=पहली रिपॉज़िटरी; *Commits=कमिट; *Branches and merging=ब्रांच और मर्ज; Working with GitHub=GitHub के साथ काम; Pull requests=पुल रिक्वेस्ट; Fixing conflicts=कॉन्फ़्लिक्ट ठीक करना; Undoing changes=बदलाव वापस लेना; GitHub Actions=GitHub Actions
+# Linux | लिनक्स | b | ubuntu shell command terminal
+Installing Linux=लिनक्स इंस्टॉल करना; *Files and folders=फ़ाइलें और फ़ोल्डर; Permissions=अनुमतियाँ; Text tools=टेक्स्ट टूल; Processes=प्रोसेस; Packages=पैकेज; *Shell scripts=शेल स्क्रिप्ट; Networking and SSH=नेटवर्किंग और SSH; Services and logs=सर्विस और लॉग
+# Computer networking | कंप्यूटर नेटवर्किंग | i | ccna network
+OSI and TCP/IP models=OSI और TCP/IP मॉडल; Cables and Ethernet=केबल और ईथरनेट; *IP addressing=IP एड्रेसिंग; *Subnetting=सबनेटिंग; Switching and VLANs=स्विचिंग और VLAN; Routing=राउटिंग; DNS and DHCP=DNS और DHCP; Wireless networks=वायरलेस नेटवर्क; Network security=नेटवर्क सुरक्षा; Troubleshooting=समस्या खोजना
+# System design | सिस्टम डिज़ाइन | a | interview architecture backend
+Requirements and estimates=ज़रूरतें और अनुमान; Client, server and APIs=क्लाइंट, सर्वर और API; *Scaling and load balancing=स्केलिंग और लोड बैलेंसिंग; *Caching=कैशिंग; Database choices=डेटाबेस चुनना; Replication and sharding=रेप्लिकेशन और शार्डिंग; Message queues=मैसेज क्यू; Consistency and availability=कंसिस्टेंसी और उपलब्धता; Monitoring=मॉनिटरिंग; Practice designs=अभ्यास डिज़ाइन
+# Software testing | सॉफ्टवेयर टेस्टिंग | b | qa manual automation selenium
+Testing basics=टेस्टिंग की बुनियाद; *Writing test cases=टेस्ट केस लिखना; Test types=टेस्ट के प्रकार; Reporting bugs=बग रिपोर्ट करना; API testing=API टेस्टिंग; *Automation with Selenium=Selenium से ऑटोमेशन; Unit tests=यूनिट टेस्ट; Performance testing=परफ़ॉर्मेंस टेस्टिंग; Testing in agile teams=एजाइल टीम में टेस्टिंग
+# Blockchain basics | ब्लॉकचेन की बुनियाद | i | crypto smart contract
+Distributed ledgers=डिस्ट्रिब्यूटेड लेजर; Hashing and signatures=हैशिंग और सिग्नेचर; *Blocks and consensus=ब्लॉक और कंसेंसस; Public and private chains=पब्लिक और प्राइवेट चेन; Smart contracts=स्मार्ट कॉन्ट्रैक्ट; Solidity basics=Solidity की बुनियाद; Security problems=सुरक्षा की समस्याएँ; Uses and limits=उपयोग और सीमाएँ
+# Arduino and IoT | आर्डुइनो और IoT | b | electronics internet of things robotics
+Circuit basics=सर्किट की बुनियाद; Board and software setup=बोर्ड और सॉफ़्टवेयर सेटअप; *Digital input and output=डिजिटल इनपुट और आउटपुट; Analog signals=एनालॉग सिग्नल; Sensors=सेंसर; Motors and displays=मोटर और डिस्प्ले; Connecting to the internet=इंटरनेट से जोड़ना; Low-voltage safety=कम वोल्टेज में सुरक्षा; Project=प्रोजेक्ट
+# Game development with Unity | यूनिटी से गेम डेवलपमेंट | b | game c# गेम
+Unity interface=यूनिटी इंटरफ़ेस; Scenes and objects=सीन और ऑब्जेक्ट; *Scripting with C#=C# से स्क्रिप्टिंग; Movement and input=मूवमेंट और इनपुट; Physics and collisions=फ़िज़िक्स और टकराव; Animation=एनिमेशन; Sound and menus=साउंड और मेन्यू; Levels and scores=लेवल और स्कोर; Building a game=गेम बनाना
+# UI and UX design | UI और UX डिज़ाइन | b | uiux figma design डिज़ाइन
+Design principles=डिज़ाइन के सिद्धांत; *Understanding users=यूज़र को समझना; User flows=यूज़र फ़्लो; Wireframes=वायरफ़्रेम; Colour and type=रंग और टाइप; *Figma basics=Figma की बुनियाद; Components=कंपोनेंट; Prototypes=प्रोटोटाइप; Usability testing=यूज़ेबिलिटी टेस्टिंग; Portfolio project=पोर्टफ़ोलियो प्रोजेक्ट
+# WordPress | वर्डप्रेस | b | website blog वेबसाइट
+Setup and hosting=सेटअप और होस्टिंग; Dashboard=डैशबोर्ड; Pages and posts=पेज और पोस्ट; *Themes=थीम; Plugins=प्लगइन; Menus and widgets=मेन्यू और विजेट; Online store basics=ऑनलाइन स्टोर की बुनियाद; Security and backup=सुरक्षा और बैकअप; Speed and search=स्पीड और सर्च
+# Full stack web development (MERN) | फ़ुल स्टैक वेब डेवलपमेंट (MERN) | i | fullstack mern mongodb express react node website वेबसाइट
+How the parts fit together=सभी हिस्से कैसे जुड़ते हैं; JavaScript refresher=जावास्क्रिप्ट दोहराना; *React front end=React फ़्रंट एंड; *Node and Express back end=Node और Express बैक एंड; MongoDB database=MongoDB डेटाबेस; REST API design=REST API डिज़ाइन; *Login and security=लॉगिन और सुरक्षा; Connecting front end and back end=फ़्रंट एंड और बैक एंड जोड़ना; Testing=टेस्टिंग; Deployment=डिप्लॉयमेंट; Complete project=पूरा प्रोजेक्ट

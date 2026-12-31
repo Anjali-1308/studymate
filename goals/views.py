@@ -9,7 +9,7 @@ from django.utils.translation import gettext as _
 from django.views.generic import View
 
 from accounts.profile_services import get_profile
-from syllabus.selectors import published_template, search_templates
+from syllabus.selectors import category_counts, published_template, search_templates
 from syllabus.services import record_missing_syllabus
 
 from . import selectors, services
@@ -43,11 +43,21 @@ class GoalStartView(LoginRequiredMixin, View):
         goal = None
         if request.GET.get("goal", "").isdecimal():
             goal = selectors.goal_for_user(request.user, int(request.GET["goal"]))
-        templates = search_templates(query)
-        if query and not templates:
+        category = request.GET.get("category", "")
+        # Hundreds of cards help nobody: first a search or a category, then the list.
+        templates = search_templates(query, category) if query or category else []
+        if query and not category and not templates:
             record_missing_syllabus(query)
         return render(
-            request, "goals/start.html", {"query": query, "templates": templates, "goal": goal}
+            request,
+            "goals/start.html",
+            {
+                "query": query,
+                "category": category,
+                "categories": category_counts(),
+                "templates": templates,
+                "goal": goal,
+            },
         )
 
 

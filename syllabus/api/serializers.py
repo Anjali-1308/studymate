@@ -11,5 +11,5 @@ class TemplateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = SyllabusTemplate
-        fields = ("id", "title", "subject", "level", "topic_count", "total_minutes")
+        fields = ("id", "title", "subject", "category", "level", "topic_count", "total_minutes")
         read_only_fields = fields

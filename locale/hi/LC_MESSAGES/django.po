@@ -723,12 +723,12 @@ msgid "Find topics"
 msgstr "टॉपिक खोजें"
 
 #: goals/templates/goals/start.html
-msgid "Matching syllabi"
-msgstr "मिलते-जुलते सिलेबस"
+msgid "Categories"
+msgstr "श्रेणियाँ"
 
 #: goals/templates/goals/start.html
-msgid "All ready syllabi"
-msgstr "सभी तैयार सिलेबस"
+msgid "Ready syllabi"
+msgstr "तैयार सिलेबस"
 
 #: goals/templates/goals/start.html
 msgid "Add these topics"
@@ -802,6 +802,11 @@ msgstr "सभी"
 
 #: syllabus/admin.py
 #, python-format
+msgid "Marked as checked: %(count)d"
+msgstr "जाँचे हुए माने गए: %(count)d"
+
+#: syllabus/admin.py
+#, python-format
 msgid "Published: %(count)d"
 msgstr "पब्लिश हुए: %(count)d"
 
@@ -812,8 +817,8 @@ msgstr "अनपब्लिश हुए: %(count)d"
 
 #: syllabus/admin.py
 #, python-format
-msgid "Skipped because they have no topics: %(count)d"
-msgstr "टॉपिक न होने से छोड़े गए: %(count)d"
+msgid "Skipped, because they are not checked or have no topics: %(count)d"
+msgstr "छोड़े गए, क्योंकि जाँच नहीं हुई या टॉपिक नहीं हैं: %(count)d"
 
 #: syllabus/models.py
 msgid "Low"
@@ -826,6 +831,38 @@ msgstr "मध्यम"
 #: syllabus/models.py
 msgid "High"
 msgstr "ज़्यादा"
+
+#: syllabus/models.py
+msgid "AI, data and cloud"
+msgstr "AI, डेटा और क्लाउड"
+
+#: syllabus/models.py
+msgid "Government exams"
+msgstr "सरकारी परीक्षाएँ"
+
+#: syllabus/models.py
+msgid "Entrance exams"
+msgstr "प्रवेश परीक्षाएँ"
+
+#: syllabus/models.py
+msgid "School"
+msgstr "स्कूल"
+
+#: syllabus/models.py
+msgid "Coding and technology"
+msgstr "कोडिंग और टेक्नोलॉजी"
+
+#: syllabus/models.py
+msgid "College"
+msgstr "कॉलेज"
+
+#: syllabus/models.py
+msgid "Languages"
+msgstr "भाषाएँ"
+
+#: syllabus/models.py
+msgid "Career skills"
+msgstr "करियर के हुनर"
 
 #: templates/404.html
 msgid "Page not found"

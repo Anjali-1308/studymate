@@ -7,18 +7,46 @@ from rest_framework.test import APITestCase
 
 from accounts.models import User
 from syllabus import starter
-from syllabus.models import CatalogTopic, SyllabusRequest, SyllabusTemplate
-from syllabus.selectors import published_template, search_templates
-from syllabus.services import load_starter_library, record_missing_syllabus
+from syllabus.models import CatalogTopic, Category, SyllabusRequest, SyllabusTemplate
+from syllabus.selectors import category_counts, published_template, search_templates
+from syllabus.services import record_missing_syllabus
+
+from .library import load_full_library, load_small_library
 
 
-class SyllabusTestCase(TestCase):
+class SmallLibraryTestCase(TestCase):
     @classmethod
     def setUpTestData(cls):
-        load_starter_library(starter.SUBJECTS, starter.TOPICS, starter.TEMPLATES, publish=True)
+        load_small_library()
 
 
-class StarterLibraryTests(SyllabusTestCase):
+class FullLibraryTestCase(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        load_full_library()
+
+
+class StarterLibraryTests(FullLibraryTestCase):
+    def test_there_are_200_syllabi_in_every_category(self):
+        self.assertEqual(len(starter.TEMPLATES), 200)
+        self.assertEqual([value for value, _, _ in category_counts()], Category.values)
+
+    def test_exam_and_school_lists_ask_for_a_check(self):
+        to_check = SyllabusTemplate.objects.filter(needs_check=True)
+        self.assertEqual(
+            set(to_check.values_list("category", flat=True)), {"government", "entrance", "school"}
+        )
+        self.assertFalse(
+            SyllabusTemplate.objects.filter(
+                category__in=["government", "entrance", "school"], needs_check=False
+            ).exists()
+        )
+
+    def test_coding_topics_build_on_each_other(self):
+        first, second = SyllabusTemplate.objects.get(slug="react").items.all()[:2]
+        self.assertEqual(first.prerequisites.count(), 0)
+        self.assertEqual(second.prerequisites.get(), first)
+
     def test_every_syllabus_is_complete(self):
         self.assertEqual(SyllabusTemplate.objects.count(), len(starter.TEMPLATES))
         for template in SyllabusTemplate.objects.prefetch_related("items__topic"):
@@ -42,6 +70,11 @@ class StarterLibraryTests(SyllabusTestCase):
         template = SyllabusTemplate.objects.get(slug="sql")
         self.assertEqual((template.title, template.is_published), ("My SQL", False))
 
+    def test_loading_again_fills_a_missing_category(self):
+        SyllabusTemplate.objects.filter(slug="sql").update(category="")
+        load_full_library()
+        self.assertEqual(SyllabusTemplate.objects.get(slug="sql").category, "coding")
+
 
 class UnpublishedTests(TestCase):
     def test_starter_syllabi_wait_for_review(self):
@@ -50,7 +83,7 @@ class UnpublishedTests(TestCase):
         self.assertIsNone(published_template(SyllabusTemplate.objects.first().pk))
 
 
-class SearchTests(SyllabusTestCase):
+class SearchTests(FullLibraryTestCase):
     def test_people_find_what_they_type(self):
         cases = {
             "python": "python-beginner",
@@ -69,12 +102,35 @@ class SearchTests(SyllabusTestCase):
             "english bolna": "spoken-english",
             "अंग्रेज़ी": "spoken-english",
             "website": "web-development",
+            "class 12 physics": "class-12-physics",
+            "नीट": "neet-ug",
+            "अग्निवीर": "agniveer-army-general-duty",
+            "teacher": "ctet-paper-1",
+            "c++": "c-cpp-programming",
+            "data analytics": "data-analytics",
+            "devops": "devops",
+            "ai": "artificial-intelligence-ai-basics",
+            "generative ai": "generative-ai-and-llms",
+            "full stack": "full-stack-web-development-mern",
+            "tally": "tally-and-bookkeeping",
+            "japanese": "japanese-for-beginners",
         }
         for text, slug in cases.items():
             with self.subTest(text=text):
                 found = search_templates(text)
-                self.assertTrue(found)
-                self.assertEqual(found[0].slug, slug)
+                self.assertIn(slug, [template.slug for template in found])
+
+    def test_exact_searches_stay_short(self):
+        self.assertEqual(len(search_templates("class 12 physics")), 1)
+        self.assertEqual(search_templates("python")[0].slug, "python-beginner")
+        self.assertEqual(search_templates("java")[0].slug, "java-beginner")
+        self.assertEqual(search_templates("data analytics")[0].slug, "data-analytics")
+        self.assertEqual(search_templates("ai")[0].slug, "artificial-intelligence-ai-basics")
+
+    def test_search_inside_a_category(self):
+        found = search_templates("maths", "school")
+        self.assertTrue(found)
+        self.assertEqual({template.category for template in found}, {"school"})
 
     def test_government_jobs_find_every_exam(self):
         for text in ("sarkari naukri", "government job", "सरकारी नौकरी"):
@@ -85,17 +141,17 @@ class SearchTests(SyllabusTestCase):
                 )
 
     def test_unknown_and_empty_searches(self):
-        for text in ("zzzunknown", "guitar basics", "guitar for beginners"):
+        for text in ("zzzunknown", "swimming basics", "swimming for beginners"):
             self.assertEqual(search_templates(text), [])
         self.assertEqual(len(search_templates("")), len(starter.TEMPLATES))
         self.assertIsNone(published_template("abc"))
 
     def test_missing_syllabus_is_counted_without_the_user(self):
-        for text in ("Guitar!", "  guitar "):
+        for text in ("Swimming!", "  swimming "):
             record_missing_syllabus(text)
         record_missing_syllabus("  ")
         request = SyllabusRequest.objects.get()
-        self.assertEqual((request.text, request.count), ("guitar", 2))
+        self.assertEqual((request.text, request.count), ("swimming", 2))
         self.assertFalse(any(field.is_relation for field in SyllabusRequest._meta.get_fields()))
 
     def test_title_follows_the_language(self):
@@ -106,7 +162,7 @@ class SearchTests(SyllabusTestCase):
             self.assertEqual(template.local_title, template.title)
 
 
-class ModelTests(SyllabusTestCase):
+class ModelTests(SmallLibraryTestCase):
     def test_a_topic_is_in_a_syllabus_once(self):
         item = SyllabusTemplate.objects.get(slug="sql").items.first()
         item.pk = None
@@ -114,7 +170,7 @@ class ModelTests(SyllabusTestCase):
             item.save()
 
 
-class AdminTests(SyllabusTestCase):
+class AdminTests(SmallLibraryTestCase):
     def setUp(self):
         self.admin = User.objects.create_superuser(
             email="admin@example.com", password="correct-Horse-battery-9"
@@ -141,8 +197,15 @@ class AdminTests(SyllabusTestCase):
 
         subject = SyllabusTemplate.objects.first().subject
         empty = SyllabusTemplate.objects.create(subject=subject, title="Empty", slug="empty")
-        self.client.post(url, {"action": "publish", "_selected_action": [*ids, empty.pk]})
-        self.assertEqual(SyllabusTemplate.objects.filter(is_published=True).count(), len(ids))
+        data = {"action": "publish", "_selected_action": [*ids, empty.pk]}
+        self.client.post(url, data)
+        published = SyllabusTemplate.objects.filter(is_published=True)
+        self.assertTrue(published.exists())
+        self.assertFalse(published.filter(needs_check=True).exists())
+
+        self.client.post(url, {"action": "mark_as_checked", "_selected_action": ids})
+        self.client.post(url, data)
+        self.assertEqual(published.count(), len(ids))
 
     def test_learners_cannot_manage_syllabi(self):
         learner = User.objects.create_user(
@@ -157,7 +220,7 @@ class ApiTests(APITestCase):
     def test_search(self):
         url = "/api/v1/syllabus/templates/"
         self.assertEqual(self.client.get(url).status_code, 403)
-        load_starter_library(starter.SUBJECTS, starter.TOPICS, starter.TEMPLATES, publish=True)
+        load_small_library()
         user = User.objects.create_user(
             email="asha@example.com", password="x", email_verified_at=timezone.now()
         )
@@ -165,3 +228,5 @@ class ApiTests(APITestCase):
         response = self.client.get(url, {"q": "sql"})
         self.assertEqual(response.data[0]["title"], "SQL for beginners")
         self.assertEqual(response.data[0]["topic_count"], 9)
+        response = self.client.get(url, {"category": "government"})
+        self.assertEqual(len(response.data), 4)

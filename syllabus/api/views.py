@@ -8,5 +8,8 @@ from .serializers import TemplateSerializer
 
 class TemplateListView(APIView):
     def get(self, request):
-        templates = selectors.search_templates(request.query_params.get("q", "")[:200])
+        params = request.query_params
+        templates = selectors.search_templates(
+            params.get("q", "")[:200], params.get("category", "")
+        )
         return Response(TemplateSerializer(templates, many=True).data)

@@ -13,7 +13,8 @@
 - `LearningGoal.subject` is free text, so any subject is possible. When it matches a shared `Subject`, the goal is linked to it.
 - Applying a syllabus copies its topics into the goal. Learners change their copy; the shared syllabus stays the same.
 - Exam syllabi share topics such as Percentage, so one lesson will serve several exams.
-- Starter syllabi load unpublished. An administrator reviews and publishes them.
+- Starter syllabi load unpublished. Exam and school lists cannot be published in bulk until an administrator marks them as checked.
+- AI-written syllabi are postponed. The Gemini API terms exclude services that people under 18 are likely to use.
 - `SyllabusRequest` counts searches without a result. It stores no user.
 - Profile pictures are private and served only by a view to their owner. Nginx must not serve the `media` folder publicly.
 

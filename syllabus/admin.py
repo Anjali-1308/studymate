@@ -40,23 +40,30 @@ class TemplateTopicInline(admin.TabularInline):
 
 @admin.register(SyllabusTemplate)
 class SyllabusTemplateAdmin(admin.ModelAdmin):
-    list_display = ("title", "title_hi", "subject", "level", "is_published", "updated_at")
-    list_filter = ("is_published", "subject", "level")
+    list_display = ("title", "title_hi", "category", "level", "needs_check", "is_published")
+    list_filter = ("is_published", "needs_check", "category", "level")
+    list_select_related = ("subject",)
     search_fields = ("title", "title_hi", "keywords")
     prepopulated_fields = {"slug": ["title"]}
     inlines = [TemplateTopicInline]
-    actions = ["publish", "unpublish"]
+    actions = ["mark_as_checked", "publish", "unpublish"]
+
+    @admin.action(description="Mark selected syllabi as checked", permissions=["change"])
+    def mark_as_checked(self, request, queryset):
+        count = queryset.update(needs_check=False)
+        self.message_user(request, _("Marked as checked: %(count)d") % {"count": count})
 
     @admin.action(description="Publish selected syllabi", permissions=["change"])
     def publish(self, request, queryset):
-        ready = queryset.annotate(size=Count("items")).filter(size__gt=0).values_list("pk")
-        ids = [pk for (pk,) in ready]
+        ready = queryset.annotate(size=Count("items")).filter(size__gt=0, needs_check=False)
+        ids = [template.pk for template in ready]
         SyllabusTemplate.objects.filter(pk__in=ids).update(is_published=True)
         self.message_user(request, _("Published: %(count)d") % {"count": len(ids)})
         if skipped := queryset.count() - len(ids):
             self.message_user(
                 request,
-                _("Skipped because they have no topics: %(count)d") % {"count": skipped},
+                _("Skipped, because they are not checked or have no topics: %(count)d")
+                % {"count": skipped},
                 messages.WARNING,
             )
 

@@ -1,11 +1,12 @@
 import re
 import unicodedata
+from collections import Counter
 
 from django.db.models import Count, Sum
 
 from accounts.models import Level
 
-from .models import Subject, SyllabusTemplate
+from .models import Category, Subject, SyllabusTemplate
 
 SEPARATORS = re.compile(r"[\s,.;:!?/()|\-]+")
 
@@ -31,14 +32,21 @@ def words(text):
     return [word for word in SEPARATORS.split(text) if word]
 
 
-def published_templates():
+def published_templates(category=""):
     """Reviewed syllabi that have topics, with their size."""
-    return (
+    templates = (
         SyllabusTemplate.objects.filter(is_published=True)
         .select_related("subject")
         .annotate(topic_count=Count("items"), total_minutes=Sum("items__minutes"))
         .filter(topic_count__gt=0)
     )
+    return templates.filter(category=category) if category in Category.values else templates
+
+
+def category_counts():
+    """(value, label, number of published syllabi) for each category that has any."""
+    counts = Counter(published_templates().values_list("category", flat=True))
+    return [(value, label, counts[value]) for value, label in Category.choices if counts[value]]
 
 
 def published_template(template_id):
@@ -49,10 +57,10 @@ def published_template(template_id):
         return None
 
 
-def search_templates(text):
+def search_templates(text, category=""):
     """Best matches first. Without a meaningful word, every published syllabus."""
     wanted = [word for word in words(text) if word not in FILLER]
-    templates = list(published_templates())
+    templates = list(published_templates(category))
     topics = [word for word in wanted if word not in LEVEL_WORDS]
     if not topics:
         return templates
@@ -65,15 +73,21 @@ def search_templates(text):
                 f"{subject.title} {subject.title_hi}"
             )
         )
+        title = set(words(f"{template.title} {template.title_hi}"))
         score = 0
         for word in topics:
-            if word in known:
+            if word in title:
+                score += 4
+            elif word in known:
                 score += 3
             elif len(word) >= 3 and any(other.startswith(word) for other in known - LEVEL_WORDS):
                 score += 1
         if score:
             score += sum(word in known for word in wanted if word in LEVEL_WORDS)
             scored.append((score, template))
+    # Drop weak matches: "class 12 physics" should not list all of class 12.
+    best = max((score for score, _ in scored), default=0)
+    scored = [pair for pair in scored if pair[0] > 0.7 * best]
     # The easier syllabus first when two match equally well.
     scored.sort(key=lambda pair: (-pair[0], Level.values.index(pair[1].level)))
     return [template for _, template in scored]

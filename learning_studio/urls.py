@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import practice_views, views
+from . import game_views, practice_views, views
 
 app_name = "learning_studio"
 
@@ -18,6 +18,22 @@ urlpatterns = [
         "<int:goal_id>/<int:topic_id>/cards/",
         practice_views.FlashcardView.as_view(),
         name="flashcards",
+    ),
+    path("<int:goal_id>/<int:topic_id>/games/", game_views.GamesView.as_view(), name="games"),
+    path(
+        "<int:goal_id>/<int:topic_id>/games/<int:round_id>/",
+        game_views.GameRoundView.as_view(),
+        name="game",
+    ),
+    path(
+        "<int:goal_id>/<int:topic_id>/practice/",
+        game_views.PracticeListView.as_view(),
+        name="practice",
+    ),
+    path(
+        "<int:goal_id>/<int:topic_id>/practice/<slug:slug>/",
+        game_views.PracticeView.as_view(),
+        name="exercise",
     ),
     path("<int:goal_id>/<int:topic_id>/<slug:slug>/", views.LessonView.as_view(), name="lesson"),
 ]

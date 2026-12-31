@@ -2,18 +2,16 @@
 
 import datetime
 from dataclasses import dataclass
-from zoneinfo import ZoneInfo
 
 from django.db import transaction
 from django.http import Http404
 from django.utils import timezone
 
 from accounts.models import User
-from accounts.profile_services import get_profile
 from goals.models import LearningTopic
 from goals.topic_services import set_status
 from progress.models import StudyActivityLog
-from progress.services import record_activity
+from progress.services import local_date, record_activity
 
 from .models import Flashcard, FlashcardProgress, FlashcardReview
 from .selectors import in_best_language
@@ -29,10 +27,6 @@ class CardState:
     is_due: bool
 
 
-def _today(user):
-    return timezone.localdate(timezone=ZoneInfo(get_profile(user).timezone))
-
-
 def card_states(user, topic):
     """The published cards of a topic: due ones first, those not seen for longest in front."""
     if topic.catalog_topic_id is None:
@@ -45,7 +39,7 @@ def card_states(user, topic):
     progress = {
         item.card_slug: item for item in FlashcardProgress.objects.filter(user=user, topic=topic)
     }
-    today = _today(user)
+    today = local_date(user)
     states = []
     for card in sorted(cards, key=lambda item: (item.sequence, item.slug)):
         found = progress.get(card.slug)
@@ -78,7 +72,7 @@ def review_card(user, topic, slug, *, is_known):
     state = next((item for item in card_states(user, topic) if item.card.slug == slug), None)
     if state is None:
         raise Http404
-    now, today = timezone.now(), _today(user)
+    now, today = timezone.now(), local_date(user)
     progress = state.progress or FlashcardProgress(user=user, topic=topic, card_slug=slug)
     if is_known:
         progress.known_count += 1

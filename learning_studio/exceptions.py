@@ -22,6 +22,16 @@ class ChooseAnAnswer(StudioError):
     message = _("Choose an answer.")
 
 
+class NoExercises(StudioError):
+    code = "no_exercises"
+    message = _("There are no exercises for this game yet.")
+
+
+class AnswerIncomplete(StudioError):
+    code = "answer_incomplete"
+    message = _("Your answer is not complete. Fill in everything, and use each place only once.")
+
+
 class AnswersMissing(StudioError):
     code = "answers_missing"
     message = _("Answer every question first.")

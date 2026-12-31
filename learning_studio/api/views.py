@@ -3,16 +3,20 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from goals.selectors import topic_for_user
-from learning_studio import flashcards, quiz, selectors, services
+from learning_studio import exercises, flashcards, games, quiz, selectors, services
 from learning_studio.exceptions import StudioError
 
 from .serializers import (
     AnswersSerializer,
     CardReviewSerializer,
+    ExerciseAnswerSerializer,
+    GameRoundSerializer,
+    GameStartSerializer,
     LessonListSerializer,
     QuizAnswerSerializer,
     QuizAttemptSerializer,
     QuizStartSerializer,
+    RoundAnswerSerializer,
     SectionSerializer,
 )
 
@@ -163,3 +167,103 @@ class FlashcardView(StudioAPIView):
             request.user, topic, data["card"], is_known=data["is_known"]
         )
         return Response({"slug": progress.card_slug, "due_date": progress.due_date})
+
+
+def open_exercise(exercise, seed):
+    """Without the solution: that comes only after answering."""
+    return {
+        "slug": exercise.slug,
+        "kind": exercise.kind,
+        "level": exercise.level,
+        "text": exercise.text,
+        "code": exercise.code,
+        **exercises.shown(exercise, seed),
+    }
+
+
+def checked(submission):
+    return {
+        "is_correct": submission.is_correct,
+        "solution": exercises.solution(submission.exercise),
+        "explanation": submission.exercise.explanation,
+    }
+
+
+class GameListView(StudioAPIView):
+    def get(self, request, goal_id, topic_id):
+        topic = topic_for_user(request.user, goal_id, topic_id)
+        rounds = games.finished_rounds(request.user, topic)[:20]
+        return Response(
+            {
+                "games": [game.value for game in games.games_for_topic(topic)],
+                "player": games.player_level(request.user),
+                "rounds": GameRoundSerializer(rounds, many=True).data,
+            }
+        )
+
+    def post(self, request, goal_id, topic_id):
+        topic = topic_for_user(request.user, goal_id, topic_id)
+        serializer = GameStartSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        game_round = games.start_round(request.user, topic, serializer.validated_data["game"])
+        return Response(GameRoundSerializer(game_round).data, status=201)
+
+
+class GameRoundView(StudioAPIView):
+    def get(self, request, goal_id, topic_id, round_id):
+        topic = topic_for_user(request.user, goal_id, topic_id)
+        game_round = games.round_for_user(request.user, topic, round_id)
+        submission = games.current_submission(request.user, game_round)
+        exercise = None
+        if submission:
+            exercise = {
+                "submission": submission.pk,
+                "number": submission.sequence,
+                **open_exercise(submission.exercise, submission.pk),
+            }
+        return Response({**GameRoundSerializer(game_round).data, "exercise": exercise})
+
+    def post(self, request, goal_id, topic_id, round_id):
+        topic = topic_for_user(request.user, goal_id, topic_id)
+        game_round = games.round_for_user(request.user, topic, round_id)
+        serializer = RoundAnswerSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        raw = dict(serializer.validated_data)
+        submission = games.answer_round(request.user, game_round, raw.pop("submission"), **raw)
+        if submission is None:
+            detail = _("This question is not open. Load the quiz again.")
+            return Response({"code": "question_not_open", "detail": detail}, status=409)
+        return Response(
+            {
+                **checked(submission),
+                "points": submission.points,
+                "is_finished": game_round.finished_at is not None,
+            }
+        )
+
+
+class PracticeListView(StudioAPIView):
+    def get(self, request, goal_id, topic_id):
+        topic = topic_for_user(request.user, goal_id, topic_id)
+        solved = exercises.solved_exercises(request.user)
+        return Response(
+            [
+                {
+                    **open_exercise(exercise, exercise.pk),
+                    "hint": exercise.hint,
+                    "is_solved": (exercise.topic_id, exercise.slug) in solved,
+                }
+                for exercise in exercises.exercises_for_topic(topic)
+            ]
+        )
+
+
+class PracticeView(StudioAPIView):
+    def post(self, request, goal_id, topic_id, slug):
+        topic = topic_for_user(request.user, goal_id, topic_id)
+        exercise = games.exercise_for_topic(topic, slug)
+        serializer = ExerciseAnswerSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        return Response(
+            checked(games.practise(request.user, topic, exercise, **serializer.validated_data))
+        )

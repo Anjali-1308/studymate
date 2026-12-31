@@ -27,6 +27,8 @@
 - The server measures the time for a quiz question. Reloading the page does not start it again.
 - A flashcard that is known comes back after 1, 3, 7, 14 and 30 days; "need revision" brings it back the same day.
 - `progress.record_activity()` is the one place that logs finished activities. Its event key prevents double counting.
+- Code from a learner is never run. Exercises compare the answer with the stored one. Only the tests run code, and only our own from the library.
+- The level in games counts different solved exercises, so repeating one exercise does not raise it.
 - AI-written syllabi are postponed. The Gemini API terms exclude services that people under 18 are likely to use.
 - `SyllabusRequest` counts searches without a result. It stores no user.
 - Profile pictures are private and served only by a view to their owner. Nginx must not serve the `media` folder publicly.

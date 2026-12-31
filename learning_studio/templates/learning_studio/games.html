@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Games" %}: {{ topic.title }} | StudyMate{% endblock %}
+{% block content %}
+  <div class="lesson mx-auto">
+    <p><a href="{% url 'learning_studio:topic' topic.goal_id topic.pk %}">← {{ topic.title }}</a></p>
+    <h1 class="h3">{% translate "Games" %}</h1>
+    <p>{% blocktranslate with level=player.level solved=player.solved %}You are at level {{ level }}, with {{ solved }} different exercises solved.{% endblocktranslate %} {% blocktranslate with number=player.to_next %}Still to solve for the next level: {{ number }}{% endblocktranslate %}</p>
+    {% if open_round %}
+      <div class="alert alert-info">{% translate "You have an unfinished game." %} <a href="{% url 'learning_studio:game' topic.goal_id topic.pk open_round.pk %}">{% translate "Continue" %}</a></div>
+    {% endif %}
+    {% if games %}
+      <form class="row g-3 mb-4" method="post">
+        {% csrf_token %}
+        {% for game in games %}
+          <div class="col-sm-6">
+            <button class="card card-body w-100 h-100 text-start" type="submit" name="game" value="{{ game.value }}">
+              <span class="fw-semibold">{{ game.label }}</span>
+              {% if game.value == "challenge" %}<span class="small">{% blocktranslate %}Everything mixed, {{ challenge_minutes }} minutes{% endblocktranslate %}</span>{% endif %}
+              <span class="small text-body-secondary">{% if game.best is not None %}{% translate "Best result" %}: {% blocktranslate with points=game.best %}{{ points }} points{% endblocktranslate %}{% else %}{% translate "Not played yet" %}{% endif %}</span>
+            </button>
+          </div>
+        {% endfor %}
+      </form>
+      <p>{% translate "For multiple choice questions, open the quiz." %} <a href="{% url 'learning_studio:quiz' topic.goal_id topic.pk %}">{% translate "Quiz" %}</a></p>
+    {% else %}
+      <p>{% translate "There are no games for this topic yet." %}</p>
+    {% endif %}
+    {% if rounds %}
+      <h2 class="h5">{% translate "Your results" %}</h2>
+      <ul class="list-group">
+        {% for round in rounds %}
+          <li class="list-group-item d-flex flex-wrap justify-content-between gap-2">
+            <a href="{% url 'learning_studio:game' topic.goal_id topic.pk round.pk %}">{{ round.get_game_display }}, {{ round.finished_at|date:"j F, g:i A" }}</a>
+            <span>{{ round.score }}/{{ round.total }} · {% blocktranslate with points=round.points %}{{ points }} points{% endblocktranslate %}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+{% endblock %}

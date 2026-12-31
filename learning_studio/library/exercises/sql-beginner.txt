@@ -1,0 +1,225 @@
+# sql.select
+% fill b | Show the names of all students. | सभी विद्यार्थियों के नाम दिखाएँ।
+code:
+-- students
+-- name | city
+-- Asha | Pune
+-- Ravi | Delhi
+___ name FROM students;
+output:
+Asha
+Ravi
+= SELECT
+hint: Every query that reads data starts with this word. | डेटा पढ़ने वाली हर क्वेरी इसी शब्द से शुरू होती है।
+why: SELECT is followed by the columns you want to see. | SELECT के बाद वे कॉलम आते हैं जो आप देखना चाहते हैं।
+% output b
+code:
+-- books
+-- title | price
+-- Maths | 200
+-- Hindi | 150
+SELECT title FROM books;
+output:
+Maths
+Hindi
+hint: Only one column is asked for. | सिर्फ़ एक कॉलम माँगा गया है।
+why: The query shows the column title of every row. | क्वेरी हर पंक्ति का title कॉलम दिखाती है।
+% arrange b | Put the parts of the query in order. | क्वेरी के हिस्सों को क्रम में लगाएँ।
+code:
+-- books
+-- title | price
+-- Maths | 200
+lines:
+SELECT title
+FROM books;
+output:
+Maths
+hint: First what, then from where. | पहले क्या, फिर कहाँ से।
+why: SELECT names the columns, and FROM names the table. | SELECT कॉलम बताता है, और FROM टेबल।
+% error b
+code:
+-- students
+-- name | city
+-- Asha | Pune
+SELECT name city
+FORM students;
+!! 5
+fixed:
+-- students
+-- name | city
+-- Asha | Pune
+SELECT name
+FROM students;
+output:
+Asha
+hint: Read every word letter by letter. | हर शब्द को एक-एक अक्षर करके पढ़ें।
+why: The word is FROM, not FORM. | शब्द FROM है, FORM नहीं।
+
+# sql.filter
+% fill b | Show only the students from Pune. | सिर्फ़ Pune के विद्यार्थी दिखाएँ।
+code:
+-- students
+-- name | city
+-- Asha | Pune
+-- Ravi | Delhi
+-- Meera | Pune
+SELECT name FROM students ___ city = 'Pune';
+output:
+Asha
+Meera
+= WHERE
+hint: This word starts the condition. | इस शब्द से शर्त शुरू होती है।
+why: WHERE keeps only the rows that match the condition. | WHERE सिर्फ़ वे पंक्तियाँ रखता है जो शर्त पर खरी उतरती हैं।
+% output b
+code:
+-- marks
+-- name | score
+-- Asha | 80
+-- Ravi | 45
+-- Meera | 90
+SELECT name FROM marks WHERE score > 50 ORDER BY score DESC;
+output:
+Meera
+Asha
+hint: DESC sorts from high to low. | DESC ऊँचे से नीचे के क्रम में लगाता है।
+why: Ravi is left out, and the highest score comes first. | Ravi छूट जाता है, और सबसे ज़्यादा score पहले आता है।
+% arrange b | Put the parts of the query in order. | क्वेरी के हिस्सों को क्रम में लगाएँ।
+code:
+-- marks
+-- name | score
+-- Asha | 80
+-- Ravi | 45
+-- Meera | 60
+lines:
+SELECT name
+FROM marks
+WHERE score > 50
+ORDER BY score;
+output:
+Meera
+Asha
+hint: Sorting is the last step. | क्रम में लगाना आखिरी चरण है।
+why: The order is always SELECT, FROM, WHERE, ORDER BY. | क्रम हमेशा SELECT, FROM, WHERE, ORDER BY होता है।
+% match b | Match each condition with its meaning. | हर शर्त को उसके मतलब से मिलाएँ।
+& age >= 18 => 18 or more | 18 या ज़्यादा
+& age BETWEEN 10 AND 18 => from 10 to 18 | 10 से 18 तक
+& city IN ('Pune', 'Delhi') => one of the cities in the list | सूची के शहरों में से एक
+& name LIKE 'A%' => starts with A | A से शुरू होता है
+hint: % stands for any text. | % का मतलब कोई भी टेक्स्ट है।
+why: BETWEEN includes both ends, 10 and 18. | BETWEEN में दोनों सिरे, 10 और 18, शामिल होते हैं।
+
+# sql.aggregate
+% fill b | Count the rows of the table. | टेबल की पंक्तियाँ गिनें।
+code:
+-- students
+-- name | city
+-- Asha | Pune
+-- Ravi | Delhi
+-- Meera | Pune
+SELECT ___(*) FROM students;
+output:
+3
+= COUNT
+hint: It is the English word for counting. | यह गिनने के लिए अंग्रेज़ी शब्द है।
+why: COUNT(*) gives the number of rows. | COUNT(*) पंक्तियों की संख्या देता है।
+% output i
+code:
+-- sales
+-- city | amount
+-- Pune | 100
+-- Delhi | 50
+-- Pune | 40
+SELECT city, SUM(amount) FROM sales GROUP BY city ORDER BY city;
+output:
+Delhi 50
+Pune 140
+hint: Rows with the same city become one row. | एक ही शहर की पंक्तियाँ एक पंक्ति बन जाती हैं।
+why: The two rows of Pune are added: 100 + 40. | Pune की दो पंक्तियाँ जुड़ती हैं: 100 + 40।
+% arrange i | Put the parts of the query in order. | क्वेरी के हिस्सों को क्रम में लगाएँ।
+code:
+-- sales
+-- city | amount
+-- Pune | 100
+-- Delhi | 50
+-- Pune | 40
+lines:
+SELECT city
+FROM sales
+GROUP BY city
+HAVING SUM(amount) > 60;
+output:
+Pune
+hint: HAVING checks the groups, so the groups must exist first. | HAVING ग्रुप को जाँचता है, इसलिए पहले ग्रुप बनने चाहिए।
+why: WHERE checks rows before grouping, and HAVING checks groups after it. | WHERE ग्रुप बनने से पहले पंक्तियों को जाँचता है, और HAVING बाद में ग्रुप को।
+% match b | Match each function with its job. | हर फ़ंक्शन को उसके काम से मिलाएँ।
+& COUNT(*) => number of rows | पंक्तियों की संख्या
+& SUM(price) => total of all prices | सारी कीमतों का जोड़
+& AVG(price) => average price | औसत कीमत
+& MAX(price) => highest price | सबसे ऊँची कीमत
+hint: AVG is short for average. | AVG, average का छोटा रूप है।
+why: These functions make one value out of many rows. | ये फ़ंक्शन कई पंक्तियों से एक मान बनाते हैं।
+
+# sql.joins
+% fill i | Complete the condition that connects both tables. | दोनों टेबल को जोड़ने वाली शर्त पूरी करें।
+code:
+-- students
+-- id | name
+-- 1 | Asha
+-- 2 | Ravi
+--
+-- marks
+-- student_id | score
+-- 1 | 80
+SELECT name, score
+FROM students
+JOIN marks ___ marks.student_id = students.id;
+output:
+Asha 80
+= ON
+hint: It is a word of two letters. | यह दो अक्षरों का शब्द है।
+why: ON says which rows of the two tables belong together. | ON बताता है कि दोनों टेबल की कौन सी पंक्तियाँ साथ आती हैं।
+% output i
+code:
+-- students
+-- id | name
+-- 1 | Asha
+-- 2 | Ravi
+-- 3 | Meera
+--
+-- marks
+-- student_id | score
+-- 1 | 80
+-- 3 | 70
+SELECT COUNT(*)
+FROM students
+JOIN marks ON marks.student_id = students.id;
+output:
+2
+hint: Which student has no marks? | किस विद्यार्थी के अंक नहीं हैं?
+why: A plain JOIN leaves out Ravi, who has no row in marks. | सादा JOIN Ravi को छोड़ देता है, जिसकी marks में कोई पंक्ति नहीं है।
+% arrange i | Put the parts of the query in order. | क्वेरी के हिस्सों को क्रम में लगाएँ।
+code:
+-- students
+-- id | name
+-- 1 | Asha
+-- 2 | Ravi
+--
+-- marks
+-- student_id | score
+-- 1 | 80
+-- 2 | 40
+lines:
+SELECT name
+FROM students
+JOIN marks ON marks.student_id = students.id
+WHERE score > 50;
+output:
+Asha
+hint: Join the tables before you filter the rows. | पंक्तियाँ छाँटने से पहले टेबल जोड़ें।
+why: JOIN belongs to FROM, and WHERE comes after both. | JOIN, FROM का हिस्सा है, और WHERE दोनों के बाद आता है।
+% match i | Match each kind of join with its result. | हर तरह के जॉइन को उसके नतीजे से मिलाएँ।
+& INNER JOIN => only rows with a partner in both tables | सिर्फ़ वे पंक्तियाँ जिनका जोड़ दोनों टेबल में है
+& LEFT JOIN => all rows of the left table | बाईं टेबल की सारी पंक्तियाँ
+& CROSS JOIN => every row with every row | हर पंक्ति हर पंक्ति के साथ
+hint: The name says which side stays complete. | नाम बताता है कि कौन सा पक्ष पूरा रहता है।
+why: LEFT JOIN shows NULL where the right table has no partner. | LEFT JOIN वहाँ NULL दिखाता है जहाँ दाईं टेबल में जोड़ नहीं है।

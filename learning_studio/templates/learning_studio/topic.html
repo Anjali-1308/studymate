@@ -23,7 +23,7 @@
       {% endif %}
     </div>
   </section>
-  {% if has_quiz or card_count %}
+  {% if has_quiz or card_count or exercise_count %}
     <div class="row g-3 mb-4">
       {% if card_count %}
         <div class="col-md-6"><section class="card h-100"><div class="card-body">
@@ -37,6 +37,18 @@
           <h2 class="h5">{% translate "Quiz" %}</h2>
           <p>{% if last_quiz %}{% translate "Last result" %}: {{ last_quiz.score }}/{{ last_quiz.total }}{% else %}{% translate "Not tried yet" %}{% endif %}</p>
           <a class="btn btn-outline-primary" href="{% url 'learning_studio:quiz' goal.pk topic.pk %}">{% translate "Open the quiz" %}</a>
+        </div></section></div>
+      {% endif %}
+      {% if exercise_count %}
+        <div class="col-md-6"><section class="card h-100"><div class="card-body">
+          <h2 class="h5">{% translate "Games" %}</h2>
+          <p>{% translate "Collect points, alone or against the clock." %}</p>
+          <a class="btn btn-outline-primary" href="{% url 'learning_studio:games' goal.pk topic.pk %}">{% translate "Open the games" %}</a>
+        </div></section></div>
+        <div class="col-md-6"><section class="card h-100"><div class="card-body">
+          <h2 class="h5">{% translate "Practice" %}</h2>
+          <p>{% blocktranslate with number=exercise_count %}Exercises with hints and solutions: {{ number }}{% endblocktranslate %}</p>
+          <a class="btn btn-outline-primary" href="{% url 'learning_studio:practice' goal.pk topic.pk %}">{% translate "Open the exercises" %}</a>
         </div></section></div>
       {% endif %}
     </div>

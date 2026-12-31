@@ -6,7 +6,7 @@ from django.views.generic import View
 
 from goals.selectors import goal_for_user, topic_for_user
 
-from . import flashcards, quiz, selectors, services
+from . import exercises, flashcards, quiz, selectors, services
 from .exceptions import StudioError
 from .models import TopicContent
 
@@ -42,6 +42,7 @@ class TopicView(LoginRequiredMixin, View):
                 "last_quiz": quiz.finished_attempts(request.user, topic).first(),
                 "card_count": len(cards),
                 "due_count": sum(item.is_due for item in cards),
+                "exercise_count": len(exercises.exercises_for_topic(topic)),
                 "all_done": bool(lessons) and all(item.is_completed for item in lessons),
             },
         )

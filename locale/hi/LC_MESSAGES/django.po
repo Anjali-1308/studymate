@@ -512,6 +512,7 @@ msgid "Subject"
 msgstr "विषय"
 
 #: goals/forms.py goals/templates/goals/detail.html
+#: learning_studio/templates/learning_studio/practice.html
 #: learning_studio/templates/learning_studio/quiz_start.html
 msgid "Level"
 msgstr "स्तर"
@@ -872,8 +873,28 @@ msgid "Choose an answer."
 msgstr "एक जवाब चुनें।"
 
 #: learning_studio/exceptions.py
+msgid "There are no exercises for this game yet."
+msgstr "इस खेल के लिए अभी अभ्यास नहीं हैं।"
+
+#: learning_studio/exceptions.py
+msgid "Your answer is not complete. Fill in everything, and use each place only once."
+msgstr "आपका जवाब पूरा नहीं है। सब कुछ भरें, और हर जगह सिर्फ़ एक बार चुनें।"
+
+#: learning_studio/exceptions.py
 msgid "Answer every question first."
 msgstr "पहले हर सवाल का जवाब दें।"
+
+#: learning_studio/game_views.py learning_studio/templates/learning_studio/game_result.html
+#: learning_studio/templates/learning_studio/game_round.html
+#: learning_studio/templates/learning_studio/lesson.html
+#: learning_studio/templates/learning_studio/quiz_question.html
+#: learning_studio/templates/learning_studio/quiz_result.html
+msgid "Right."
+msgstr "सही।"
+
+#: learning_studio/game_views.py
+msgid "Not yet. Try again, or look at the hint."
+msgstr "अभी नहीं। फिर से कोशिश करें, या संकेत देखें।"
 
 #: learning_studio/models.py
 msgid "Draft"
@@ -914,6 +935,79 @@ msgstr "बहुविकल्पी"
 #: learning_studio/models.py
 msgid "True or false"
 msgstr "सही या गलत"
+
+#: learning_studio/models.py
+msgid "Fill in the blank"
+msgstr "खाली जगह भरें"
+
+#: learning_studio/models.py
+msgid "Match the pairs"
+msgstr "जोड़े मिलाएँ"
+
+#: learning_studio/models.py
+msgid "Arrange the steps"
+msgstr "चरण क्रम में लगाएँ"
+
+#: learning_studio/models.py
+msgid "Guess the output"
+msgstr "आउटपुट बताएँ"
+
+#: learning_studio/models.py
+msgid "Find the mistake"
+msgstr "गलती ढूँढें"
+
+#: learning_studio/models.py
+msgid "Timed challenge"
+msgstr "समय वाली चुनौती"
+
+#: learning_studio/templates/learning_studio/_exercise_input.html
+msgid "What belongs in the gap ___?"
+msgstr "खाली जगह ___ में क्या आएगा?"
+
+#: learning_studio/templates/learning_studio/_exercise_input.html
+msgid "Type exactly what appears on the screen."
+msgstr "स्क्रीन पर जो दिखेगा, ठीक वही लिखें।"
+
+#: learning_studio/templates/learning_studio/_exercise_input.html
+msgid "Choose"
+msgstr "चुनें"
+
+#: learning_studio/templates/learning_studio/_exercise_input.html
+msgid "Choose the place of every line."
+msgstr "हर लाइन की जगह चुनें।"
+
+#: learning_studio/templates/learning_studio/_exercise_input.html
+msgid "Place"
+msgstr "जगह"
+
+#: learning_studio/templates/learning_studio/exercise.html
+#: learning_studio/templates/learning_studio/practice.html
+#: learning_studio/templates/learning_studio/topic.html progress/models.py
+msgid "Practice"
+msgstr "अभ्यास"
+
+#: learning_studio/templates/learning_studio/exercise.html
+#: learning_studio/templates/learning_studio/game_round.html
+#: learning_studio/templates/learning_studio/quiz_question.html
+msgid "Check the answer"
+msgstr "जवाब जाँचें"
+
+#: learning_studio/templates/learning_studio/exercise.html
+msgid "Hint"
+msgstr "संकेत"
+
+#: learning_studio/templates/learning_studio/exercise.html
+#: learning_studio/templates/learning_studio/game_round.html
+msgid "Solution"
+msgstr "हल"
+
+#: learning_studio/templates/learning_studio/exercise.html
+msgid "Show the solution"
+msgstr "हल दिखाएँ"
+
+#: learning_studio/templates/learning_studio/exercise.html
+msgid "Next exercise"
+msgstr "अगला अभ्यास"
 
 #: learning_studio/templates/learning_studio/flashcards.html
 #: learning_studio/templates/learning_studio/quiz_result.html
@@ -964,21 +1058,108 @@ msgstr "आज के कार्ड: %(number)s"
 msgid "The next ones come on %(date)s."
 msgstr "अगले कार्ड %(date)s को आएँगे।"
 
-#: learning_studio/templates/learning_studio/lesson.html
-msgid "Preview for administrators. Learners cannot see this page."
-msgstr "एडमिन के लिए पूर्वावलोकन। सीखने वाले यह पेज नहीं देख सकते।"
+#: learning_studio/templates/learning_studio/game_result.html
+msgid "Result"
+msgstr "नतीजा"
 
-#: learning_studio/templates/learning_studio/lesson.html
-#: learning_studio/templates/learning_studio/quiz_question.html
-#: learning_studio/templates/learning_studio/quiz_result.html
-msgid "Right."
-msgstr "सही।"
+#: learning_studio/templates/learning_studio/game_result.html
+#: learning_studio/templates/learning_studio/games.html
+#: learning_studio/templates/learning_studio/topic.html
+msgid "Games"
+msgstr "खेल"
 
+#: learning_studio/templates/learning_studio/game_result.html
+msgid "Play again"
+msgstr "फिर से खेलें"
+
+#: learning_studio/templates/learning_studio/game_result.html
+#: learning_studio/templates/learning_studio/game_round.html
 #: learning_studio/templates/learning_studio/lesson.html
 #: learning_studio/templates/learning_studio/quiz_question.html
 #: learning_studio/templates/learning_studio/quiz_result.html
 msgid "Not yet."
 msgstr "अभी नहीं।"
+
+#: learning_studio/templates/learning_studio/game_result.html
+msgid "Not reached"
+msgstr "यहाँ तक नहीं पहुँचे"
+
+#: learning_studio/templates/learning_studio/game_result.html
+#: learning_studio/templates/learning_studio/game_round.html
+#: learning_studio/templates/learning_studio/games.html
+#, python-format
+msgid "%(points)s points"
+msgstr "%(points)s अंक"
+
+#: learning_studio/templates/learning_studio/game_result.html
+#: learning_studio/templates/learning_studio/games.html
+#, python-format
+msgid "You are at level %(level)s, with %(solved)s different exercises solved."
+msgstr "आप लेवल %(level)s पर हैं, और %(solved)s अलग-अलग अभ्यास हल कर चुके हैं।"
+
+#: learning_studio/templates/learning_studio/game_round.html
+#: learning_studio/templates/learning_studio/quiz_question.html
+msgid "See the result"
+msgstr "नतीजा देखें"
+
+#: learning_studio/templates/learning_studio/game_round.html
+msgid "Next"
+msgstr "आगे"
+
+#: learning_studio/templates/learning_studio/game_round.html
+msgid "Hint (5 points less)"
+msgstr "संकेत (5 अंक कम)"
+
+#: learning_studio/templates/learning_studio/games.html
+msgid "You have an unfinished game."
+msgstr "आपका एक खेल अधूरा है।"
+
+#: learning_studio/templates/learning_studio/games.html
+#: learning_studio/templates/learning_studio/quiz_start.html planner/templates/planner/_session.html
+msgid "Continue"
+msgstr "जारी रखें"
+
+#: learning_studio/templates/learning_studio/games.html
+msgid "Best result"
+msgstr "सबसे अच्छा नतीजा"
+
+#: learning_studio/templates/learning_studio/games.html
+msgid "Not played yet"
+msgstr "अभी तक नहीं खेला"
+
+#: learning_studio/templates/learning_studio/games.html
+msgid "For multiple choice questions, open the quiz."
+msgstr "बहुविकल्पी सवालों के लिए क्विज़ खोलें।"
+
+#: learning_studio/templates/learning_studio/games.html
+#: learning_studio/templates/learning_studio/quiz_question.html
+#: learning_studio/templates/learning_studio/quiz_start.html
+#: learning_studio/templates/learning_studio/topic.html progress/models.py
+msgid "Quiz"
+msgstr "क्विज़"
+
+#: learning_studio/templates/learning_studio/games.html
+msgid "There are no games for this topic yet."
+msgstr "इस टॉपिक के लिए अभी खेल नहीं हैं।"
+
+#: learning_studio/templates/learning_studio/games.html
+#: learning_studio/templates/learning_studio/quiz_start.html
+msgid "Your results"
+msgstr "आपके नतीजे"
+
+#: learning_studio/templates/learning_studio/games.html
+#, python-format
+msgid "Still to solve for the next level: %(number)s"
+msgstr "अगले लेवल के लिए अभी हल करने हैं: %(number)s"
+
+#: learning_studio/templates/learning_studio/games.html
+#, python-format
+msgid "Everything mixed, %(challenge_minutes)s minutes"
+msgstr "सब कुछ मिला-जुला, %(challenge_minutes)s मिनट"
+
+#: learning_studio/templates/learning_studio/lesson.html
+msgid "Preview for administrators. Learners cannot see this page."
+msgstr "एडमिन के लिए पूर्वावलोकन। सीखने वाले यह पेज नहीं देख सकते।"
 
 #: learning_studio/templates/learning_studio/lesson.html
 msgid "Output"
@@ -992,11 +1173,22 @@ msgstr "जाँचें और पाठ पूरा करें"
 msgid "Next lesson"
 msgstr "अगला पाठ"
 
-#: learning_studio/templates/learning_studio/quiz_question.html
+#: learning_studio/templates/learning_studio/practice.html
+msgid "No time limit and no points. Try as often as you like."
+msgstr "न समय की सीमा, न अंक। जितनी बार चाहें कोशिश करें।"
+
+#: learning_studio/templates/learning_studio/practice.html
 #: learning_studio/templates/learning_studio/quiz_start.html
-#: learning_studio/templates/learning_studio/topic.html progress/models.py
-msgid "Quiz"
-msgstr "क्विज़"
+msgid "All levels"
+msgstr "सभी स्तर"
+
+#: learning_studio/templates/learning_studio/practice.html
+msgid "Solved"
+msgstr "हल किया"
+
+#: learning_studio/templates/learning_studio/practice.html
+msgid "There are no exercises for this topic yet."
+msgstr "इस टॉपिक के लिए अभी अभ्यास नहीं हैं।"
 
 #: learning_studio/templates/learning_studio/quiz_question.html
 #: learning_studio/templates/learning_studio/quiz_result.html
@@ -1013,16 +1205,8 @@ msgid "The time was over."
 msgstr "समय खत्म हो गया था।"
 
 #: learning_studio/templates/learning_studio/quiz_question.html
-msgid "See the result"
-msgstr "नतीजा देखें"
-
-#: learning_studio/templates/learning_studio/quiz_question.html
 msgid "Next question"
 msgstr "अगला सवाल"
-
-#: learning_studio/templates/learning_studio/quiz_question.html
-msgid "Check the answer"
-msgstr "जवाब जाँचें"
 
 #: learning_studio/templates/learning_studio/quiz_question.html
 #, python-format
@@ -1062,14 +1246,6 @@ msgstr ""
 msgid "You have an unfinished quiz."
 msgstr "आपकी एक क्विज़ अधूरी है।"
 
-#: learning_studio/templates/learning_studio/quiz_start.html planner/templates/planner/_session.html
-msgid "Continue"
-msgstr "जारी रखें"
-
-#: learning_studio/templates/learning_studio/quiz_start.html
-msgid "All levels"
-msgstr "सभी स्तर"
-
 #: learning_studio/templates/learning_studio/quiz_start.html
 msgid "Start the quiz"
 msgstr "क्विज़ शुरू करें"
@@ -1077,10 +1253,6 @@ msgstr "क्विज़ शुरू करें"
 #: learning_studio/templates/learning_studio/quiz_start.html
 msgid "There is no quiz for this topic yet."
 msgstr "इस टॉपिक के लिए अभी क्विज़ नहीं है।"
-
-#: learning_studio/templates/learning_studio/quiz_start.html
-msgid "Your results"
-msgstr "आपके नतीजे"
 
 #: learning_studio/templates/learning_studio/quiz_start.html
 #, python-format
@@ -1112,6 +1284,18 @@ msgid "Open the quiz"
 msgstr "क्विज़ खोलें"
 
 #: learning_studio/templates/learning_studio/topic.html
+msgid "Collect points, alone or against the clock."
+msgstr "अंक जमा करें, आराम से या घड़ी के साथ।"
+
+#: learning_studio/templates/learning_studio/topic.html
+msgid "Open the games"
+msgstr "खेल खोलें"
+
+#: learning_studio/templates/learning_studio/topic.html
+msgid "Open the exercises"
+msgstr "अभ्यास खोलें"
+
+#: learning_studio/templates/learning_studio/topic.html
 msgid "You have finished all lessons. Pass the quiz to finish this topic, or mark it as done yourself."
 msgstr ""
 "आपने सारे पाठ पूरे कर लिए हैं। इस टॉपिक को पूरा करने के लिए क्विज़ पास करें, या इसे खुद पूरा "
@@ -1128,6 +1312,11 @@ msgstr "टाइमर शुरू करें"
 #: learning_studio/templates/learning_studio/topic.html
 msgid "Mark the topic as done"
 msgstr "टॉपिक को पूरा मानें"
+
+#: learning_studio/templates/learning_studio/topic.html
+#, python-format
+msgid "Exercises with hints and solutions: %(number)s"
+msgstr "संकेत और हल वाले अभ्यास: %(number)s"
 
 #: learning_studio/views.py
 msgid "Well done! This lesson is complete."
@@ -1442,6 +1631,10 @@ msgstr "सेशन को नया समय मिल गया है।"
 #: progress/models.py
 msgid "Lesson"
 msgstr "पाठ"
+
+#: progress/models.py
+msgid "Game"
+msgstr "खेल"
 
 #: syllabus/admin.py
 #, python-format

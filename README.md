@@ -5,7 +5,7 @@ A personal learning and growth platform, built with Django, Django REST Framewor
 - Requirements: [STUDYMATE_SRS.md](STUDYMATE_SRS.md)
 - Architecture decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-**Status:** Phase 7 of 14 (quiz and flashcards).
+**Status:** Phase 8 of 14 (games and practice).
 
 ## Run it locally
 
@@ -71,7 +71,7 @@ python manage.py load_starter_lessons             # after load_starter_syllabus
 python manage.py load_starter_lessons --publish   # local development only
 ```
 
-The first course is Python for beginners, in English and Hindi: 10 lessons, 60 quiz questions and 40 flashcards. AI wrote them, so they load as drafts. In the admin site under **Learning_Studio**, read them, then run **Mark selected items as reviewed** and **Publish selected items**. New content goes into the text files in `learning_studio/library/` and its folder `practice`; each `__init__.py` explains the format.
+The first course is Python for beginners, in English and Hindi: 10 lessons, 60 quiz questions, 40 flashcards and 50 exercises. Four SQL topics have 16 exercises. AI wrote them, so they load as drafts. In the admin site under **Learning_Studio**, read them, then run **Mark selected items as reviewed** and **Publish selected items**. New content goes into the text files in `learning_studio/library/` and its folders `practice` and `exercises`; each `__init__.py` explains the format.
 
 ## Test
 
@@ -162,6 +162,10 @@ All paths start with `/api/v1/timetable/` and need a login. Dates and times you 
 | GET, POST | `/api/v1/learn/<goal>/<topic>/quiz/` | For POST: `level`, `is_timed` |
 | GET, POST | `/api/v1/learn/<goal>/<topic>/quiz/<id>/` | For POST: `question`, `option` |
 | GET, POST | `/api/v1/learn/<goal>/<topic>/cards/` | For POST: `card`, `is_known` |
+| GET, POST | `/api/v1/learn/<goal>/<topic>/games/` | For POST: `game` |
+| GET, POST | `/api/v1/learn/<goal>/<topic>/games/<id>/` | For POST: `submission` and `text`, `choices` or `line` |
+| GET | `/api/v1/learn/<goal>/<topic>/practice/` | |
+| POST | `/api/v1/learn/<goal>/<topic>/practice/<slug>/` | `text`, `choices` or `line` |
 
 ## Known limitations
 

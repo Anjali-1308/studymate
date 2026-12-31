@@ -13,5 +13,21 @@ urlpatterns = [
         name="quiz_attempt",
     ),
     path("<int:goal_id>/<int:topic_id>/cards/", views.FlashcardView.as_view(), name="cards"),
+    path("<int:goal_id>/<int:topic_id>/games/", views.GameListView.as_view(), name="games"),
+    path(
+        "<int:goal_id>/<int:topic_id>/games/<int:round_id>/",
+        views.GameRoundView.as_view(),
+        name="game",
+    ),
+    path(
+        "<int:goal_id>/<int:topic_id>/practice/",
+        views.PracticeListView.as_view(),
+        name="practice",
+    ),
+    path(
+        "<int:goal_id>/<int:topic_id>/practice/<slug:slug>/",
+        views.PracticeView.as_view(),
+        name="exercise",
+    ),
     path("<int:goal_id>/<int:topic_id>/<slug:slug>/", views.LessonView.as_view(), name="lesson"),
 ]

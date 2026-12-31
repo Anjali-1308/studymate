@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Result" %}: {{ topic.title }} | StudyMate{% endblock %}
+{% block content %}
+  <div class="lesson mx-auto">
+    <p><a href="{% url 'learning_studio:games' topic.goal_id topic.pk %}">← {% translate "Games" %}</a></p>
+    <h1 class="h3">{{ round.get_game_display }}</h1>
+    <p class="display-5">{{ round.score }}/{{ round.total }} <span class="fs-4 text-body-secondary">{% blocktranslate with points=round.points %}{{ points }} points{% endblocktranslate %}</span></p>
+    <p>{% blocktranslate with level=player.level solved=player.solved %}You are at level {{ level }}, with {{ solved }} different exercises solved.{% endblocktranslate %}</p>
+    <form class="mb-4" method="post" action="{% url 'learning_studio:games' topic.goal_id topic.pk %}">
+      {% csrf_token %}
+      <button class="btn btn-primary" type="submit" name="game" value="{{ round.game }}">{% translate "Play again" %}</button>
+    </form>
+    <ol class="list-group list-group-numbered">
+      {% for result in results %}
+        <li class="list-group-item" lang="{{ result.exercise.language }}">
+          <span class="badge {% if result.submission.is_correct %}text-bg-success{% else %}text-bg-warning{% endif %}">{% if result.submission.is_correct %}{% translate "Right." %}{% elif result.submission.answered_at %}{% translate "Not yet." %}{% else %}{% translate "Not reached" %}{% endif %}</span>
+          <strong>{{ result.exercise.text }}</strong>
+          {% if result.exercise.kind == "output" %}<pre class="code-block mt-2"><code>{{ result.exercise.code }}</code></pre>{% endif %}
+          <pre class="code-block code-output mt-2"><code>{{ result.solution }}</code></pre>
+          <div class="text-body-secondary">{{ result.exercise.explanation }}</div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+{% endblock %}

@@ -22,6 +22,7 @@ from learning_studio.models import (
     QuizQuestion,
 )
 from progress.models import StudyActivityLog
+from progress.services import local_date
 
 from .test_lessons import StudioTestMixin
 
@@ -194,13 +195,13 @@ class FlashcardTests(PracticeTestMixin, TestCase):
         return flashcards.review_card(self.user, self.topic, slug, is_known=is_known)
 
     def days(self, progress):
-        return (progress.due_date - flashcards._today(self.user)).days
+        return (progress.due_date - local_date(self.user)).days
 
     def test_pauses_grow_and_revision_starts_again(self):
         for pause in (1, 3, 7, 14, 30, 30):
             progress = self.review()
             self.assertEqual(self.days(progress), pause)
-            FlashcardProgress.objects.update(due_date=flashcards._today(self.user))
+            FlashcardProgress.objects.update(due_date=local_date(self.user))
         progress = self.review(is_known=False)
         self.assertEqual((self.days(progress), progress.box), (0, 0))
         self.assertEqual(FlashcardReview.objects.count(), 7)

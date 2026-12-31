@@ -16,6 +16,7 @@ from .models import (
     ContentSection,
     Flashcard,
     LearningActivity,
+    PracticeExercise,
     QuizOption,
     QuizQuestion,
     TopicContent,
@@ -161,6 +162,50 @@ def load_practice(topics, *, publish=False):
                 )
                 cards += created
     return questions, cards
+
+
+@transaction.atomic
+def load_exercises(topics, *, publish=False):
+    """Add missing exercises for games and practice. Returns how many were added."""
+    catalog = _catalog_topics()
+    added = 0
+    for data in topics:
+        topic = catalog.get(data["topic"])
+        if topic is None:
+            continue
+        for language in ("en", "hi"):
+            for number, item in enumerate(data["exercises"], start=1):
+                _exercise, created = PracticeExercise.objects.get_or_create(
+                    topic=topic,
+                    slug=f"exercise-{number}",
+                    language=language,
+                    defaults={
+                        "kind": item["kind"],
+                        "level": item["level"],
+                        "text": item["text"][language],
+                        "code": item["code"],
+                        "data": _exercise_data(topic, item, language),
+                        "hint": item["hint"][language],
+                        "explanation": item["why"][language],
+                        "source": AI_SOURCE,
+                        "is_published": publish,
+                    },
+                )
+                added += created
+    return added
+
+
+def _exercise_data(topic, item, language):
+    if item["kind"] == "fill":
+        # SQL words may be written in small letters.
+        return {"answers": item["answers"], "ignore_case": topic.subject.slug == "sql"}
+    if item["kind"] == "match":
+        return {"pairs": [[left[language], right[language]] for left, right in item["pairs"]]}
+    if item["kind"] == "arrange":
+        return {"lines": item["lines"]}
+    if item["kind"] == "error":
+        return {"line": item["line"], "fixed": item["fixed"]}
+    return {"output": item["output"]}
 
 
 def _section(content, number, data, language):

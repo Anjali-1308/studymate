@@ -13,6 +13,8 @@ class StudyActivityLog(models.Model):
         LESSON = "lesson", _("Lesson")
         QUIZ = "quiz", _("Quiz")
         FLASHCARDS = "flashcards", _("Flashcards")
+        GAME = "game", _("Game")
+        PRACTICE = "practice", _("Practice")
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="activity_log"

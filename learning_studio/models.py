@@ -281,3 +281,126 @@ class FlashcardReview(models.Model):
 
     def __str__(self):
         return f"Review of {self.progress_id}"
+
+
+# --- Games and practice ---------------------------------------------------------------
+
+
+class PracticeExercise(SharedContent):
+    """A task that is checked by comparing. Code from a learner is never run."""
+
+    class Kind(models.TextChoices):
+        FILL = "fill", _("Fill in the blank")
+        MATCH = "match", _("Match the pairs")
+        ARRANGE = "arrange", _("Arrange the steps")
+        OUTPUT = "output", _("Guess the output")
+        ERROR = "error", _("Find the mistake")
+
+    topic = models.ForeignKey(CatalogTopic, on_delete=models.PROTECT, related_name="exercises")
+    kind = models.CharField(max_length=20, choices=Kind.choices)
+    level = models.CharField(max_length=20, choices=Level.choices, default=Level.BEGINNER)
+    text = models.TextField()
+    code = models.TextField(blank=True, help_text="The gap of a fill exercise is ___.")
+    data = models.JSONField(
+        help_text=(
+            'fill: {"answers": ["print"]}, match: {"pairs": [["left", "right"]]}, '
+            'arrange: {"lines": ["first", "second"]}, output: {"output": "5"}, '
+            'error: {"line": 2, "fixed": "the right code"}'
+        )
+    )
+    hint = models.TextField(blank=True)
+    explanation = models.TextField()
+
+    class Meta:
+        ordering = ["topic", "slug", "language"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["topic", "slug", "language"], name="one_exercise_per_language"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.text[:80]} ({self.language})"
+
+    def clean(self):
+        data = self.data if isinstance(self.data, dict) else {}
+        pairs, lines, line = data.get("pairs"), data.get("lines"), data.get("line")
+        is_valid = {
+            self.Kind.FILL: _texts(data.get("answers")) and self.code.count("___") == 1,
+            self.Kind.MATCH: isinstance(pairs, list)
+            and len(pairs) > 1
+            and all(_texts(pair) and len(pair) == 2 for pair in pairs),
+            self.Kind.ARRANGE: _texts(lines) and len(lines) > 1,
+            self.Kind.OUTPUT: _texts([data.get("output")]),
+            self.Kind.ERROR: isinstance(line, int) and 1 <= line <= len(self.code.splitlines()),
+        }
+        if not is_valid.get(self.kind):
+            raise ValidationError({"data": "This does not fit the kind of exercise."})
+
+
+def _texts(value):
+    return (
+        isinstance(value, list)
+        and bool(value)
+        and all(isinstance(item, str) and item.strip() for item in value)
+    )
+
+
+class GameRound(models.Model):
+    class Game(models.TextChoices):
+        FILL = "fill", _("Fill in the blank")
+        MATCH = "match", _("Match the pairs")
+        ARRANGE = "arrange", _("Arrange the steps")
+        OUTPUT = "output", _("Guess the output")
+        ERROR = "error", _("Find the mistake")
+        CHALLENGE = "challenge", _("Timed challenge")
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="game_rounds"
+    )
+    topic = models.ForeignKey(LearningTopic, on_delete=models.CASCADE, related_name="game_rounds")
+    game = models.CharField(max_length=20, choices=Game.choices)
+    score = models.PositiveSmallIntegerField(default=0)
+    total = models.PositiveSmallIntegerField()
+    points = models.PositiveIntegerField(default=0)
+    started_at = models.DateTimeField(auto_now_add=True)
+    # Only for the timed challenge.
+    ends_at = models.DateTimeField(null=True, blank=True)
+    finished_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-started_at", "-id"]
+        indexes = [models.Index(fields=["user", "topic", "finished_at"], name="round_by_topic")]
+
+    def __str__(self):
+        return f"Game {self.pk} of user {self.user_id}"
+
+
+class ExerciseSubmission(models.Model):
+    """An exercise in a game round, or one answer in practice mode (without a round)."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="submissions"
+    )
+    topic = models.ForeignKey(LearningTopic, on_delete=models.CASCADE, related_name="submissions")
+    round = models.ForeignKey(
+        GameRound, on_delete=models.CASCADE, null=True, blank=True, related_name="submissions"
+    )
+    # Unpublish an exercise instead of deleting it, so that old results stay complete.
+    exercise = models.ForeignKey(PracticeExercise, on_delete=models.PROTECT, related_name="+")
+    sequence = models.PositiveSmallIntegerField(default=1)
+    response = models.JSONField(null=True, blank=True)
+    used_hint = models.BooleanField(default=False)
+    is_correct = models.BooleanField(default=False)
+    points = models.PositiveSmallIntegerField(default=0)
+    answered_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["sequence", "id"]
+        constraints = [
+            # Practice answers have no round, and NULL never collides.
+            models.UniqueConstraint(fields=["round", "sequence"], name="place_in_round_once")
+        ]
+
+    def __str__(self):
+        return f"Exercise {self.exercise_id} of user {self.user_id}"

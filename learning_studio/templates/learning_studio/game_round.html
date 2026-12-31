@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{{ round.get_game_display }}: {{ topic.title }} | StudyMate{% endblock %}
+{% block content %}
+  <div class="lesson mx-auto" lang="{{ exercise.language }}">
+    <div class="d-flex justify-content-between mb-2">
+      <span class="text-body-secondary">{{ round.get_game_display }} · {{ submission.sequence }}/{{ round.total }}</span>
+      {% if seconds_left is not None %}<span class="fw-semibold" id="quiz-timer" role="timer" data-seconds="{{ seconds_left }}">{{ seconds_left }}</span>{% endif %}
+    </div>
+    <div class="card card-body">
+      <h1 class="h5">{{ exercise.text }}</h1>
+      {% if submission.answered_at %}
+        {% if exercise.code and exercise.kind != "fill" %}<pre class="code-block"><code>{{ exercise.code }}</code></pre>{% endif %}
+        <div class="alert {% if submission.is_correct %}alert-success{% else %}alert-warning{% endif %}" role="status">
+          <strong>{% if submission.is_correct %}{% translate "Right." %} {% blocktranslate with points=submission.points %}{{ points }} points{% endblocktranslate %}.{% else %}{% translate "Not yet." %}{% endif %}</strong> {{ exercise.explanation }}
+        </div>
+        <h2 class="h6">{% translate "Solution" %}</h2>
+        <pre class="code-block code-output"><code>{{ solution }}</code></pre>
+        <a class="btn btn-primary" href="{% url 'learning_studio:game' topic.goal_id topic.pk round.pk %}">{% if round.finished_at %}{% translate "See the result" %}{% else %}{% translate "Next" %}{% endif %}</a>
+      {% else %}
+        <form method="post" id="quiz-form">
+          {% csrf_token %}
+          <input type="hidden" name="submission" value="{{ submission.pk }}">
+          {% include "learning_studio/_exercise_input.html" %}
+          {% if submission.used_hint %}<div class="alert alert-info mt-3 mb-0">{{ exercise.hint }}</div>{% endif %}
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <button class="btn btn-primary" type="submit">{% translate "Check the answer" %}</button>
+            {% if exercise.hint and not submission.used_hint %}<button class="btn btn-outline-secondary" type="submit" name="action" value="hint" formnovalidate>{% translate "Hint (5 points less)" %}</button>{% endif %}
+          </div>
+        </form>
+        {% if seconds_left is not None %}<script src="{% static 'js/quiz-timer.js' %}" defer></script>{% endif %}
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

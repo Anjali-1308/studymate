@@ -1,0 +1,547 @@
+# python.intro
+% fill b | Complete the command so that it shows Hello. | निर्देश पूरा करें ताकि वह Hello दिखाए।
+code:
+___("Hello")
+output:
+Hello
+= print
+hint: It is the command that shows something on the screen. | यह वही निर्देश है जो स्क्रीन पर कुछ दिखाता है।
+why: print() shows the text in its brackets. | print() अपने ब्रैकेट का टेक्स्ट दिखाता है।
+% output b
+code:
+print("Good")
+# print("Bad")
+print("Day")
+output:
+Good
+Day
+hint: What does Python do with a line that starts with #? | # से शुरू होने वाली लाइन के साथ पाइथन क्या करता है?
+why: The middle line is a comment, so only two lines appear. | बीच की लाइन कमेंट है, इसलिए सिर्फ़ दो लाइनें दिखती हैं।
+% arrange b | Put the lines in order so that the program counts 1, 2, 3. | लाइनों को क्रम में लगाएँ ताकि प्रोग्राम 1, 2, 3 गिने।
+lines:
+print("1")
+print("2")
+print("3")
+output:
+1
+2
+3
+hint: Python runs the lines from top to bottom. | पाइथन लाइनों को ऊपर से नीचे चलाता है।
+why: The output appears in the order of the lines. | आउटपुट लाइनों के क्रम में दिखता है।
+% error b
+code:
+print("Welcome")
+print("to Python)
+print("Bye")
+!! 2
+fixed:
+print("Welcome")
+print("to Python")
+print("Bye")
+output:
+Welcome
+to Python
+Bye
+hint: Count the quotation marks in every line. | हर लाइन के कोटेशन मार्क गिनें।
+why: The closing quotation mark is missing in line 2. | लाइन 2 में बंद करने वाला कोटेशन मार्क नहीं है।
+% match b | Match each part with its job. | हर हिस्से को उसके काम से मिलाएँ।
+& print() => shows a value | मान दिखाता है
+& # => starts a comment | कमेंट शुरू करता है
+& " " => go around text | टेक्स्ट के चारों ओर लगते हैं
+& .py => ends the file name | फ़ाइल के नाम के अंत में आता है
+hint: Start with the one you are sure about. | जिसके बारे में पक्का पता हो उससे शुरू करें।
+why: These four parts are in almost every small program. | ये चार हिस्से लगभग हर छोटे प्रोग्राम में होते हैं।
+
+# python.variables
+% fill b | Store 25 in the variable age. | वेरिएबल age में 25 रखें।
+code:
+age ___ 25
+print(age)
+output:
+25
+= =
+hint: One sign is enough to store a value. | मान रखने के लिए एक चिह्न काफ़ी है।
+why: = puts the value on the right into the name on the left. | = दाईं ओर का मान बाईं ओर के नाम में रखता है।
+% output b
+code:
+a = 3
+b = 4
+a = b
+print(a, b)
+output:
+4 4
+hint: Follow the value of a from line to line. | a का मान लाइन दर लाइन देखें।
+why: Line 3 puts the value of b, which is 4, into a. | लाइन 3, b का मान यानी 4, a में रखती है।
+% arrange i | Put the lines in order so that the program shows 12. | लाइनों को क्रम में लगाएँ ताकि प्रोग्राम 12 दिखाए।
+lines:
+price = 5
+price = price + 1
+total = price * 2
+print(total)
+output:
+12
+hint: A variable needs a value before you can use it. | वेरिएबल को इस्तेमाल करने से पहले उसमें मान होना चाहिए।
+why: 5 becomes 6, and 6 times 2 is 12. | 5 से 6 बनता है, और 6 गुणा 2 यानी 12।
+% error b
+code:
+first name = "Asha"
+city = "Pune"
+print(city)
+!! 1
+fixed:
+first_name = "Asha"
+city = "Pune"
+print(city)
+output:
+Pune
+hint: Look at the names of the variables. | वेरिएबल के नाम देखें।
+why: A name cannot contain a space. Use _ instead. | नाम में खाली जगह नहीं हो सकती। उसकी जगह _ लगाएँ।
+% match b | Match each line with what it does. | हर लाइन को उसके काम से मिलाएँ।
+& x = 5 => stores 5 in x | x में 5 रखती है
+& input("Name: ") => asks the user | यूज़र से पूछती है
+& int("5") => turns text into a number | टेक्स्ट को संख्या बनाती है
+& print(x) => shows the value of x | x का मान दिखाती है
+hint: Only one of them waits for the user. | इनमें से सिर्फ़ एक यूज़र का इंतज़ार करती है।
+why: Storing, asking, converting and showing are different steps. | रखना, पूछना, बदलना और दिखाना अलग-अलग काम हैं।
+
+# python.types
+% fill b | Which sign gives the remainder? | कौन सा चिह्न शेषफल देता है?
+code:
+print(17 ___ 5)
+output:
+2
+= %
+hint: It is not / and not //. | यह / नहीं है और // भी नहीं।
+why: 5 goes into 17 three times, and % gives the 2 that is left over. | 17 में 5 तीन बार जाता है, और % बचा हुआ 2 देता है।
+% output b
+code:
+print("4" + "2")
+print(4 + 2)
+output:
+42
+6
+hint: In the first line, look at the quotation marks. | पहली लाइन में कोटेशन मार्क देखें।
+why: + joins text but adds numbers. | + टेक्स्ट को जोड़कर लिखता है पर संख्याओं का योग करता है।
+% arrange i | Put the lines in order so that the program shows 30. | लाइनों को क्रम में लगाएँ ताकि प्रोग्राम 30 दिखाए।
+lines:
+text = "10"
+number = int(text)
+result = number * 3
+print(result)
+output:
+30
+hint: The text must become a number before the calculation. | हिसाब से पहले टेक्स्ट को संख्या बनाना होगा।
+why: Without int(), "10" * 3 would give 101010. | int() के बिना "10" * 3 से 101010 मिलता।
+% error b
+code:
+age = 20
+text = "Age: " + age
+print(text)
+!! 2
+fixed:
+age = 20
+text = "Age: " + str(age)
+print(text)
+output:
+Age: 20
+hint: Which types are joined here? | यहाँ कौन से टाइप जोड़े जा रहे हैं?
+why: Text and a number cannot be joined. str(age) makes text. | टेक्स्ट और संख्या नहीं जुड़ते। str(age) उसे टेक्स्ट बनाता है।
+% match b | Match each value with its type. | हर मान को उसके टाइप से मिलाएँ।
+& 7 => int
+& 7.5 => float
+& "7" => str
+& True => bool
+hint: Look for quotation marks and decimal points. | कोटेशन मार्क और दशमलव बिंदु देखें।
+why: The way a value is written decides its type. | मान कैसे लिखा है, इसी से उसका टाइप तय होता है।
+
+# python.conditions
+% fill b | Complete the comparison: is the number equal to 10? | तुलना पूरी करें: क्या संख्या 10 के बराबर है?
+code:
+number = 10
+if number ___ 10:
+    print("Ten")
+output:
+Ten
+= ==
+hint: One of these signs is not enough here. | यहाँ ऐसा एक चिह्न काफ़ी नहीं है।
+why: == compares two values, a single = stores one. | == दो मानों की तुलना करता है, एक = मान रखता है।
+% output b
+code:
+marks = 55
+if marks >= 60:
+    print("First")
+elif marks >= 45:
+    print("Second")
+else:
+    print("Third")
+output:
+Second
+hint: Check the conditions from top to bottom. | शर्तों को ऊपर से नीचे जाँचें।
+why: 55 is not 60 or more, but it is 45 or more. | 55, 60 या उससे ज़्यादा नहीं है, पर 45 से ज़्यादा है।
+% arrange b | Put the lines in order so that the program shows Cold. | लाइनों को क्रम में लगाएँ ताकि प्रोग्राम Cold दिखाए।
+lines:
+degrees = 12
+if degrees > 25:
+    print("Warm")
+else:
+    print("Cold")
+output:
+Cold
+hint: if comes before else, and each needs its own block. | if, else से पहले आता है, और दोनों का अपना ब्लॉक होता है।
+why: 12 is not more than 25, so the else block runs. | 12, 25 से ज़्यादा नहीं है, इसलिए else वाला ब्लॉक चलता है।
+% error b
+code:
+age = 18
+if age >= 18
+    print("Adult")
+!! 2
+fixed:
+age = 18
+if age >= 18:
+    print("Adult")
+output:
+Adult
+hint: What does every if line end with? | हर if वाली लाइन किस पर खत्म होती है?
+why: The colon at the end of the if line is missing. | if वाली लाइन के अंत में कोलन नहीं है।
+% match b | Match each sign with its meaning. | हर चिह्न को उसके मतलब से मिलाएँ।
+& == => equal | बराबर
+& != => not equal | बराबर नहीं
+& >= => greater or equal | बड़ा या बराबर
+& < => smaller | छोटा
+hint: ! means not. | ! का मतलब नहीं है।
+why: Each comparison gives True or False. | हर तुलना का जवाब True या False होता है।
+
+# python.loops
+% fill b | Repeat the line exactly three times. | लाइन को ठीक तीन बार दोहराएँ।
+code:
+for i in range(___):
+    print("Hi")
+output:
+Hi
+Hi
+Hi
+= 3 || 0, 3 || 1, 4
+hint: range(n) gives n numbers. | range(n) से n संख्याएँ मिलती हैं।
+why: range(3) gives 0, 1 and 2, so the loop runs three times. | range(3) से 0, 1 और 2 मिलते हैं, इसलिए लूप तीन बार चलता है।
+% output i
+code:
+for n in range(1, 6):
+    if n == 4:
+        break
+    print(n)
+output:
+1
+2
+3
+hint: What happens when n is 4? | जब n 4 होता है तब क्या होता है?
+why: break ends the loop before 4 is shown. | break 4 दिखने से पहले लूप खत्म कर देता है।
+% arrange i | Put the lines in order so that the program adds up to 6. | लाइनों को क्रम में लगाएँ ताकि प्रोग्राम का जोड़ 6 आए।
+lines:
+total = 0
+for n in [1, 2, 3]:
+    total = total + n
+print(total)
+output:
+6
+hint: The total starts at 0 before the loop, and is shown after it. | कुल लूप से पहले 0 से शुरू होता है, और उसके बाद दिखाया जाता है।
+why: The loop adds 1, 2 and 3 to the total. | लूप कुल में 1, 2 और 3 जोड़ता है।
+% error i
+code:
+total = 0
+for n in range(1, 4):
+    total = n
+print(total)
+!! 3
+fixed:
+total = 0
+for n in range(1, 4):
+    total = total + n
+print(total)
+output:
+6
+hint: The program should show 6, the sum of 1, 2 and 3. It shows 3. | प्रोग्राम को 6 दिखाना चाहिए, यानी 1, 2 और 3 का जोड़। वह 3 दिखाता है।
+why: Line 3 replaces the total instead of adding to it. | लाइन 3 कुल में जोड़ने की जगह उसे बदल देती है।
+% match b | Match each word with its job. | हर शब्द को उसके काम से मिलाएँ।
+& for => goes through items | एक-एक चीज़ पर जाता है
+& while => repeats as long as a condition is true | शर्त सही रहने तक दोहराता है
+& break => ends the loop | लूप खत्म करता है
+& continue => goes to the next round | अगली बार पर जाता है
+hint: Two of them start a loop. | इनमें से दो लूप शुरू करते हैं।
+why: for and while start loops; break and continue change their course. | for और while लूप शुरू करते हैं; break और continue उसकी चाल बदलते हैं।
+
+# python.strings
+% fill b | Show the number of characters in the word. | शब्द के अक्षरों की संख्या दिखाएँ।
+code:
+word = "Python"
+print(___(word))
+output:
+6
+= len
+hint: It is short for length. | यह length का छोटा रूप है।
+why: len() counts the characters. | len() अक्षर गिनता है।
+% output b
+code:
+word = "Delhi"
+print(word[0], word[-1])
+output:
+D i
+hint: -1 counts from the end. | -1 अंत से गिनता है।
+why: Position 0 is the first and -1 the last character. | जगह 0 पहला और -1 आखिरी अक्षर है।
+% arrange i | Put the lines in order so that the program shows ASHA. | लाइनों को क्रम में लगाएँ ताकि प्रोग्राम ASHA दिखाए।
+lines:
+name = "  asha  "
+clean = name.strip()
+big = clean.upper()
+print(big)
+output:
+ASHA
+hint: Each line uses the variable from the line before. | हर लाइन पिछली लाइन का वेरिएबल इस्तेमाल करती है।
+why: First the spaces go, then the letters become capital. | पहले खाली जगह हटती है, फिर अक्षर बड़े होते हैं।
+% error i
+code:
+city = "pune"
+city.upper()
+print(city)
+!! 2
+fixed:
+city = "pune"
+city = city.upper()
+print(city)
+output:
+PUNE
+hint: The program should show PUNE, but it shows pune. | प्रोग्राम को PUNE दिखाना चाहिए, पर वह pune दिखाता है।
+why: upper() gives a new string, and line 2 does not keep it. | upper() नई स्ट्रिंग देता है, और लाइन 2 उसे रखती नहीं।
+% match b | Match each method with its result. | हर मेथड को उसके नतीजे से मिलाएँ।
+& "Hi".lower() => hi
+& "Hi".upper() => HI
+& " Hi ".strip() => Hi
+& "Hi".replace("i", "o") => Ho
+hint: strip() changes only the spaces at both ends. | strip() सिर्फ़ दोनों सिरों की खाली जगह हटाता है।
+why: Every method gives back a new string. | हर मेथड एक नई स्ट्रिंग देता है।
+
+# python.lists
+% fill b | Add "mango" at the end of the list. | लिस्ट के आखिर में "mango" जोड़ें।
+code:
+fruits = ["apple"]
+fruits.___("mango")
+print(fruits)
+output:
+['apple', 'mango']
+= append
+hint: The word means to add at the end. | इस शब्द का मतलब है अंत में जोड़ना।
+why: append() adds one value at the end of the list. | append() लिस्ट के आखिर में एक मान जोड़ता है।
+% output b
+code:
+a = [10, 20, 30]
+a[1] = 5
+print(sum(a))
+output:
+45
+hint: Position 1 is the second value. | जगह 1 पर दूसरा मान है।
+why: The list becomes 10, 5, 30, and the sum is 45. | लिस्ट 10, 5, 30 हो जाती है, और जोड़ 45 है।
+% arrange i | Put the lines in order so that the program shows [1, 2, 3]. | लाइनों को क्रम में लगाएँ ताकि प्रोग्राम [1, 2, 3] दिखाए।
+lines:
+a = [3, 1]
+a.append(2)
+b = sorted(a)
+print(b)
+output:
+[1, 2, 3]
+hint: The 2 must be in the list before it is sorted. | क्रम में लगाने से पहले 2 लिस्ट में होना चाहिए।
+why: sorted() uses the values that are in the list at that moment. | sorted() वही मान लेता है जो उस समय लिस्ट में हैं।
+% error b
+code:
+days = ["Mon", "Tue", "Wed"]
+print(days[0])
+print(days[3])
+!! 3
+fixed:
+days = ["Mon", "Tue", "Wed"]
+print(days[0])
+print(days[2])
+output:
+Mon
+Wed
+hint: At which position is the last of three values? | तीन में से आखिरी मान किस जगह पर है?
+why: The positions are 0, 1 and 2. Position 3 does not exist. | जगहें 0, 1 और 2 हैं। जगह 3 है ही नहीं।
+% match b | The list is a = [4, 8, 6]. Match each line with its result. | लिस्ट a = [4, 8, 6] है। हर लाइन को उसके नतीजे से मिलाएँ।
+& len(a) => 3
+& a[0] => 4
+& max(a) => 8
+& sum(a) => 18
+hint: Work out the sum last. | जोड़ सबसे बाद में निकालें।
+why: These four commands answer most questions about a list of numbers. | संख्याओं की लिस्ट के ज़्यादातर सवालों का जवाब ये चार निर्देश देते हैं।
+
+# python.dicts
+% fill b | Read the marks for maths. | maths के अंक पढ़ें।
+code:
+marks = {"maths": 80, "english": 70}
+print(marks[___])
+output:
+80
+= "maths"
+hint: The key is text, so it needs something around it. | की टेक्स्ट है, इसलिए उसके चारों ओर कुछ चाहिए।
+why: The key in square brackets gives its value. | चौकोर ब्रैकेट में की लिखने से उसका मान मिलता है।
+% output i
+code:
+d = {"a": 1, "b": 2}
+d["a"] = 7
+d["c"] = 3
+print(len(d), d["a"])
+output:
+3 7
+hint: Which of the two lines adds a new pair? | दोनों में से कौन सी लाइन नया जोड़ा जोड़ती है?
+why: "a" gets a new value, and "c" is a new pair. | "a" को नया मान मिलता है, और "c" नया जोड़ा है।
+% arrange i | Put the lines in order so that the program shows 2, the number of different names. | लाइनों को क्रम में लगाएँ ताकि प्रोग्राम 2 दिखाए, यानी अलग-अलग नामों की संख्या।
+lines:
+names = ["Ravi", "Asha", "Ravi"]
+unique = set(names)
+count = len(unique)
+print(count)
+output:
+2
+hint: Remove the repeated names before counting. | गिनने से पहले दोहराए गए नाम हटाएँ।
+why: The set keeps Ravi only once. | सेट Ravi को सिर्फ़ एक बार रखता है।
+% error i
+code:
+stock = {"pen": 5, "book": 2}
+print(stock["pen"])
+print(stock["bag"])
+!! 3
+fixed:
+stock = {"pen": 5, "book": 2}
+print(stock["pen"])
+print(stock.get("bag", 0))
+output:
+5
+0
+hint: Check whether every key exists. | देखें कि हर की मौजूद है या नहीं।
+why: "bag" is not a key. get() gives 0 instead of an error. | "bag" कोई की नहीं है। get() एरर की जगह 0 देता है।
+% match b | The dictionary is d = {"x": 1}. Match each line with its result. | डिक्शनरी d = {"x": 1} है। हर लाइन को उसके नतीजे से मिलाएँ।
+& d["x"] => 1
+& d.get("y", 0) => 0
+& "x" in d => True
+& "y" in d => False
+hint: in checks the keys. | in की को जाँचता है।
+why: in checks for a key, and get() has an answer for a missing one. | in की को जाँचता है, और get() के पास न होने वाली की के लिए भी जवाब होता है।
+
+# python.functions
+% fill b | Give the result back from the function. | फ़ंक्शन से नतीजा वापस दें।
+code:
+def square(n):
+    ___ n * n
+
+print(square(5))
+output:
+25
+= return
+hint: print() would only show it. | print() उसे सिर्फ़ दिखाता।
+why: return gives the value back to the place of the call. | return मान को वहाँ वापस देता है जहाँ से फ़ंक्शन बुलाया गया।
+% output i
+code:
+def price(cost, tax=2):
+    return cost + tax
+
+print(price(10))
+print(price(10, 5))
+output:
+12
+15
+hint: When is the default value used? | डिफ़ॉल्ट मान कब काम आता है?
+why: The first call uses tax=2, the second one uses 5. | पहली बार tax=2 काम आता है, दूसरी बार 5।
+% arrange b | Put the lines in order so that the program shows 14. | लाइनों को क्रम में लगाएँ ताकि प्रोग्राम 14 दिखाए।
+lines:
+def double(n):
+    return n * 2
+answer = double(7)
+print(answer)
+output:
+14
+hint: A function must be written before it is called. | फ़ंक्शन को बुलाने से पहले लिखना ज़रूरी है।
+why: First the function, then the call, then the output. | पहले फ़ंक्शन, फिर उसे बुलाना, फिर आउटपुट।
+% error i
+code:
+def add(a, b):
+    result = a + b
+
+print(add(2, 3))
+!! 2
+fixed:
+def add(a, b):
+    return a + b
+
+print(add(2, 3))
+output:
+5
+hint: The program should show 5, but it shows None. | प्रोग्राम को 5 दिखाना चाहिए, पर वह None दिखाता है।
+why: The function works out the sum but does not give it back. | फ़ंक्शन जोड़ निकालता है पर उसे वापस नहीं देता।
+% match b | Match each word with its meaning. | हर शब्द को उसके मतलब से मिलाएँ।
+& def => starts a function | फ़ंक्शन शुरू करता है
+& return => gives a value back | मान वापस देता है
+& parameter | पैरामीटर => a name that receives a value | वह नाम जिसे मान मिलता है
+& call | कॉल => runs the function | फ़ंक्शन को चलाना
+hint: Two of them are Python words, two are names for ideas. | इनमें से दो पाइथन के शब्द हैं, दो बातों के नाम हैं।
+why: You define a function once and call it as often as you like. | फ़ंक्शन एक बार बनता है और जितनी बार चाहें चलता है।
+
+# python.first-project
+% fill i | Complete the average. | औसत पूरा करें।
+code:
+marks = [60, 70, 80]
+print(sum(marks) / ___)
+output:
+70.0
+= len(marks) || 3
+hint: Divide by the number of values. | मानों की संख्या से भाग दें।
+why: len(marks) also works when the list grows. | लिस्ट बढ़ने पर भी len(marks) सही रहता है।
+% output i
+code:
+marks = {"maths": 90, "hindi": 40}
+for subject, mark in marks.items():
+    if mark < 50:
+        print("Revise", subject)
+output:
+Revise hindi
+hint: Which mark is below 50? | कौन से अंक 50 से कम हैं?
+why: Only hindi has fewer than 50 marks. | सिर्फ़ hindi में 50 से कम अंक हैं।
+% arrange i | Put the lines in order so that the program shows the best mark, 90. | लाइनों को क्रम में लगाएँ ताकि प्रोग्राम सबसे अच्छे अंक 90 दिखाए।
+lines:
+best = 0
+for mark in [70, 90, 80]:
+    if mark > best:
+        best = mark
+print(best)
+output:
+90
+hint: The loop needs a value to compare with. | लूप को तुलना के लिए एक मान चाहिए।
+why: Every better mark replaces the old one. | हर बेहतर अंक पुराने की जगह ले लेता है।
+% error i
+code:
+def grade(mark):
+    if mark >= 60:
+        return "A"
+    elif mark >= 80:
+        return "A+"
+    return "B"
+
+print(grade(85))
+!! 2
+fixed:
+def grade(mark):
+    if mark >= 80:
+        return "A+"
+    elif mark >= 60:
+        return "A"
+    return "B"
+
+print(grade(85))
+output:
+A+
+hint: 85 should give A+, but it gives A. Which condition is checked first? | 85 पर A+ आना चाहिए, पर A आता है। कौन सी शर्त पहले जाँची जाती है?
+why: Line 2 already catches 85. The highest limit must come first. | लाइन 2 ही 85 को पकड़ लेती है। सबसे ऊँची सीमा पहले आनी चाहिए।
+% match i | Match each step of the project with what you need for it. | प्रोजेक्ट के हर काम को उसकी ज़रूरत से मिलाएँ।
+& store marks by subject | विषय के अनुसार अंक रखना => a dictionary | डिक्शनरी
+& go through all subjects | सारे विषयों पर जाना => a loop | लूप
+& choose a grade | ग्रेड चुनना => a condition | शर्त
+& use the same steps again | वही चरण फिर इस्तेमाल करना => a function | फ़ंक्शन
+hint: Choosing always needs a comparison. | चुनने के लिए हमेशा तुलना चाहिए।
+why: Small programs are built from these four parts. | छोटे प्रोग्राम इन्हीं चार हिस्सों से बनते हैं।

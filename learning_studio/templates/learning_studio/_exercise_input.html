@@ -1,0 +1,39 @@
+{% load i18n %}
+{% if exercise.code and exercise.kind != "error" %}<pre class="code-block"><code>{{ exercise.code }}</code></pre>{% endif %}
+{% if exercise.kind == "fill" %}
+  <label class="form-label" for="text">{% translate "What belongs in the gap ___?" %}</label>
+  <input class="form-control font-monospace" type="text" name="text" id="text" value="{{ given_text }}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" required>
+{% elif exercise.kind == "output" %}
+  <label class="form-label" for="text">{% translate "Type exactly what appears on the screen." %}</label>
+  <textarea class="form-control font-monospace" name="text" id="text" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2000" required>{{ given_text }}</textarea>
+{% elif exercise.kind == "error" %}
+  {% for line in shown.code_lines %}
+    <div class="form-check code-line">
+      <input class="form-check-input" type="radio" name="line" id="line-{{ forloop.counter }}" value="{{ forloop.counter }}" required>
+      <label class="form-check-label font-monospace" for="line-{{ forloop.counter }}"><span class="text-body-secondary">{{ forloop.counter }}</span> <span class="code-text">{{ line }}</span></label>
+    </div>
+  {% endfor %}
+{% elif exercise.kind == "match" %}
+  {% for left in shown.left %}
+    <div class="row g-2 align-items-center mb-2">
+      <label class="col-sm-5 col-form-label font-monospace text-break" for="choice-{{ forloop.counter }}">{{ left }}</label>
+      <div class="col-sm-7">
+        <select class="form-select" name="choices" id="choice-{{ forloop.counter }}" required>
+          <option value="">{% translate "Choose" %}</option>
+          {% for right in shown.right %}<option value="{{ forloop.counter0 }}">{{ right }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+  {% endfor %}
+{% else %}
+  <p class="mb-2">{% translate "Choose the place of every line." %}</p>
+  {% for line in shown.lines %}
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <select class="form-select w-auto" name="choices" id="choice-{{ forloop.counter }}" aria-label="{% translate 'Place' %}: {{ line }}" required>
+        <option value="">–</option>
+        {% for other in shown.lines %}<option value="{{ forloop.counter }}">{{ forloop.counter }}</option>{% endfor %}
+      </select>
+      <label class="font-monospace code-text text-break" for="choice-{{ forloop.counter }}">{{ line }}</label>
+    </div>
+  {% endfor %}
+{% endif %}

@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from accounts.models import Level
-from learning_studio.models import ContentSection, QuizAttempt
+from learning_studio.models import ContentSection, GameRound, QuizAttempt
 
 
 class LessonListSerializer(serializers.Serializer):
@@ -61,3 +61,26 @@ class QuizAttemptSerializer(serializers.ModelSerializer):
 class CardReviewSerializer(serializers.Serializer):
     card = serializers.SlugField(max_length=80)
     is_known = serializers.BooleanField()
+
+
+class GameStartSerializer(serializers.Serializer):
+    game = serializers.ChoiceField(choices=GameRound.Game.choices)
+
+
+class GameRoundSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = GameRound
+        fields = ("id", "game", "score", "total", "points", "started_at", "ends_at", "finished_at")
+        read_only_fields = fields
+
+
+class ExerciseAnswerSerializer(serializers.Serializer):
+    text = serializers.CharField(required=False, allow_blank=True, max_length=2000)
+    choices = serializers.ListField(
+        child=serializers.IntegerField(min_value=0), required=False, max_length=50
+    )
+    line = serializers.IntegerField(required=False, min_value=1)
+
+
+class RoundAnswerSerializer(ExerciseAnswerSerializer):
+    submission = serializers.IntegerField(min_value=1)

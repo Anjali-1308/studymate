@@ -4,7 +4,15 @@ from django.urls import reverse
 from django.utils.html import format_html
 from django.utils.translation import gettext as _
 
-from .models import ContentSection, Flashcard, QuizOption, QuizQuestion, SharedContent, TopicContent
+from .models import (
+    ContentSection,
+    Flashcard,
+    PracticeExercise,
+    QuizOption,
+    QuizQuestion,
+    SharedContent,
+    TopicContent,
+)
 
 Review = SharedContent.ReviewStatus
 
@@ -93,3 +101,10 @@ class QuizQuestionAdmin(SharedContentAdmin):
 class FlashcardAdmin(SharedContentAdmin):
     list_display = ("front", "back", "language", "topic", "review_status", "is_published")
     search_fields = ("front", "back", "topic__title")
+
+
+@admin.register(PracticeExercise)
+class PracticeExerciseAdmin(SharedContentAdmin):
+    list_display = ("text", "kind", "language", "topic", "level", "review_status", "is_published")
+    list_filter = ("is_published", "review_status", "language", "kind", "level", "topic__subject")
+    search_fields = ("text", "code", "topic__title")

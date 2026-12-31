@@ -7,7 +7,7 @@ from django.shortcuts import get_object_or_404
 
 from accounts.profile_services import get_profile
 
-from .models import LearningGoal
+from .models import PROGRESS_TOTALS, LearningGoal, LearningTopic
 
 
 @dataclass(frozen=True)
@@ -24,7 +24,7 @@ def goals_for_user(user, status=None):
     goals = LearningGoal.objects.filter(user=user)
     if status in LearningGoal.Status.values:
         goals = goals.filter(status=status)
-    return goals
+    return goals.annotate(**PROGRESS_TOTALS)
 
 
 def active_goals(user):
@@ -38,5 +38,17 @@ def goal_for_user(user, goal_id):
 
 def daily_load(user):
     """Minutes that active goals need per day, against the limit in the profile."""
-    planned = active_goals(user).aggregate(total=Sum("daily_minutes"))["total"] or 0
+    goals = LearningGoal.objects.filter(user=user, status=LearningGoal.Status.ACTIVE)
+    planned = goals.aggregate(total=Sum("daily_minutes"))["total"] or 0
     return DailyLoad(planned=planned, limit=get_profile(user).daily_minutes)
+
+
+def topics_for_goal(user, goal_id):
+    return LearningTopic.objects.filter(goal__user=user, goal_id=goal_id).prefetch_related(
+        "prerequisite_links__requires"
+    )
+
+
+def topic_for_user(user, goal_id, topic_id):
+    """The user's own topic, or a 404 response."""
+    return get_object_or_404(topics_for_goal(user, goal_id), pk=topic_id)

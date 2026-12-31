@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "What do you want to learn?" %} | StudyMate{% endblock %}
+{% block content %}
+  <h1 class="h3">{% translate "What do you want to learn?" %}</h1>
+  {% if goal %}<p>{% translate "The topics will be added to:" %} <strong>{{ goal.title }}</strong></p>{% endif %}
+  <form class="row g-2 mb-4" method="get" role="search">
+    {% if goal %}<input type="hidden" name="goal" value="{{ goal.pk }}">{% endif %}
+    <div class="col-sm">
+      <label class="visually-hidden" for="learn-query">{% translate "Subject, skill or exam" %}</label>
+      <input class="form-control form-control-lg" id="learn-query" type="search" name="q" value="{{ query }}" maxlength="200" placeholder="{% translate 'For example: Python, SSC, English, Class 10 Maths' %}" autofocus>
+    </div>
+    <div class="col-sm-auto d-grid"><button class="btn btn-primary btn-lg" type="submit">{% translate "Find topics" %}</button></div>
+  </form>
+  {% if templates %}
+    <h2 class="h5">{% if query %}{% translate "Matching syllabi" %}{% else %}{% translate "All ready syllabi" %}{% endif %}</h2>
+    <div class="row g-3 mb-4">
+      {% for template in templates %}
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+              <h3 class="h6">{{ template.local_title }}</h3>
+              <p class="text-body-secondary">{{ template.get_level_display }} · {% blocktranslate with number=template.topic_count %}{{ number }} topics{% endblocktranslate %}</p>
+              <div class="mt-auto">
+                {% if goal %}
+                  <form method="post" action="{% url 'goals:apply_template' goal.pk %}">
+                    {% csrf_token %}
+                    <button class="btn btn-primary btn-sm" type="submit" name="template" value="{{ template.pk }}">{% translate "Add these topics" %}</button>
+                  </form>
+                {% else %}
+                  <a class="btn btn-primary btn-sm" href="{% url 'goals:create' %}?template={{ template.pk }}">{% translate "Use this syllabus" %}</a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% elif query %}
+    <div class="alert alert-info">{% translate "There is no ready syllabus for this yet. You can add your own list of topics." %}</div>
+  {% endif %}
+  {% if goal %}
+    <a class="btn btn-outline-primary" href="{% url 'goals:topic_bulk_add' goal.pk %}">{% translate "Add my own topics" %}</a>
+  {% else %}
+    <a class="btn btn-outline-primary" href="{% url 'goals:create' %}{% if query %}?title={{ query|urlencode:'' }}{% endif %}">{% translate "Create a goal with my own topics" %}</a>
+  {% endif %}
+{% endblock %}

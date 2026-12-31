@@ -3,6 +3,9 @@
 {% block title %}{% if goal_id %}{% translate "Edit goal" %}{% else %}{% translate "New goal" %}{% endif %} | StudyMate{% endblock %}
 {% block card %}
   <h1 class="h4 mb-3">{% if goal_id %}{% translate "Edit goal" %}{% else %}{% translate "New goal" %}{% endif %}</h1>
+  {% if template %}
+    <div class="alert alert-info">{% blocktranslate with number=template.topic_count title=template.local_title %}{{ number }} topics from “{{ title }}” will be added. You can change them later.{% endblocktranslate %}</div>
+  {% endif %}
   <form method="post" novalidate>
     {% include "partials/form_fields.html" %}
     <button class="btn btn-primary" type="submit">{% translate "Save goal" %}</button>

@@ -8,6 +8,7 @@
     <div class="card-body">
       <h1 class="h3 text-break">{{ goal.title }}</h1>
       <p>{% include "goals/_status.html" %}</p>
+      {% include "goals/_progress.html" %}
       {% if goal.description %}<p class="text-break-lines">{{ goal.description }}</p>{% endif %}
       <dl class="row">
         <dt class="col-sm-4">{% translate "Subject" %}</dt><dd class="col-sm-8">{{ goal.subject }}</dd>
@@ -15,7 +16,6 @@
         <dt class="col-sm-4">{% translate "Start date" %}</dt><dd class="col-sm-8">{{ goal.start_date|date:"j F Y" }}</dd>
         <dt class="col-sm-4">{% translate "Target date" %}</dt><dd class="col-sm-8">{{ goal.target_date|date:"j F Y" }}</dd>
         <dt class="col-sm-4">{% translate "Study time per day (minutes)" %}</dt><dd class="col-sm-8">{{ goal.daily_minutes }}</dd>
-        <dt class="col-sm-4">{% translate "Topics" %}</dt><dd class="col-sm-8">{{ goal.get_planning_mode_display }}</dd>
       </dl>
       <div class="d-flex flex-wrap gap-2">
         <a class="btn btn-outline-primary" href="{% url 'goals:edit' goal.pk %}">{% translate "Edit" %}</a>
@@ -36,4 +36,5 @@
       </div>
     </div>
   </div>
+  {% include "goals/_topics.html" %}
 {% endblock %}

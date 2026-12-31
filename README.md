@@ -5,7 +5,7 @@ A personal learning and growth platform, built with Django, Django REST Framewor
 - Requirements: [STUDYMATE_SRS.md](STUDYMATE_SRS.md)
 - Architecture decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-**Status:** Phase 2 of 14 (profile and learning goals).
+**Status:** Phase 3 of 14 (topics and syllabus).
 
 ## Run it locally
 
@@ -52,6 +52,15 @@ Grouping by date in a user's timezone needs these tables. `migrate` warns with `
 
 - Linux and macOS: `mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root -p mysql`
 - Windows: download the POSIX timezone SQL file from <https://dev.mysql.com/downloads/timezones.html> and load it into the `mysql` database.
+
+### Ready syllabi
+
+```bash
+python manage.py load_starter_syllabus             # adds them unpublished
+python manage.py load_starter_syllabus --publish   # local development only
+```
+
+Learners see only published syllabi. Review them in the admin site under **Syllabus templates**, compare exam lists with the official notification in the Source field, then run **Publish selected syllabi**. Running the command again adds only what is missing. **Syllabus requests** shows what people searched for and did not find.
 
 ## Test
 
@@ -103,13 +112,20 @@ All paths start with `/api/v1/goals/` and need a login.
 | Method | Path | Body |
 | --- | --- | --- |
 | GET | `?status=active` (filter optional) | |
-| POST | | `title`, `subject`, `start_date`, `target_date`; optional `description`, `level`, `daily_minutes`, `planning_mode` |
+| POST | | `title`, `subject`, `start_date`, `target_date`; optional `description`, `level`, `daily_minutes`, `planning_mode`, `template` (adds the topics of a syllabus) |
 | GET, PATCH, DELETE | `<id>/` | For PATCH, any of the fields above |
 | POST | `<id>/status/` | `action`: `pause`, `resume`, `complete` or `reopen` |
+| POST | `<id>/syllabus/` | `template` |
+| GET, POST | `<id>/topics/` | `title`; optional `description`, `estimated_minutes`, `priority` (1 to 3), `prerequisites` (topic ids) |
+| GET, PATCH, DELETE | `<id>/topics/<topic>/` | For PATCH, any of the fields above |
+| POST | `<id>/topics/<topic>/status/` | `status`: `pending`, `in_progress` or `completed` |
+| POST | `<id>/topics/<topic>/move/` | `direction`: `up` or `down` |
+
+`GET /api/v1/syllabus/templates/?q=python` lists the published syllabi that match.
 
 ## Known limitations
 
-- Goal progress is not shown yet, because topics arrive in Phase 3.
+- Ready syllabi cover the subjects in the starter library. For anything else, users add their own topics.
 - Some messages that come from Django REST Framework or the admin site may stay in English.
 
 - Emails are sent during the request until background tasks arrive in Phase 11, so a slow mail server slows the page.

@@ -1,3 +1,6 @@
+import datetime
+import math
+
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import redirect, render
@@ -6,6 +9,8 @@ from django.utils.translation import gettext as _
 from django.views.generic import View
 
 from accounts.profile_services import get_profile
+from syllabus.selectors import published_template, search_templates
+from syllabus.services import record_missing_syllabus
 
 from . import selectors, services
 from .exceptions import GoalError
@@ -30,19 +35,53 @@ class GoalListView(LoginRequiredMixin, View):
         )
 
 
-class GoalCreateView(LoginRequiredMixin, View):
+class GoalStartView(LoginRequiredMixin, View):
+    """ "What do you want to learn?" With ?goal= it adds topics to an existing goal."""
+
     def get(self, request):
+        query = request.GET.get("q", "").strip()[:200]
+        goal = None
+        if request.GET.get("goal", "").isdecimal():
+            goal = selectors.goal_for_user(request.user, int(request.GET["goal"]))
+        templates = search_templates(query)
+        if query and not templates:
+            record_missing_syllabus(query)
+        return render(
+            request, "goals/start.html", {"query": query, "templates": templates, "goal": goal}
+        )
+
+
+class GoalCreateView(LoginRequiredMixin, View):
+    """?template= fills in the form and, after saving, adds the topics of that syllabus."""
+
+    def dispatch(self, request, *args, **kwargs):
+        self.template = published_template(request.GET.get("template"))
+        return super().dispatch(request, *args, **kwargs)
+
+    def get(self, request):
+        today = timezone.localdate()
         initial = {
-            "start_date": timezone.localdate(),
+            "start_date": today,
+            "title": request.GET.get("title", "")[:200],
             "level": get_profile(request.user).level,
         }
+        if self.template:
+            daily = LearningGoal._meta.get_field("daily_minutes").default
+            days = math.ceil(self.template.total_minutes / daily)
+            initial |= {
+                "title": self.template.local_title,
+                "subject": self.template.subject.local_title,
+                "level": self.template.level,
+                "planning_mode": LearningGoal.PlanningMode.SUGGESTED,
+                "target_date": today + datetime.timedelta(days=days),
+            }
         return self.show(request, GoalForm(initial=initial))
 
     def post(self, request):
         form = GoalForm(request.POST)
         if form.is_valid():
             try:
-                goal = services.create_goal(request.user, form.cleaned_data)
+                goal = services.create_goal(request.user, form.cleaned_data, template=self.template)
             except GoalError as error:
                 form.add_error(None, str(error))
             else:
@@ -51,7 +90,7 @@ class GoalCreateView(LoginRequiredMixin, View):
         return self.show(request, form)
 
     def show(self, request, form):
-        return render(request, "goals/form.html", {"form": form})
+        return render(request, "goals/form.html", {"form": form, "template": self.template})
 
 
 class GoalDetailView(LoginRequiredMixin, View):
@@ -61,6 +100,7 @@ class GoalDetailView(LoginRequiredMixin, View):
             "goals/detail.html",
             {
                 "goal": selectors.goal_for_user(request.user, pk),
+                "topics": selectors.topics_for_goal(request.user, pk),
                 "daily_load": selectors.daily_load(request.user),
             },
         )

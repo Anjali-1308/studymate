@@ -1,0 +1,7 @@
+{% load i18n %}
+{% if goal.topic_count %}
+  <div class="progress mb-1" role="progressbar" aria-label="{% translate 'Progress' %}" aria-valuenow="{{ goal.progress_percent }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: {{ goal.progress_percent }}%"></div>
+  </div>
+  <p class="small text-body-secondary">{{ goal.progress_percent }}% · {% blocktranslate with done=goal.done_count total=goal.topic_count %}{{ done }} of {{ total }} topics done{% endblocktranslate %}</p>
+{% endif %}

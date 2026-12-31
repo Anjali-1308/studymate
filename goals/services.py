@@ -6,10 +6,12 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from accounts.models import User
+from syllabus.selectors import subject_named
 
 from .exceptions import DuplicateGoal, InvalidStatusChange
 from .models import LearningGoal
 from .selectors import goal_for_user, goals_for_user
+from .topic_services import apply_template
 
 Status = LearningGoal.Status
 
@@ -44,12 +46,17 @@ def check_dates(start_date, target_date, *, is_new):
 
 
 @transaction.atomic
-def create_goal(user, data):
+def create_goal(user, data, *, template=None):
+    """Create the goal and, with a syllabus template, all of its topics."""
     _lock(user)
     goal = LearningGoal(user=user, **_editable(data))
     check_dates(goal.start_date, goal.target_date, is_new=True)
     _check_duplicate(goal)
+    goal.catalog_subject = template.subject if template else subject_named(goal.subject)
     goal.save()
+    if template:
+        apply_template(user, goal.pk, template)
+        goal.refresh_from_db()
     return goal
 
 
@@ -61,6 +68,8 @@ def update_goal(user, goal_id, data):
         setattr(goal, field, value)
     check_dates(goal.start_date, goal.target_date, is_new=False)
     _check_duplicate(goal)
+    if "subject" in data:
+        goal.catalog_subject = subject_named(goal.subject)
     goal.save()
     return goal
 

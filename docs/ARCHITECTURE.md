@@ -10,7 +10,11 @@
 - One administrator role, stored as `User.is_staff`.
 - English and Hindi from the start. The user chooses, and the choice is saved in the profile.
 - Each weekday has its own study start time, 18:00 by default.
-- `LearningGoal.subject` is free text, so any subject is possible. Phase 3 adds an optional link to the shared `Subject` table.
+- `LearningGoal.subject` is free text, so any subject is possible. When it matches a shared `Subject`, the goal is linked to it.
+- Applying a syllabus copies its topics into the goal. Learners change their copy; the shared syllabus stays the same.
+- Exam syllabi share topics such as Percentage, so one lesson will serve several exams.
+- Starter syllabi load unpublished. An administrator reviews and publishes them.
+- `SyllabusRequest` counts searches without a result. It stores no user.
 - Profile pictures are private and served only by a view to their owner. Nginx must not serve the `media` folder publicly.
 
 ## Rules for every app

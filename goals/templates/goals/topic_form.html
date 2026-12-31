@@ -1,0 +1,18 @@
+{% extends "base_card.html" %}
+{% load i18n %}
+{% block title %}{% translate "Topic" %} | StudyMate{% endblock %}
+{% block card %}
+  <h1 class="h4">{% if form.instance.pk %}{% translate "Edit topic" %}{% else %}{% translate "Add a topic" %}{% endif %}</h1>
+  <p class="text-body-secondary text-break">{{ goal.title }}</p>
+  <form method="post" novalidate>
+    {% include "partials/form_fields.html" %}
+    <button class="btn btn-primary" type="submit">{% translate "Save topic" %}</button>
+    <a class="btn btn-link" href="{% url 'goals:detail' goal.pk %}">{% translate "Cancel" %}</a>
+  </form>
+  {% if form.instance.pk %}
+    <form class="mt-3" method="post" action="{% url 'goals:topic_action' goal.pk form.instance.pk %}">
+      {% csrf_token %}
+      <button class="btn btn-outline-danger" type="submit" name="action" value="delete">{% translate "Delete topic" %}</button>
+    </form>
+  {% endif %}
+{% endblock %}

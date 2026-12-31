@@ -436,6 +436,10 @@ msgstr "अपनी पढ़ाई की योजना बनाएँ औ�
 msgid "StudyMate is your personal learning and growth platform."
 msgstr "StudyMate सीखने और आगे बढ़ने का आपका अपना प्लेटफ़ॉर्म है।"
 
+#: goals/api/views.py goals/topic_views.py
+msgid "This syllabus is not available."
+msgstr "यह सिलेबस उपलब्ध नहीं है।"
+
 #: goals/exceptions.py
 msgid "You already have an unfinished goal with this title."
 msgstr "इस नाम का एक अधूरा लक्ष्य पहले से है।"
@@ -443,6 +447,22 @@ msgstr "इस नाम का एक अधूरा लक्ष्य पह
 #: goals/exceptions.py
 msgid "This change is not possible for the goal's current status."
 msgstr "लक्ष्य की मौजूदा स्थिति में यह बदलाव नहीं हो सकता।"
+
+#: goals/exceptions.py
+msgid "This goal already has a topic with this title."
+msgstr "इस लक्ष्य में इस नाम का टॉपिक पहले से है।"
+
+#: goals/exceptions.py
+msgid "A goal can have at most 300 topics."
+msgstr "एक लक्ष्य में ज़्यादा से ज़्यादा 300 टॉपिक हो सकते हैं।"
+
+#: goals/exceptions.py
+msgid "Choose topics from the same goal."
+msgstr "इसी लक्ष्य के टॉपिक चुनें।"
+
+#: goals/exceptions.py
+msgid "These topics would wait for each other. Remove one of them."
+msgstr "ये टॉपिक एक-दूसरे का इंतज़ार करते रहेंगे। इनमें से एक हटाएँ।"
 
 #: goals/forms.py
 msgid "Goal"
@@ -468,7 +488,7 @@ msgstr "शुरू करने की तारीख"
 msgid "Target date"
 msgstr "पूरा करने की तारीख"
 
-#: goals/forms.py goals/templates/goals/detail.html
+#: goals/forms.py goals/templates/goals/_topics.html
 msgid "Topics"
 msgstr "टॉपिक"
 
@@ -479,6 +499,30 @@ msgstr "जैसे: 60 दिनों में Python सीखना"
 #: goals/forms.py
 msgid "For example: Python, Java or English"
 msgstr "जैसे: Python, Java या अंग्रेज़ी"
+
+#: goals/forms.py
+msgid "Study these first (optional)"
+msgstr "पहले ये पढ़ें (वैकल्पिक)"
+
+#: goals/forms.py goals/templates/goals/topic_form.html
+msgid "Topic"
+msgstr "टॉपिक"
+
+#: goals/forms.py
+msgid "Time needed (minutes)"
+msgstr "ज़रूरी समय (मिनट)"
+
+#: goals/forms.py goals/templates/goals/_topics.html
+msgid "Priority"
+msgstr "प्राथमिकता"
+
+#: goals/forms.py
+msgid "Topics, one on each line"
+msgstr "टॉपिक, हर लाइन में एक"
+
+#: goals/forms.py
+msgid "Time for each topic (minutes)"
+msgstr "हर टॉपिक का समय (मिनट)"
 
 #: goals/models.py
 msgid "I add my own topics"
@@ -499,6 +543,14 @@ msgstr "रुका हुआ"
 #: goals/models.py
 msgid "Completed"
 msgstr "पूरा हुआ"
+
+#: goals/models.py
+msgid "Not started"
+msgstr "शुरू नहीं हुआ"
+
+#: goals/models.py
+msgid "In progress"
+msgstr "चल रहा है"
 
 #: goals/services.py
 msgid "The target date cannot be before the start date."
@@ -522,6 +574,64 @@ msgstr ""
 "आपके सक्रिय लक्ष्यों को रोज़ %(planned)s मिनट चाहिए, लेकिन आपकी सीमा %(limit)s मिनट है। कोई "
 "लक्ष्य रोकें, या अपनी प्रोफ़ाइल में समय बदलें।"
 
+#: goals/templates/goals/_progress.html
+msgid "Progress"
+msgstr "प्रगति"
+
+#: goals/templates/goals/_progress.html
+#, python-format
+msgid "%(done)s of %(total)s topics done"
+msgstr "%(total)s में से %(done)s टॉपिक पूरे"
+
+#: goals/templates/goals/_topics.html goals/templates/goals/topic_form.html
+msgid "Add a topic"
+msgstr "टॉपिक जोड़ें"
+
+#: goals/templates/goals/_topics.html goals/templates/goals/topic_bulk_form.html
+msgid "Add many topics"
+msgstr "कई टॉपिक जोड़ें"
+
+#: goals/templates/goals/_topics.html
+msgid "Find a ready syllabus"
+msgstr "तैयार सिलेबस खोजें"
+
+#: goals/templates/goals/_topics.html
+msgid "Study first:"
+msgstr "पहले पढ़ें:"
+
+#: goals/templates/goals/_topics.html
+msgid "Start"
+msgstr "शुरू करें"
+
+#: goals/templates/goals/_topics.html
+msgid "Study again"
+msgstr "फिर से पढ़ें"
+
+#: goals/templates/goals/_topics.html
+msgid "Done"
+msgstr "पूरा हुआ"
+
+#: goals/templates/goals/_topics.html
+msgid "Move up"
+msgstr "ऊपर करें"
+
+#: goals/templates/goals/_topics.html
+msgid "Move down"
+msgstr "नीचे करें"
+
+#: goals/templates/goals/_topics.html goals/templates/goals/detail.html
+msgid "Edit"
+msgstr "बदलें"
+
+#: goals/templates/goals/_topics.html
+msgid "No topics yet. Find a ready syllabus, or add your own."
+msgstr "अभी कोई टॉपिक नहीं है। तैयार सिलेबस खोजें, या अपने टॉपिक जोड़ें।"
+
+#: goals/templates/goals/_topics.html
+#, python-format
+msgid "%(minutes)s minutes"
+msgstr "%(minutes)s मिनट"
+
 #: goals/templates/goals/confirm_delete.html
 msgid "Delete goal"
 msgstr "लक्ष्य हटाएँ"
@@ -535,16 +645,13 @@ msgid "This cannot be undone. To stop for a while, pause the goal instead."
 msgstr "इसे वापस नहीं लाया जा सकता। कुछ समय रुकना हो, तो लक्ष्य को हटाने के बजाय रोकें।"
 
 #: goals/templates/goals/confirm_delete.html goals/templates/goals/form.html
+#: goals/templates/goals/topic_bulk_form.html goals/templates/goals/topic_form.html
 msgid "Cancel"
 msgstr "रद्द करें"
 
 #: goals/templates/goals/detail.html
 msgid "All goals"
 msgstr "सभी लक्ष्य"
-
-#: goals/templates/goals/detail.html
-msgid "Edit"
-msgstr "बदलें"
 
 #: goals/templates/goals/detail.html
 msgid "Pause"
@@ -574,6 +681,11 @@ msgstr "लक्ष्य बदलें"
 msgid "Save goal"
 msgstr "लक्ष्य सेव करें"
 
+#: goals/templates/goals/form.html
+#, python-format
+msgid "%(number)s topics from “%(title)s” will be added. You can change them later."
+msgstr "“%(title)s” के %(number)s टॉपिक जुड़ेंगे। आप उन्हें बाद में बदल सकते हैं।"
+
 #: goals/templates/goals/list.html templates/base.html
 msgid "Goals"
 msgstr "लक्ष्य"
@@ -590,6 +702,88 @@ msgstr "स्थिति के अनुसार देखें"
 msgid "No goals here yet."
 msgstr "यहाँ अभी कोई लक्ष्य नहीं है।"
 
+#: goals/templates/goals/start.html
+msgid "What do you want to learn?"
+msgstr "आप क्या सीखना चाहते हैं?"
+
+#: goals/templates/goals/start.html
+msgid "The topics will be added to:"
+msgstr "टॉपिक इसमें जुड़ेंगे:"
+
+#: goals/templates/goals/start.html
+msgid "Subject, skill or exam"
+msgstr "विषय, हुनर या परीक्षा"
+
+#: goals/templates/goals/start.html
+msgid "For example: Python, SSC, English, Class 10 Maths"
+msgstr "जैसे: Python, SSC, अंग्रेज़ी, कक्षा 10 गणित"
+
+#: goals/templates/goals/start.html
+msgid "Find topics"
+msgstr "टॉपिक खोजें"
+
+#: goals/templates/goals/start.html
+msgid "Matching syllabi"
+msgstr "मिलते-जुलते सिलेबस"
+
+#: goals/templates/goals/start.html
+msgid "All ready syllabi"
+msgstr "सभी तैयार सिलेबस"
+
+#: goals/templates/goals/start.html
+msgid "Add these topics"
+msgstr "ये टॉपिक जोड़ें"
+
+#: goals/templates/goals/start.html
+msgid "Use this syllabus"
+msgstr "यह सिलेबस चुनें"
+
+#: goals/templates/goals/start.html
+msgid "There is no ready syllabus for this yet. You can add your own list of topics."
+msgstr "इसके लिए अभी कोई तैयार सिलेबस नहीं है। आप अपने टॉपिक की सूची जोड़ सकते हैं।"
+
+#: goals/templates/goals/start.html
+msgid "Add my own topics"
+msgstr "अपने टॉपिक जोड़ें"
+
+#: goals/templates/goals/start.html
+msgid "Create a goal with my own topics"
+msgstr "अपने टॉपिक के साथ लक्ष्य बनाएँ"
+
+#: goals/templates/goals/start.html
+#, python-format
+msgid "%(number)s topics"
+msgstr "%(number)s टॉपिक"
+
+#: goals/templates/goals/topic_bulk_form.html
+msgid "Add topics"
+msgstr "टॉपिक जोड़ें"
+
+#: goals/templates/goals/topic_form.html
+msgid "Edit topic"
+msgstr "टॉपिक बदलें"
+
+#: goals/templates/goals/topic_form.html
+msgid "Save topic"
+msgstr "टॉपिक सेव करें"
+
+#: goals/templates/goals/topic_form.html
+msgid "Delete topic"
+msgstr "टॉपिक हटाएँ"
+
+#: goals/topic_views.py
+msgid "Your topic is saved."
+msgstr "आपका टॉपिक सेव हो गया है।"
+
+#: goals/topic_views.py
+#, python-format
+msgid "Topics added: %(count)d"
+msgstr "जोड़े गए टॉपिक: %(count)d"
+
+#: goals/topic_views.py
+msgid "Your topic is deleted."
+msgstr "आपका टॉपिक हटा दिया गया है।"
+
 #: goals/views.py
 msgid "Your goal is deleted."
 msgstr "आपका लक्ष्य हटा दिया गया है।"
@@ -605,6 +799,33 @@ msgstr "आपका लक्ष्य सेव हो गया है।"
 #: goals/views.py
 msgid "All"
 msgstr "सभी"
+
+#: syllabus/admin.py
+#, python-format
+msgid "Published: %(count)d"
+msgstr "पब्लिश हुए: %(count)d"
+
+#: syllabus/admin.py
+#, python-format
+msgid "Unpublished: %(count)d"
+msgstr "अनपब्लिश हुए: %(count)d"
+
+#: syllabus/admin.py
+#, python-format
+msgid "Skipped because they have no topics: %(count)d"
+msgstr "टॉपिक न होने से छोड़े गए: %(count)d"
+
+#: syllabus/models.py
+msgid "Low"
+msgstr "कम"
+
+#: syllabus/models.py
+msgid "Medium"
+msgstr "मध्यम"
+
+#: syllabus/models.py
+msgid "High"
+msgstr "ज़्यादा"
 
 #: templates/404.html
 msgid "Page not found"

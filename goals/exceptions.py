@@ -20,3 +20,25 @@ class DuplicateGoal(GoalError):
 class InvalidStatusChange(GoalError):
     code = "invalid_status_change"
     message = _("This change is not possible for the goal's current status.")
+
+
+class DuplicateTopic(GoalError):
+    code = "duplicate_topic"
+    message = _("This goal already has a topic with this title.")
+
+
+class TooManyTopics(GoalError):
+    code = "too_many_topics"
+    message = _("A goal can have at most 300 topics.")
+
+
+class InvalidPrerequisite(GoalError):
+    code = "invalid_prerequisite"
+    message = _("Choose topics from the same goal.")
+    status_code = 400
+
+
+class CircularPrerequisite(GoalError):
+    code = "circular_prerequisite"
+    message = _("These topics would wait for each other. Remove one of them.")
+    status_code = 400

@@ -4,6 +4,7 @@
     <h2 class="h5"><a class="stretched-link text-decoration-none" href="{% url 'goals:detail' goal.pk %}">{{ goal.title }}</a></h2>
     <p class="mb-2 text-body-secondary">{{ goal.subject }} · {{ goal.get_level_display }}</p>
     <p class="mb-2">{% blocktranslate with minutes=goal.daily_minutes date=goal.target_date|date:"j F Y" %}{{ minutes }} minutes a day, until {{ date }}{% endblocktranslate %}</p>
+    {% include "goals/_progress.html" %}
     {% include "goals/_status.html" %}
   </div>
 </div>

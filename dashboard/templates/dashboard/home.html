@@ -4,7 +4,7 @@
 {% block content %}
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <h1 class="h3 mb-0">{% blocktranslate with name=user.first_name|default:user.email %}Hello, {{ name }}{% endblocktranslate %}</h1>
-    <a class="btn btn-primary" href="{% url 'goals:create' %}">{% translate "New goal" %}</a>
+    <a class="btn btn-primary" href="{% url 'goals:start' %}">{% translate "New goal" %}</a>
   </div>
   {% include "goals/_load_warning.html" %}
   <div class="row g-3">

@@ -1,4 +1,4 @@
-// Draws the charts of the progress page. Without Chart.js the tables still show every number.
+// Draws the charts of the progress page and the admin dashboard. Without Chart.js the tables still show every number.
 (() => {
   const source = document.getElementById("chart-data");
   if (!source) return;
@@ -39,7 +39,7 @@
 
   const draw = (id, type, chart, dataset, max) => {
     const canvas = document.getElementById(id);
-    if (!canvas || !chart.values.length) return;
+    if (!canvas || !chart?.values.length) return;
     new window.Chart(canvas, {
       type,
       data: {

@@ -413,6 +413,28 @@ msgstr "आपकी फ़ोटो सेव हो गई है।"
 msgid "Your profile is saved."
 msgstr "आपकी प्रोफ़ाइल सेव हो गई है।"
 
+#: dashboard/management_views.py dashboard/templates/dashboard/management.html
+msgid "Active learners"
+msgstr "सक्रिय विद्यार्थी"
+
+#: dashboard/management_views.py learning_studio/admin.py syllabus/admin.py
+#, python-format
+msgid "Unpublished: %(count)d"
+msgstr "अनपब्लिश हुए: %(count)d"
+
+#: dashboard/management_views.py
+msgid "Read everything first, and then tick the box."
+msgstr "पहले सब कुछ पढ़ें, फिर बॉक्स पर टिक करें।"
+
+#: dashboard/management_views.py
+msgid "The content was changed in the meantime. Please read it again."
+msgstr "इस बीच सामग्री बदल गई है। कृपया इसे फिर से पढ़ें।"
+
+#: dashboard/management_views.py learning_studio/admin.py syllabus/admin.py
+#, python-format
+msgid "Published: %(count)d"
+msgstr "पब्लिश हुए: %(count)d"
+
 #: dashboard/templates/dashboard/_weak_topics.html
 msgid "Worth revising"
 msgstr "दोहराने लायक"
@@ -420,6 +442,100 @@ msgstr "दोहराने लायक"
 #: dashboard/templates/dashboard/_weak_topics.html
 msgid "Last quiz"
 msgstr "पिछली क्विज़"
+
+#: dashboard/templates/dashboard/content_list.html dashboard/templates/dashboard/content_topic.html
+#: dashboard/templates/dashboard/management.html
+msgid "Review content"
+msgstr "सामग्री जाँचें"
+
+#: dashboard/templates/dashboard/content_list.html dashboard/templates/dashboard/management.html
+msgid "Admin dashboard"
+msgstr "एडमिन डैशबोर्ड"
+
+#: dashboard/templates/dashboard/content_list.html
+msgid ""
+"Open a topic, read everything in it, and publish it in one step. Learners see only published "
+"content."
+msgstr ""
+"कोई टॉपिक खोलें, उसमें सब कुछ पढ़ें, और एक साथ प्रकाशित करें। विद्यार्थियों को सिर्फ़ प्रकाशित "
+"सामग्री दिखती है।"
+
+#: dashboard/templates/dashboard/content_list.html dashboard/templates/dashboard/progress.html
+#: goals/forms.py goals/templates/goals/topic_form.html planner/forms.py
+msgid "Topic"
+msgstr "टॉपिक"
+
+#: dashboard/templates/dashboard/content_list.html dashboard/templates/dashboard/content_topic.html
+#: dashboard/templates/dashboard/management.html
+#: learning_studio/templates/learning_studio/quiz_result.html
+msgid "Lessons"
+msgstr "पाठ"
+
+#: dashboard/templates/dashboard/content_list.html dashboard/templates/dashboard/content_topic.html
+#: dashboard/templates/dashboard/management.html
+msgid "Quiz questions"
+msgstr "क्विज़ के सवाल"
+
+#: dashboard/templates/dashboard/content_list.html dashboard/templates/dashboard/content_topic.html
+#: dashboard/templates/dashboard/management.html gamification/models.py
+#: learning_studio/templates/learning_studio/flashcards.html
+#: learning_studio/templates/learning_studio/quiz_result.html
+#: learning_studio/templates/learning_studio/topic.html progress/models.py
+msgid "Flashcards"
+msgstr "फ़्लैशकार्ड"
+
+#: dashboard/templates/dashboard/content_list.html dashboard/templates/dashboard/content_topic.html
+#: dashboard/templates/dashboard/management.html
+msgid "Exercises"
+msgstr "अभ्यास"
+
+#: dashboard/templates/dashboard/content_list.html dashboard/templates/dashboard/content_topic.html
+#: dashboard/templates/dashboard/management.html
+msgid "Published"
+msgstr "प्रकाशित"
+
+#: dashboard/templates/dashboard/content_list.html
+msgid "There is no content yet. Run load_starter_lessons first."
+msgstr "अभी कोई सामग्री नहीं है। पहले load_starter_lessons चलाएँ।"
+
+#: dashboard/templates/dashboard/content_topic.html
+#: learning_studio/templates/learning_studio/quiz_question.html
+#: learning_studio/templates/learning_studio/quiz_result.html
+msgid "Right answer"
+msgstr "सही जवाब"
+
+#: dashboard/templates/dashboard/content_topic.html goals/templates/goals/_topics.html
+#: goals/templates/goals/detail.html learning_studio/templates/learning_studio/note.html
+#: planner/templates/planner/_session.html
+msgid "Edit"
+msgstr "बदलें"
+
+#: dashboard/templates/dashboard/content_topic.html
+msgid "None yet."
+msgstr "अभी कुछ नहीं।"
+
+#: dashboard/templates/dashboard/content_topic.html
+#: learning_studio/templates/learning_studio/exercise.html
+#: learning_studio/templates/learning_studio/game_round.html
+msgid "Solution"
+msgstr "हल"
+
+#: dashboard/templates/dashboard/content_topic.html
+#: learning_studio/templates/learning_studio/exercise.html
+msgid "Hint"
+msgstr "संकेत"
+
+#: dashboard/templates/dashboard/content_topic.html
+msgid "I have read everything on this page, in both languages, and it is correct."
+msgstr "मैंने इस पेज पर दोनों भाषाओं में सब कुछ पढ़ लिया है, और वह सही है।"
+
+#: dashboard/templates/dashboard/content_topic.html
+msgid "Publish this topic"
+msgstr "यह टॉपिक प्रकाशित करें"
+
+#: dashboard/templates/dashboard/content_topic.html
+msgid "Unpublish this topic"
+msgstr "यह टॉपिक हटाएँ"
 
 #: dashboard/templates/dashboard/home.html templates/base.html
 msgid "Dashboard"
@@ -491,6 +607,109 @@ msgstr "अपनी पढ़ाई की योजना बनाएँ औ�
 msgid "StudyMate is your personal learning and growth platform."
 msgstr "StudyMate सीखने और आगे बढ़ने का आपका अपना प्लेटफ़ॉर्म है।"
 
+#: dashboard/templates/dashboard/management.html
+msgid "Admin site"
+msgstr "एडमिन साइट"
+
+#: dashboard/templates/dashboard/management.html
+msgid "Only totals are shown here. Private notes are not visible to administrators."
+msgstr "यहाँ सिर्फ़ कुल संख्याएँ दिखती हैं। निजी नोट्स एडमिन को नहीं दिखते।"
+
+#: dashboard/templates/dashboard/management.html
+msgid "Learners"
+msgstr "विद्यार्थी"
+
+#: dashboard/templates/dashboard/management.html
+msgid "New in the last 7 days"
+msgstr "पिछले 7 दिनों में नए"
+
+#: dashboard/templates/dashboard/management.html
+msgid "Active in the last 7 days"
+msgstr "पिछले 7 दिनों में सक्रिय"
+
+#: dashboard/templates/dashboard/management.html
+msgid "In the last 30 days"
+msgstr "पिछले 30 दिनों में"
+
+#: dashboard/templates/dashboard/management.html
+msgid "Learning goals"
+msgstr "पढ़ाई के लक्ष्य"
+
+#: dashboard/templates/dashboard/management.html dashboard/templates/dashboard/progress.html
+#: goals/models.py learning_studio/templates/learning_studio/lesson.html
+#: learning_studio/templates/learning_studio/topic.html planner/models.py
+msgid "Completed"
+msgstr "पूरा हुआ"
+
+#: dashboard/templates/dashboard/management.html goals/forms.py goals/templates/goals/_topics.html
+msgid "Topics"
+msgstr "टॉपिक"
+
+#: dashboard/templates/dashboard/management.html
+msgid "Quizzes in the last 7 days"
+msgstr "पिछले 7 दिनों की क्विज़"
+
+#: dashboard/templates/dashboard/management.html
+msgid "Games in the last 7 days"
+msgstr "पिछले 7 दिनों के खेल"
+
+#: dashboard/templates/dashboard/management.html
+msgid "Practice answers in the last 7 days"
+msgstr "पिछले 7 दिनों के अभ्यास के जवाब"
+
+#: dashboard/templates/dashboard/management.html
+msgid "Open reports"
+msgstr "खुली रिपोर्ट"
+
+#: dashboard/templates/dashboard/management.html
+msgid "Active learners in the last 14 days"
+msgstr "पिछले 14 दिनों में सक्रिय विद्यार्थी"
+
+#: dashboard/templates/dashboard/management.html dashboard/templates/dashboard/progress.html
+msgid "Show as a table"
+msgstr "टेबल में दिखाएँ"
+
+#: dashboard/templates/dashboard/management.html dashboard/templates/dashboard/progress.html
+msgid "Day"
+msgstr "दिन"
+
+#: dashboard/templates/dashboard/management.html
+msgid "Learning content"
+msgstr "पढ़ाई की सामग्री"
+
+#: dashboard/templates/dashboard/management.html
+msgid "Kind"
+msgstr "प्रकार"
+
+#: dashboard/templates/dashboard/management.html goals/views.py
+msgid "All"
+msgstr "सभी"
+
+#: dashboard/templates/dashboard/management.html
+msgid "To review"
+msgstr "जाँचना बाकी"
+
+#: dashboard/templates/dashboard/management.html
+msgid "Syllabi"
+msgstr "सिलेबस"
+
+#: dashboard/templates/dashboard/management.html
+msgid "Every language counts as one item."
+msgstr "हर भाषा अलग गिनी जाती है।"
+
+#: dashboard/templates/dashboard/management.html
+msgid "Latest open reports"
+msgstr "हाल की खुली रिपोर्ट"
+
+#: dashboard/templates/dashboard/management.html
+msgid "There are no open reports."
+msgstr "कोई खुली रिपोर्ट नहीं है।"
+
+#: dashboard/templates/dashboard/management.html
+#, python-format
+msgid "Searches without a result: %(number)s"
+msgstr "बिना नतीजे वाली खोजें: %(number)s"
+
 #: dashboard/templates/dashboard/progress.html
 msgid "My progress"
 msgstr "मेरी प्रगति"
@@ -519,12 +738,6 @@ msgstr "पढ़ाई का समय"
 msgid "Goals"
 msgstr "लक्ष्य"
 
-#: dashboard/templates/dashboard/progress.html goals/models.py
-#: learning_studio/templates/learning_studio/lesson.html
-#: learning_studio/templates/learning_studio/topic.html planner/models.py
-msgid "Completed"
-msgstr "पूरा हुआ"
-
 #: dashboard/templates/dashboard/progress.html gamification/models.py
 msgid "Topics finished"
 msgstr "पूरे किए गए टॉपिक"
@@ -546,14 +759,6 @@ msgstr "छूटे हुए सेशन"
 msgid "Study minutes in the last 7 days"
 msgstr "पिछले 7 दिनों में पढ़ाई के मिनट"
 
-#: dashboard/templates/dashboard/progress.html
-msgid "Show as a table"
-msgstr "टेबल में दिखाएँ"
-
-#: dashboard/templates/dashboard/progress.html
-msgid "Day"
-msgstr "दिन"
-
 #: dashboard/templates/dashboard/progress.html dashboard/views.py
 msgid "Minutes"
 msgstr "मिनट"
@@ -565,11 +770,6 @@ msgstr "गतिविधियाँ"
 #: dashboard/templates/dashboard/progress.html
 msgid "Latest quiz results in percent"
 msgstr "हाल की क्विज़ के नतीजे, प्रतिशत में"
-
-#: dashboard/templates/dashboard/progress.html goals/forms.py goals/templates/goals/topic_form.html
-#: planner/forms.py
-msgid "Topic"
-msgstr "टॉपिक"
 
 #: dashboard/templates/dashboard/progress.html
 msgid "You have not finished a quiz yet."
@@ -607,12 +807,6 @@ msgstr "पाठ"
 #: gamification/models.py
 msgid "Quiz passed"
 msgstr "क्विज़ पास"
-
-#: gamification/models.py learning_studio/templates/learning_studio/flashcards.html
-#: learning_studio/templates/learning_studio/quiz_result.html
-#: learning_studio/templates/learning_studio/topic.html progress/models.py
-msgid "Flashcards"
-msgstr "फ़्लैशकार्ड"
 
 #: gamification/models.py learning_studio/models.py
 msgid "Exercise"
@@ -691,10 +885,6 @@ msgstr "शुरू करने की तारीख"
 #: goals/forms.py goals/templates/goals/detail.html
 msgid "Target date"
 msgstr "पूरा करने की तारीख"
-
-#: goals/forms.py goals/templates/goals/_topics.html
-msgid "Topics"
-msgstr "टॉपिक"
 
 #: goals/forms.py
 msgid "For example: Learn Python in 60 days"
@@ -823,11 +1013,6 @@ msgstr "ऊपर करें"
 #: goals/templates/goals/_topics.html
 msgid "Move down"
 msgstr "नीचे करें"
-
-#: goals/templates/goals/_topics.html goals/templates/goals/detail.html
-#: learning_studio/templates/learning_studio/note.html planner/templates/planner/_session.html
-msgid "Edit"
-msgstr "बदलें"
 
 #: goals/templates/goals/_topics.html
 msgid "No topics yet. Find a ready syllabus, or add your own."
@@ -998,24 +1183,10 @@ msgstr "लक्ष्य की स्थिति बदल गई है।"
 msgid "Your goal is saved."
 msgstr "आपका लक्ष्य सेव हो गया है।"
 
-#: goals/views.py
-msgid "All"
-msgstr "सभी"
-
 #: learning_studio/admin.py syllabus/admin.py
 #, python-format
 msgid "Marked as checked: %(count)d"
 msgstr "जाँचे हुए माने गए: %(count)d"
-
-#: learning_studio/admin.py syllabus/admin.py
-#, python-format
-msgid "Published: %(count)d"
-msgstr "पब्लिश हुए: %(count)d"
-
-#: learning_studio/admin.py syllabus/admin.py
-#, python-format
-msgid "Unpublished: %(count)d"
-msgstr "अनपब्लिश हुए: %(count)d"
 
 #: learning_studio/admin.py
 #, python-format
@@ -1242,15 +1413,6 @@ msgstr "अभ्यास"
 #: learning_studio/templates/learning_studio/quiz_question.html
 msgid "Check the answer"
 msgstr "जवाब जाँचें"
-
-#: learning_studio/templates/learning_studio/exercise.html
-msgid "Hint"
-msgstr "संकेत"
-
-#: learning_studio/templates/learning_studio/exercise.html
-#: learning_studio/templates/learning_studio/game_round.html
-msgid "Solution"
-msgstr "हल"
 
 #: learning_studio/templates/learning_studio/exercise.html
 msgid "Show the solution"
@@ -1527,11 +1689,6 @@ msgstr "इस टॉपिक के लिए अभी अभ्यास न
 
 #: learning_studio/templates/learning_studio/quiz_question.html
 #: learning_studio/templates/learning_studio/quiz_result.html
-msgid "Right answer"
-msgstr "सही जवाब"
-
-#: learning_studio/templates/learning_studio/quiz_question.html
-#: learning_studio/templates/learning_studio/quiz_result.html
 msgid "Your answer"
 msgstr "आपका जवाब"
 
@@ -1563,10 +1720,6 @@ msgstr "यह टॉपिक पूरा हुआ।"
 #: learning_studio/templates/learning_studio/quiz_result.html
 msgid "New quiz"
 msgstr "नई क्विज़"
-
-#: learning_studio/templates/learning_studio/quiz_result.html
-msgid "Lessons"
-msgstr "पाठ"
 
 #: learning_studio/templates/learning_studio/quiz_result.html
 #, python-format

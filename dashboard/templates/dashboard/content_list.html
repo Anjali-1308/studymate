@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Review content" %} | StudyMate{% endblock %}
+{% block content %}
+  <p><a href="{% url 'dashboard:management' %}">← {% translate "Admin dashboard" %}</a></p>
+  <h1 class="h3">{% translate "Review content" %}</h1>
+  <p>{% translate "Open a topic, read everything in it, and publish it in one step. Learners see only published content." %}</p>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th scope="col">{% translate "Topic" %}</th><th scope="col" class="text-end">{% translate "Lessons" %}</th><th scope="col" class="text-end">{% translate "Quiz questions" %}</th><th scope="col" class="text-end">{% translate "Flashcards" %}</th><th scope="col" class="text-end">{% translate "Exercises" %}</th><th scope="col">{% translate "Published" %}</th></tr></thead>
+      <tbody>
+        {% for row in topics %}
+          <tr>
+            <th scope="row" class="fw-normal"><a href="{% url 'dashboard:content_topic' row.topic.pk %}">{{ row.topic.local_title }}</a><div class="small text-body-secondary">{{ row.topic.subject.local_title }}</div></th>
+            <td class="text-end">{{ row.lessons|default:0 }}</td><td class="text-end">{{ row.questions|default:0 }}</td><td class="text-end">{{ row.cards|default:0 }}</td><td class="text-end">{{ row.exercises|default:0 }}</td>
+            <td><span class="badge {% if row.published == row.total %}text-bg-success{% elif row.published %}text-bg-warning{% else %}text-bg-secondary{% endif %}">{{ row.published }}/{{ row.total }}</span></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6">{% translate "There is no content yet. Run load_starter_lessons first." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

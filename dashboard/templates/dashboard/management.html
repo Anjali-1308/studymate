@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Admin dashboard" %} | StudyMate{% endblock %}
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">{% translate "Admin dashboard" %}</h1>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-primary" href="{% url 'dashboard:content' %}">{% translate "Review content" %}</a>
+      <a class="btn btn-outline-secondary" href="{% url 'admin:index' %}">{% translate "Admin site" %}</a>
+    </div>
+  </div>
+  <p class="text-body-secondary">{% translate "Only totals are shown here. Private notes are not visible to administrators." %}</p>
+  {% translate "Learners" as learners_label %}{% translate "New in the last 7 days" as new_label %}{% translate "Active in the last 7 days" as active_label %}{% translate "In the last 30 days" as month_label %}{% translate "Learning goals" as goals_label %}{% translate "Completed" as completed_label %}{% translate "Topics" as topics_label %}{% translate "Quizzes in the last 7 days" as quizzes_label %}{% translate "Games in the last 7 days" as games_label %}{% translate "Practice answers in the last 7 days" as practice_label %}{% translate "Open reports" as reports_label %}
+  <dl class="row row-cols-2 row-cols-md-4 g-3 mb-4">
+    {% include "dashboard/_number.html" with label=learners_label value=users.total detail_label=new_label detail=users.new_this_week only %}
+    {% include "dashboard/_number.html" with label=active_label value=users.active_7_days detail_label=month_label detail=users.active_30_days only %}
+    {% include "dashboard/_number.html" with label=goals_label value=goals.total detail_label=completed_label detail=goals.completed only %}
+    {% include "dashboard/_number.html" with label=topics_label value=topics.total detail_label=completed_label detail=topics.completed only %}
+    {% include "dashboard/_number.html" with label=quizzes_label value=activity.quizzes only %}
+    {% include "dashboard/_number.html" with label=games_label value=activity.games only %}
+    {% include "dashboard/_number.html" with label=practice_label value=activity.practice only %}
+    {% include "dashboard/_number.html" with label=reports_label value=open_reports only %}
+  </dl>
+  <div class="row g-3 mb-4">
+    <section class="col-lg-6" aria-labelledby="active-heading">
+      <div class="card h-100"><div class="card-body">
+        <h2 class="h5" id="active-heading">{% translate "Active learners in the last 14 days" %}</h2>
+        <div class="chart-box"><canvas id="week-chart" role="img" aria-labelledby="active-heading"></canvas></div>
+        <details class="mt-2">
+          <summary>{% translate "Show as a table" %}</summary>
+          <table class="table table-sm mt-2">
+            <thead><tr><th scope="col">{% translate "Day" %}</th><th scope="col" class="text-end">{% translate "Active learners" %}</th></tr></thead>
+            <tbody>{% for day in days %}<tr><th scope="row" class="fw-normal">{{ day.date|date:"l, j F" }}</th><td class="text-end">{{ day.learners }}</td></tr>{% endfor %}</tbody>
+          </table>
+        </details>
+      </div></div>
+    </section>
+    <section class="col-lg-6" aria-labelledby="content-heading">
+      <div class="card h-100"><div class="card-body">
+        <h2 class="h5" id="content-heading">{% translate "Learning content" %}</h2>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead><tr><th scope="col">{% translate "Kind" %}</th><th scope="col" class="text-end">{% translate "All" %}</th><th scope="col" class="text-end">{% translate "Published" %}</th><th scope="col" class="text-end">{% translate "To review" %}</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="fw-normal"><a href="{% url 'admin:learning_studio_topiccontent_changelist' %}">{% translate "Lessons" %}</a></th><td class="text-end">{{ content.lessons.total }}</td><td class="text-end">{{ content.lessons.published }}</td><td class="text-end">{{ content.lessons.draft }}</td></tr>
+              <tr><th scope="row" class="fw-normal"><a href="{% url 'admin:learning_studio_quizquestion_changelist' %}">{% translate "Quiz questions" %}</a></th><td class="text-end">{{ content.questions.total }}</td><td class="text-end">{{ content.questions.published }}</td><td class="text-end">{{ content.questions.draft }}</td></tr>
+              <tr><th scope="row" class="fw-normal"><a href="{% url 'admin:learning_studio_flashcard_changelist' %}">{% translate "Flashcards" %}</a></th><td class="text-end">{{ content.cards.total }}</td><td class="text-end">{{ content.cards.published }}</td><td class="text-end">{{ content.cards.draft }}</td></tr>
+              <tr><th scope="row" class="fw-normal"><a href="{% url 'admin:learning_studio_practiceexercise_changelist' %}">{% translate "Exercises" %}</a></th><td class="text-end">{{ content.exercises.total }}</td><td class="text-end">{{ content.exercises.published }}</td><td class="text-end">{{ content.exercises.draft }}</td></tr>
+              <tr><th scope="row" class="fw-normal"><a href="{% url 'admin:syllabus_syllabustemplate_changelist' %}">{% translate "Syllabi" %}</a></th><td class="text-end">{{ syllabi.total }}</td><td class="text-end">{{ syllabi.published }}</td><td class="text-end">{{ syllabi.needs_check }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-body-secondary mb-0">{% translate "Every language counts as one item." %} <a href="{% url 'admin:syllabus_syllabusrequest_changelist' %}">{% blocktranslate with number=searches %}Searches without a result: {{ number }}{% endblocktranslate %}</a></p>
+      </div></div>
+    </section>
+  </div>
+  <h2 class="h5">{% translate "Latest open reports" %}</h2>
+  <ul class="list-group">
+    {% for report in reports %}
+      <li class="list-group-item">
+        <a class="text-break" href="{% url 'admin:learning_studio_contentreport_change' report.pk %}">{{ report.title|truncatechars:120 }}</a>
+        <div class="small text-body-secondary">{{ report.get_kind_display }} · {{ report.get_reason_display }} · {{ report.created_at|date:"j F" }}</div>
+      </li>
+    {% empty %}
+      <li class="list-group-item">{% translate "There are no open reports." %}</li>
+    {% endfor %}
+  </ul>
+  {{ chart_data|json_script:"chart-data" }}
+  {% include "dashboard/_chart_scripts.html" %}
+{% endblock %}

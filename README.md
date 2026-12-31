@@ -5,7 +5,7 @@ A personal learning and growth platform, built with Django, Django REST Framewor
 - Requirements: [STUDYMATE_SRS.md](STUDYMATE_SRS.md)
 - Architecture decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-**Status:** Phase 11 of 14 (reminders and notifications).
+**Status:** Phase 12 of 14 (admin dashboard).
 
 ## Run it locally
 
@@ -71,7 +71,7 @@ python manage.py load_starter_lessons             # after load_starter_syllabus
 python manage.py load_starter_lessons --publish   # local development only
 ```
 
-The first course is Python for beginners, in English and Hindi: 10 lessons, 60 quiz questions, 40 flashcards and 50 exercises. Four SQL topics have 16 exercises. AI wrote them, so they load as drafts. In the admin site under **Learning_Studio**, read them, then run **Mark selected items as reviewed** and **Publish selected items**. New content goes into the text files in `learning_studio/library/` and its folders `practice` and `exercises`; each `__init__.py` explains the format.
+The first course is Python for beginners, in English and Hindi: 10 lessons, 60 quiz questions, 40 flashcards and 50 exercises. Four SQL topics have 16 exercises. AI wrote them, so they load as drafts. In the menu under **Admin**, **Review content**, read a topic and publish it. New content goes into the text files in `learning_studio/library/` and its folders `practice` and `exercises`; each `__init__.py` explains the format.
 
 ## Test
 
@@ -171,6 +171,7 @@ All paths start with `/api/v1/timetable/` and need a login. Dates and times you 
 | POST | `/api/v1/learn/notes/<id>/revision/` | `days`: 0, 1, 7 or 30 |
 | POST | `/api/v1/learn/reports/` | `kind`, `object_id`, `reason`, `message` |
 | GET | `/api/v1/progress/` | |
+| GET | `/api/v1/manage/` (administrators only) | |
 | GET | `/api/v1/notifications/` | |
 | POST | `/api/v1/notifications/read/` | `id`, or nothing for all |
 | GET, PATCH | `/api/v1/notifications/preferences/` | A list of `kind`, `in_app`, `email` |
@@ -208,7 +209,9 @@ All times are in the learner's timezone. Everyone chooses in the notification se
 
 ## Managing content
 
-Administrators work in the admin site:
+Administrators see **Admin** in the menu. The admin dashboard at `/manage/` shows totals and the open reports. Under **Review content**, open a topic, read everything in it, and publish it in one step.
+
+Single items are changed in the admin site:
 
 - **Syllabus:** categories, subjects, topics and syllabus templates.
 - **Learning_Studio:** topic contents (lessons), quiz questions, flashcards and practice exercises. Review an item before you publish it.

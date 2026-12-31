@@ -39,6 +39,8 @@
 - The `Reminder` table from the SRS is not needed, because reminders follow from the timetable, the goals and the profile.
 - Notifications store values, not text, so they appear in the language chosen now.
 - One email holds all reminders of a run. Its link turns the emails off without a login.
+- The admin dashboard shows only totals. It never shows what one learner did.
+- Publishing a topic needs the version of the content that was read. If something changed in the meantime, nothing is published.
 - AI-written syllabi are postponed. The Gemini API terms exclude services that people under 18 are likely to use.
 - `SyllabusRequest` counts searches without a result. It stores no user.
 - Profile pictures are private and served only by a view to their owner. Nginx must not serve the `media` folder publicly.
@@ -51,4 +53,4 @@
 - Every private view and endpoint has a test with two users.
 - Datetimes are stored in UTC and shown in the user's timezone.
 - MySQL has no conditional unique constraints, so duplicates are prevented with plain unique keys.
-- Apps depend on each other in one direction: accounts, syllabus, goals, then planner and learning_studio, then progress.
+- Apps depend on each other in one direction: accounts, syllabus, goals, progress, gamification, planner, learning_studio, notifications, dashboard. Each one imports only from those before it.

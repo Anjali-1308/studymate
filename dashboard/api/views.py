@@ -1,8 +1,10 @@
 from dataclasses import asdict
 
+from rest_framework.permissions import IsAdminUser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from dashboard import management
 from dashboard.progress import overview
 
 
@@ -40,4 +42,15 @@ class ProgressView(APIView):
                     for badge in data["badges"]
                 ],
             }
+        )
+
+
+class ManagementView(APIView):
+    """Totals for administrators."""
+
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        return Response(
+            {**management.overview(), "active_by_day": management.active_learners_by_day()}
         )

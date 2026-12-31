@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Profile" %} | StudyMate{% endblock %}
+{% block content %}
+  <h1 class="h3 mb-3">{% translate "Your profile" %}</h1>
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <section class="card" aria-labelledby="picture-heading">
+        <div class="card-body">
+          <h2 class="h5" id="picture-heading">{% translate "Picture" %}</h2>
+          {% if profile.picture %}
+            <img class="profile-picture rounded-circle d-block mb-3" src="{% url 'accounts:picture' %}" alt="{% translate 'Your picture' %}">
+          {% endif %}
+          <form method="post" action="{% url 'accounts:picture' %}" enctype="multipart/form-data">
+            {% include "partials/form_fields.html" with form=picture_form %}
+            <button class="btn btn-outline-primary" type="submit">{% translate "Upload" %}</button>
+          </form>
+          {% if profile.picture %}
+            <form class="mt-2" method="post" action="{% url 'accounts:picture_delete' %}">
+              {% csrf_token %}
+              <button class="btn btn-outline-danger" type="submit">{% translate "Remove picture" %}</button>
+            </form>
+          {% endif %}
+        </div>
+      </section>
+    </div>
+    <div class="col-lg-8">
+      <form method="post" novalidate>
+        <section class="card mb-4" aria-labelledby="details-heading">
+          <div class="card-body">
+            <h2 class="h5" id="details-heading">{% translate "About you" %}</h2>
+            <p class="text-body-secondary">{{ user.email }}</p>
+            {% include "partials/form_fields.html" %}
+          </div>
+        </section>
+        <section class="card mb-4" aria-labelledby="days-heading">
+          <div class="card-body">
+            <h2 class="h5" id="days-heading">{% translate "Study days" %}</h2>
+            <p class="text-body-secondary">{% translate "Choose the days you study and when you start." %}</p>
+            {% for error in days_form.non_field_errors %}
+              <div class="alert alert-danger" role="alert">{{ error }}</div>
+            {% endfor %}
+            {% for active, start in days_form.rows %}
+              <div class="row align-items-center mb-2">
+                <div class="col-6 col-sm-4">
+                  <div class="form-check">
+                    {{ active }}
+                    <label class="form-check-label" for="{{ active.id_for_label }}">{{ active.label }}</label>
+                  </div>
+                </div>
+                <div class="col-6 col-sm-4">
+                  <label class="visually-hidden" for="{{ start.id_for_label }}">{{ start.label }}</label>
+                  {{ start }}
+                  {% for error in start.errors %}
+                    <div class="invalid-feedback d-block">{{ error }}</div>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+        <button class="btn btn-primary" type="submit">{% translate "Save profile" %}</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

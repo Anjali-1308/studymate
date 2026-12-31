@@ -1,0 +1,13 @@
+{% extends "base_card.html" %}
+{% load i18n %}
+{% block title %}{% translate "Delete goal" %} | StudyMate{% endblock %}
+{% block card %}
+  <h1 class="h4">{% translate "Delete this goal?" %}</h1>
+  <p class="text-break fw-semibold">{{ goal.title }}</p>
+  <p>{% translate "This cannot be undone. To stop for a while, pause the goal instead." %}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">{% translate "Delete goal" %}</button>
+    <a class="btn btn-link" href="{% url 'goals:detail' goal.pk %}">{% translate "Cancel" %}</a>
+  </form>
+{% endblock %}

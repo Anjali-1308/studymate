@@ -1,5 +1,13 @@
+import datetime
+import uuid
+from functools import lru_cache
+from zoneinfo import available_timezones
+
+from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.contrib.auth.models import UserManager as DjangoUserManager
+from django.core.exceptions import ValidationError
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -60,3 +68,90 @@ class User(AbstractUser):
     @property
     def is_email_verified(self):
         return self.email_verified_at is not None
+
+
+@lru_cache(maxsize=1)
+def known_timezones():
+    return frozenset(available_timezones())
+
+
+def validate_timezone(value):
+    if value not in known_timezones():
+        raise ValidationError(_("Choose a timezone from the list."), code="invalid_timezone")
+
+
+def picture_path(instance, filename):
+    """A random name: the uploaded file name may be private or unsafe."""
+    return f"profile_pictures/{uuid.uuid4().hex}.jpg"
+
+
+class Level(models.TextChoices):
+    BEGINNER = "beginner", _("Beginner")
+    INTERMEDIATE = "intermediate", _("Intermediate")
+    ADVANCED = "advanced", _("Advanced")
+
+
+class Language(models.TextChoices):
+    ENGLISH = "en", "English"
+    HINDI = "hi", "हिन्दी"
+
+
+class Weekday(models.IntegerChoices):
+    """Numbered like datetime.date.weekday()."""
+
+    MONDAY = 0, _("Monday")
+    TUESDAY = 1, _("Tuesday")
+    WEDNESDAY = 2, _("Wednesday")
+    THURSDAY = 3, _("Thursday")
+    FRIDAY = 4, _("Friday")
+    SATURDAY = 5, _("Saturday")
+    SUNDAY = 6, _("Sunday")
+
+
+class UserProfile(models.Model):
+    """Preferences. Use services.get_profile() to read it: older users may have none yet."""
+
+    MIN_DAILY_MINUTES = 15
+    MAX_DAILY_MINUTES = 720
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profile"
+    )
+    picture = models.ImageField(upload_to=picture_path, blank=True)
+    language = models.CharField(max_length=8, choices=Language.choices, default=Language.ENGLISH)
+    timezone = models.CharField(
+        max_length=64, default="Asia/Kolkata", validators=[validate_timezone]
+    )
+    level = models.CharField(max_length=20, choices=Level.choices, default=Level.BEGINNER)
+    daily_minutes = models.PositiveSmallIntegerField(
+        default=60,
+        validators=[MinValueValidator(MIN_DAILY_MINUTES), MaxValueValidator(MAX_DAILY_MINUTES)],
+    )
+    reminder_time = models.TimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Profile of user {self.user_id}"
+
+
+class StudyAvailability(models.Model):
+    """When a study day starts. Each user has one row per weekday."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="availability"
+    )
+    weekday = models.PositiveSmallIntegerField(choices=Weekday.choices)
+    start_time = models.TimeField(default=datetime.time(18, 0))
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["weekday"]
+        constraints = [
+            models.UniqueConstraint(fields=["user", "weekday"], name="one_slot_per_weekday")
+        ]
+
+    def __str__(self):
+        return f"User {self.user_id}, weekday {self.weekday}"

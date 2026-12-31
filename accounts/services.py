@@ -16,10 +16,12 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
-from django.utils.translation import gettext as _
+from django.utils.translation import get_language, override
+from django.utils.translation import gettext_lazy as _
 
 from .exceptions import EmailNotVerified, InvalidCredentials, InvalidLink, TooManyAttempts
 from .models import User, normalize_email
+from .profile_services import create_profile, get_profile
 from .throttling import (
     EMAIL_PER_ADDRESS,
     EMAIL_PER_IP,
@@ -48,6 +50,7 @@ def register_user(*, email, password, first_name, last_name="", ip=""):
                 user = User.objects.create_user(
                     email=email, password=password, first_name=first_name, last_name=last_name
                 )
+                create_profile(user, language=get_language())
         except IntegrityError:
             # The same address was registered a moment ago by another request.
             user = User.objects.get(email=email)
@@ -199,7 +202,10 @@ def _send_verification_email(user):
 
 
 def _send_email(user, *, subject, template, context):
-    body = render_to_string(f"accounts/emails/{template}.txt", {"user": user, **context})
+    # Written in the account owner's language, whoever triggered the email.
+    with override(get_profile(user).language):
+        subject = str(subject)
+        body = render_to_string(f"accounts/emails/{template}.txt", {"user": user, **context})
     try:
         send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [user.email])
     except Exception:

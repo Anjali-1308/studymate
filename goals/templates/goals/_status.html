@@ -1,0 +1,1 @@
+<span class="badge {% if goal.status == 'active' %}text-bg-primary{% elif goal.status == 'completed' %}text-bg-success{% else %}text-bg-secondary{% endif %}">{{ goal.get_status_display }}</span>

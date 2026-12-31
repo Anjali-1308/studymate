@@ -8,7 +8,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from accounts import services
+from accounts import profile_services, services
 from accounts.exceptions import AccountError
 from accounts.throttling import client_ip
 
@@ -17,6 +17,7 @@ from .serializers import (
     LinkSerializer,
     LoginSerializer,
     PasswordResetConfirmSerializer,
+    ProfileSerializer,
     RegisterSerializer,
     UserSerializer,
     check_password,
@@ -116,3 +117,34 @@ class LogoutView(APIView):
 class MeView(APIView):
     def get(self, request):
         return Response(UserSerializer(request.user).data)
+
+
+class ProfileView(APIView):
+    def get(self, request):
+        user = request.user
+        profile = profile_services.get_profile(user)
+        data = {
+            "first_name": user.first_name,
+            "last_name": user.last_name,
+            "language": profile.language,
+            "timezone": profile.timezone,
+            "level": profile.level,
+            "daily_minutes": profile.daily_minutes,
+            "reminder_time": profile.reminder_time,
+            "study_days": profile_services.get_availability(user),
+        }
+        return Response(ProfileSerializer(data).data)
+
+    def patch(self, request):
+        serializer = ProfileSerializer(data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        data = dict(serializer.validated_data)
+        study_days = {
+            day["weekday"]: (day["is_active"], day["start_time"])
+            for day in data.pop("study_days", [])
+        }
+        try:
+            profile_services.update_profile(request.user, data=data, study_days=study_days)
+        except AccountError as error:
+            return Response({"code": error.code, "detail": str(error)}, status=error.status_code)
+        return self.get(request)

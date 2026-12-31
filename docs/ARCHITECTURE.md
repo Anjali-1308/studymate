@@ -8,6 +8,10 @@
 - The email must be verified before the first login.
 - Django 5.2 LTS and MySQL 8.4.
 - One administrator role, stored as `User.is_staff`.
+- English and Hindi from the start. The user chooses, and the choice is saved in the profile.
+- Each weekday has its own study start time, 18:00 by default.
+- `LearningGoal.subject` is free text, so any subject is possible. Phase 3 adds an optional link to the shared `Subject` table.
+- Profile pictures are private and served only by a view to their owner. Nginx must not serve the `media` folder publicly.
 
 ## Rules for every app
 

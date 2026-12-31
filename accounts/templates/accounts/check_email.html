@@ -4,5 +4,6 @@
 {% block card %}
   <h1 class="h4">{% translate "Check your email" %}</h1>
   <p>{% translate "If the address can be used, we have sent a message with the next step. The link works for 24 hours." %}</p>
-  <p class="mb-0">{% translate "Nothing there? Check the spam folder, or" %} <a href="{% url 'accounts:resend_verification' %}">{% translate "send it again" %}</a>.</p>
+  {% url 'accounts:resend_verification' as resend_url %}
+  <p class="mb-0">{% blocktranslate %}Nothing there? Check the spam folder, or <a href="{{ resend_url }}">send it again</a>.{% endblocktranslate %}</p>
 {% endblock %}

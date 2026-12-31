@@ -5,7 +5,7 @@ A personal learning and growth platform, built with Django, Django REST Framewor
 - Requirements: [STUDYMATE_SRS.md](STUDYMATE_SRS.md)
 - Architecture decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-**Status:** Phase 1 of 14 (project setup and authentication).
+**Status:** Phase 2 of 14 (profile and learning goals).
 
 ## Run it locally
 
@@ -63,6 +63,12 @@ python manage.py makemigrations --check --dry-run
 
 GitHub Actions runs the same checks on every pull request and on every push to `main`.
 
+## Languages
+
+The site is in English and Hindi. Visitors get their browser's language and can switch in the menu; a logged-in user's choice is saved in the profile.
+
+After adding a text, add its Hindi version to `locale/hi/LC_MESSAGES/django.po` and run `python manage.py compilemessages` (this needs the GNU gettext tools). A test fails if a translation is missing.
+
 ## Settings
 
 | Module | Used for |
@@ -86,10 +92,25 @@ All paths start with `/api/v1/auth/`. Login uses the session cookie. Every POST 
 | POST | `login/` | `email`, `password` |
 | POST | `logout/` | |
 | GET | `me/` | |
+| GET, PATCH | `profile/` | Any of `first_name`, `last_name`, `language`, `timezone`, `level`, `daily_minutes`, `reminder_time`, `study_days` |
 | POST | `password-reset/` | `email` |
 | POST | `password-reset/confirm/` | `uid`, `token`, `new_password` |
 
+## Goals API
+
+All paths start with `/api/v1/goals/` and need a login.
+
+| Method | Path | Body |
+| --- | --- | --- |
+| GET | `?status=active` (filter optional) | |
+| POST | | `title`, `subject`, `start_date`, `target_date`; optional `description`, `level`, `daily_minutes`, `planning_mode` |
+| GET, PATCH, DELETE | `<id>/` | For PATCH, any of the fields above |
+| POST | `<id>/status/` | `action`: `pause`, `resume`, `complete` or `reopen` |
+
 ## Known limitations
+
+- Goal progress is not shown yet, because topics arrive in Phase 3.
+- Some messages that come from Django REST Framework or the admin site may stay in English.
 
 - Emails are sent during the request until background tasks arrive in Phase 11, so a slow mail server slows the page.
 - For the same reason, response time could hint whether an address has an account, although the answer is the same.

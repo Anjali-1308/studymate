@@ -20,6 +20,8 @@
           <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
             {% if user.is_authenticated %}
               <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:home' %}">{% translate "Dashboard" %}</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'goals:list' %}">{% translate "Goals" %}</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'accounts:profile' %}">{% translate "Profile" %}</a></li>
               {% if user.is_staff %}
                 <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">{% translate "Admin" %}</a></li>
               {% endif %}
@@ -33,6 +35,17 @@
               <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">{% translate "Log in" %}</a></li>
               <li class="nav-item"><a class="btn btn-primary btn-sm" href="{% url 'accounts:register' %}">{% translate "Create account" %}</a></li>
             {% endif %}
+            <li class="nav-item">
+              <form method="post" action="{% url 'accounts:set_language' %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                {% if LANGUAGE_CODE == "hi" %}
+                  <button class="btn btn-link btn-sm px-0 px-md-2" type="submit" name="language" value="en" lang="en">English</button>
+                {% else %}
+                  <button class="btn btn-link btn-sm px-0 px-md-2" type="submit" name="language" value="hi" lang="hi">हिन्दी</button>
+                {% endif %}
+              </form>
+            </li>
           </ul>
         </div>
       </div>

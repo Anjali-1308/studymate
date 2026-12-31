@@ -1,6 +1,6 @@
-{% load i18n %}{% autoescape off %}{% blocktranslate with name=user.first_name %}Hello {{ name }},
+{% load i18n %}{% autoescape off %}{% blocktranslate with name=user.first_name %}Hello, {{ name }}{% endblocktranslate %}
 
-Verify your email to start using StudyMate:{% endblocktranslate %}
+{% translate "Verify your email to start using StudyMate:" %}
 
 {{ verify_url }}
 

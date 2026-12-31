@@ -29,6 +29,16 @@ class TooManyAttempts(AccountError):
     status_code = 429
 
 
+class NoStudyDay(AccountError):
+    code = "no_study_day"
+    message = _("Choose at least one study day.")
+
+
+class InvalidPicture(AccountError):
+    code = "invalid_picture"
+    message = _("Upload a JPEG, PNG or WebP picture of up to 2 MB.")
+
+
 class InvalidLink(AccountError):
     code = "invalid_link"
     message = _("This link is invalid or has expired. Please request a new one.")

@@ -1,0 +1,6 @@
+{% load i18n %}
+{% if daily_load.is_exceeded %}
+  <div class="alert alert-warning" role="status">
+    {% blocktranslate with planned=daily_load.planned limit=daily_load.limit %}Your active goals need {{ planned }} minutes a day, but your limit is {{ limit }}. Pause a goal, or change the time in your profile.{% endblocktranslate %}
+  </div>
+{% endif %}

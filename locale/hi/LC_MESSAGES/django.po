@@ -1,0 +1,710 @@
+# Hindi translations for StudyMate.
+# Copyright (C) 2026 StudyMate
+# This file is distributed under the same license as the StudyMate project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: StudyMate 1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-31 00:00+0000\n"
+"PO-Revision-Date: 2026-12-31 00:00+0000\n"
+"Last-Translator: StudyMate\n"
+"Language: hi\n"
+"Language-Team: Hindi\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: accounts/admin.py
+msgid "StudyMate administration"
+msgstr "StudyMate प्रशासन"
+
+#: accounts/admin.py
+msgid "StudyMate admin"
+msgstr "StudyMate एडमिन"
+
+#: accounts/admin.py
+msgid "Personal info"
+msgstr "व्यक्तिगत जानकारी"
+
+#: accounts/admin.py
+msgid "Permissions"
+msgstr "अनुमतियाँ"
+
+#: accounts/admin.py
+msgid "Important dates"
+msgstr "ज़रूरी तारीखें"
+
+#: accounts/api/serializers.py
+msgid "This field is required."
+msgstr "यह जानकारी ज़रूरी है।"
+
+#: accounts/api/views.py
+msgid "Check your email to continue."
+msgstr "आगे बढ़ने के लिए अपना ईमेल देखें।"
+
+#: accounts/api/views.py accounts/views.py
+msgid "Your email is verified. You can log in now."
+msgstr "आपका ईमेल सत्यापित हो गया है। अब आप लॉग इन कर सकते हैं।"
+
+#: accounts/api/views.py
+msgid "If an account exists, a reset link is on its way."
+msgstr "अगर खाता मौजूद है, तो रीसेट लिंक भेज दिया गया है।"
+
+#: accounts/api/views.py accounts/views.py
+msgid "Your password is changed. You can log in now."
+msgstr "आपका पासवर्ड बदल गया है। अब आप लॉग इन कर सकते हैं।"
+
+#: accounts/exceptions.py goals/exceptions.py
+msgid "Something went wrong. Please try again."
+msgstr "कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।"
+
+#: accounts/exceptions.py
+msgid "The email or password is incorrect."
+msgstr "ईमेल या पासवर्ड गलत है।"
+
+#: accounts/exceptions.py
+msgid "Verify your email address before logging in."
+msgstr "लॉग इन करने से पहले अपना ईमेल सत्यापित करें।"
+
+#: accounts/exceptions.py
+msgid "Too many attempts. Please wait and try again later."
+msgstr "बहुत ज़्यादा कोशिशें हो गई हैं। कृपया कुछ देर बाद फिर कोशिश करें।"
+
+#: accounts/exceptions.py
+msgid "Choose at least one study day."
+msgstr "पढ़ाई का कम से कम एक दिन चुनें।"
+
+#: accounts/exceptions.py
+msgid "Upload a JPEG, PNG or WebP picture of up to 2 MB."
+msgstr "2 MB तक की JPEG, PNG या WebP फ़ोटो अपलोड करें।"
+
+#: accounts/exceptions.py
+msgid "This link is invalid or has expired. Please request a new one."
+msgstr "यह लिंक गलत है या इसकी समय सीमा खत्म हो गई है। कृपया नया लिंक मँगाएँ।"
+
+#: accounts/forms.py
+msgid "First name"
+msgstr "पहला नाम"
+
+#: accounts/forms.py
+msgid "Last name (optional)"
+msgstr "उपनाम (वैकल्पिक)"
+
+#: accounts/forms.py
+msgid "Email"
+msgstr "ईमेल"
+
+#: accounts/forms.py
+msgid "Password"
+msgstr "पासवर्ड"
+
+#: accounts/forms.py
+msgid "Confirm password"
+msgstr "पासवर्ड दोबारा लिखें"
+
+#: accounts/forms.py
+msgid "Language"
+msgstr "भाषा"
+
+#: accounts/forms.py
+msgid "Timezone"
+msgstr "समय क्षेत्र"
+
+#: accounts/forms.py
+msgid "Learning level"
+msgstr "सीखने का स्तर"
+
+#: accounts/forms.py goals/forms.py goals/templates/goals/detail.html
+msgid "Study time per day (minutes)"
+msgstr "रोज़ पढ़ाई का समय (मिनट)"
+
+#: accounts/forms.py
+msgid "The most you want to study in a day, for all goals together."
+msgstr "सभी लक्ष्यों को मिलाकर आप एक दिन में ज़्यादा से ज़्यादा कितनी पढ़ाई करना चाहते हैं।"
+
+#: accounts/forms.py
+msgid "Reminder time (optional)"
+msgstr "याद दिलाने का समय (वैकल्पिक)"
+
+#: accounts/forms.py
+msgid "Choose a picture"
+msgstr "फ़ोटो चुनें"
+
+#: accounts/forms.py
+msgid "JPEG, PNG or WebP, up to 2 MB. Only you can see it."
+msgstr "JPEG, PNG या WebP, 2 MB तक। इसे सिर्फ़ आप देख सकते हैं।"
+
+#: accounts/forms.py
+msgid "The two passwords do not match."
+msgstr "दोनों पासवर्ड एक जैसे नहीं हैं।"
+
+#: accounts/forms.py
+msgid "This account cannot open the admin site."
+msgstr "यह खाता एडमिन साइट नहीं खोल सकता।"
+
+#: accounts/forms.py
+#, python-format
+msgid "Start time on %(day)s"
+msgstr "%(day)s को शुरू करने का समय"
+
+#: accounts/models.py
+msgid "email address"
+msgstr "ईमेल पता"
+
+#: accounts/models.py
+msgid "email verified at"
+msgstr "ईमेल सत्यापन का समय"
+
+#: accounts/models.py
+msgid "updated at"
+msgstr "अपडेट का समय"
+
+#: accounts/models.py
+msgid "Beginner"
+msgstr "शुरुआती"
+
+#: accounts/models.py
+msgid "Intermediate"
+msgstr "मध्यम"
+
+#: accounts/models.py
+msgid "Advanced"
+msgstr "उन्नत"
+
+#: accounts/models.py
+msgid "Monday"
+msgstr "सोमवार"
+
+#: accounts/models.py
+msgid "Tuesday"
+msgstr "मंगलवार"
+
+#: accounts/models.py
+msgid "Wednesday"
+msgstr "बुधवार"
+
+#: accounts/models.py
+msgid "Thursday"
+msgstr "गुरुवार"
+
+#: accounts/models.py
+msgid "Friday"
+msgstr "शुक्रवार"
+
+#: accounts/models.py
+msgid "Saturday"
+msgstr "शनिवार"
+
+#: accounts/models.py
+msgid "Sunday"
+msgstr "रविवार"
+
+#: accounts/models.py
+msgid "Choose a timezone from the list."
+msgstr "सूची में से समय क्षेत्र चुनें।"
+
+#: accounts/services.py
+msgid "Reset your StudyMate password"
+msgstr "अपना StudyMate पासवर्ड रीसेट करें"
+
+#: accounts/services.py
+msgid "Verify your email for StudyMate"
+msgstr "StudyMate के लिए अपना ईमेल सत्यापित करें"
+
+#: accounts/services.py
+msgid "You already have a StudyMate account"
+msgstr "आपका StudyMate खाता पहले से है"
+
+#: accounts/templates/accounts/check_email.html accounts/templates/accounts/password_reset_sent.html
+msgid "Check your email"
+msgstr "अपना ईमेल देखें"
+
+#: accounts/templates/accounts/check_email.html
+msgid ""
+"If the address can be used, we have sent a message with the next step. The link works for 24 "
+"hours."
+msgstr "अगर यह ईमेल इस्तेमाल हो सकता है, तो हमने अगले कदम का संदेश भेज दिया है। लिंक 24 घंटे तक काम करेगा।"
+
+#: accounts/templates/accounts/check_email.html
+#, python-format
+msgid "Nothing there? Check the spam folder, or <a href=\"%(resend_url)s\">send it again</a>."
+msgstr "ईमेल नहीं मिला? स्पैम फ़ोल्डर देखें, या <a href=\"%(resend_url)s\">इसे फिर से भेजें</a>।"
+
+#: accounts/templates/accounts/emails/account_exists.txt
+msgid "Someone tried to create a StudyMate account with this email, but you already have one."
+msgstr "किसी ने इस ईमेल से StudyMate खाता बनाने की कोशिश की, लेकिन आपका खाता पहले से है।"
+
+#: accounts/templates/accounts/emails/account_exists.txt
+msgid "Log in:"
+msgstr "लॉग इन करें:"
+
+#: accounts/templates/accounts/emails/account_exists.txt accounts/templates/accounts/login.html
+msgid "Forgot your password?"
+msgstr "पासवर्ड भूल गए?"
+
+#: accounts/templates/accounts/emails/account_exists.txt
+msgid "If this was not you, you can ignore this email. Nothing has changed."
+msgstr "अगर यह आपने नहीं किया, तो इस ईमेल को अनदेखा कर सकते हैं। कुछ भी नहीं बदला है।"
+
+#: accounts/templates/accounts/emails/password_reset.txt
+msgid "Choose a new StudyMate password here:"
+msgstr "यहाँ अपना नया StudyMate पासवर्ड चुनें:"
+
+#: accounts/templates/accounts/emails/password_reset.txt
+msgid "The link works once, for 24 hours. If you did not ask for it, you can ignore this email."
+msgstr ""
+"यह लिंक 24 घंटे तक, सिर्फ़ एक बार काम करेगा। अगर आपने इसे नहीं मँगाया, तो इस ईमेल को अनदेखा कर "
+"सकते हैं।"
+
+#: accounts/templates/accounts/emails/verify_email.txt
+msgid "Verify your email to start using StudyMate:"
+msgstr "StudyMate इस्तेमाल करने के लिए अपना ईमेल सत्यापित करें:"
+
+#: accounts/templates/accounts/emails/verify_email.txt
+msgid ""
+"The link works for 24 hours. If you did not create this account, do not open the link; you can "
+"ignore this email."
+msgstr ""
+"यह लिंक 24 घंटे तक काम करेगा। अगर यह खाता आपने नहीं बनाया, तो लिंक न खोलें; इस ईमेल को अनदेखा कर "
+"सकते हैं।"
+
+#: accounts/templates/accounts/emails/verify_email.txt dashboard/templates/dashboard/home.html
+#, python-format
+msgid "Hello, %(name)s"
+msgstr "नमस्ते, %(name)s"
+
+#: accounts/templates/accounts/login.html accounts/templates/accounts/register.html
+#: dashboard/templates/dashboard/landing.html templates/base.html
+msgid "Log in"
+msgstr "लॉग इन करें"
+
+#: accounts/templates/accounts/login.html accounts/templates/accounts/resend_verification.html
+msgid "Send the verification email again"
+msgstr "सत्यापन ईमेल फिर से भेजें"
+
+#: accounts/templates/accounts/login.html
+msgid "Create an account"
+msgstr "खाता बनाएँ"
+
+#: accounts/templates/accounts/password_reset.html
+msgid "Reset password"
+msgstr "पासवर्ड रीसेट करें"
+
+#: accounts/templates/accounts/password_reset.html
+msgid "Reset your password"
+msgstr "अपना पासवर्ड रीसेट करें"
+
+#: accounts/templates/accounts/password_reset.html
+msgid "Enter your email and we will send you a link."
+msgstr "अपना ईमेल लिखें, हम आपको एक लिंक भेजेंगे।"
+
+#: accounts/templates/accounts/password_reset.html
+msgid "Send link"
+msgstr "लिंक भेजें"
+
+#: accounts/templates/accounts/password_reset_confirm.html
+msgid "Choose a new password"
+msgstr "नया पासवर्ड चुनें"
+
+#: accounts/templates/accounts/password_reset_confirm.html
+msgid "Change password"
+msgstr "पासवर्ड बदलें"
+
+#: accounts/templates/accounts/password_reset_confirm.html
+msgid "This link does not work"
+msgstr "यह लिंक काम नहीं करता"
+
+#: accounts/templates/accounts/password_reset_confirm.html
+msgid "It has expired or was already used."
+msgstr "इसकी समय सीमा खत्म हो गई है या यह पहले ही इस्तेमाल हो चुका है।"
+
+#: accounts/templates/accounts/password_reset_confirm.html
+msgid "Request a new link"
+msgstr "नया लिंक मँगाएँ"
+
+#: accounts/templates/accounts/password_reset_sent.html
+msgid "If an account exists for that address, a reset link is on its way. It works for 24 hours."
+msgstr "अगर उस ईमेल का खाता मौजूद है, तो रीसेट लिंक भेज दिया गया है। यह 24 घंटे तक काम करेगा।"
+
+#: accounts/templates/accounts/profile.html templates/base.html
+msgid "Profile"
+msgstr "प्रोफ़ाइल"
+
+#: accounts/templates/accounts/profile.html
+msgid "Your profile"
+msgstr "आपकी प्रोफ़ाइल"
+
+#: accounts/templates/accounts/profile.html
+msgid "Picture"
+msgstr "फ़ोटो"
+
+#: accounts/templates/accounts/profile.html
+msgid "Your picture"
+msgstr "आपकी फ़ोटो"
+
+#: accounts/templates/accounts/profile.html
+msgid "Upload"
+msgstr "अपलोड करें"
+
+#: accounts/templates/accounts/profile.html
+msgid "Remove picture"
+msgstr "फ़ोटो हटाएँ"
+
+#: accounts/templates/accounts/profile.html
+msgid "About you"
+msgstr "आपके बारे में"
+
+#: accounts/templates/accounts/profile.html
+msgid "Study days"
+msgstr "पढ़ाई के दिन"
+
+#: accounts/templates/accounts/profile.html
+msgid "Choose the days you study and when you start."
+msgstr "चुनें कि आप किन दिनों में पढ़ते हैं और कब शुरू करते हैं।"
+
+#: accounts/templates/accounts/profile.html
+msgid "Save profile"
+msgstr "प्रोफ़ाइल सेव करें"
+
+#: accounts/templates/accounts/register.html dashboard/templates/dashboard/landing.html
+#: templates/base.html
+msgid "Create account"
+msgstr "खाता बनाएँ"
+
+#: accounts/templates/accounts/register.html
+msgid "Create your account"
+msgstr "अपना खाता बनाएँ"
+
+#: accounts/templates/accounts/register.html
+msgid "Already have an account?"
+msgstr "पहले से खाता है?"
+
+#: accounts/templates/accounts/resend_verification.html accounts/templates/accounts/verify_email.html
+msgid "Verify your email"
+msgstr "अपना ईमेल सत्यापित करें"
+
+#: accounts/templates/accounts/resend_verification.html
+msgid "Send email"
+msgstr "ईमेल भेजें"
+
+#: accounts/templates/accounts/verify_email.html
+msgid "Continue only if you created this StudyMate account yourself."
+msgstr "तभी आगे बढ़ें जब यह StudyMate खाता आपने खुद बनाया हो।"
+
+#: accounts/templates/accounts/verify_email.html
+msgid "Verify my email"
+msgstr "मेरा ईमेल सत्यापित करें"
+
+#: accounts/views.py
+msgid "Your picture is removed."
+msgstr "आपकी फ़ोटो हटा दी गई है।"
+
+#: accounts/views.py
+msgid "Your picture is saved."
+msgstr "आपकी फ़ोटो सेव हो गई है।"
+
+#: accounts/views.py
+msgid "Your profile is saved."
+msgstr "आपकी प्रोफ़ाइल सेव हो गई है।"
+
+#: dashboard/templates/dashboard/home.html templates/base.html
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+#: dashboard/templates/dashboard/home.html goals/templates/goals/form.html
+#: goals/templates/goals/list.html
+msgid "New goal"
+msgstr "नया लक्ष्य"
+
+#: dashboard/templates/dashboard/home.html
+msgid "You have no active goals. Create one to start learning."
+msgstr "आपका कोई सक्रिय लक्ष्य नहीं है। सीखना शुरू करने के लिए एक लक्ष्य बनाएँ।"
+
+#: dashboard/templates/dashboard/landing.html
+msgid "StudyMate: your personal learning and growth platform"
+msgstr "StudyMate: सीखने और आगे बढ़ने का आपका अपना प्लेटफ़ॉर्म"
+
+#: dashboard/templates/dashboard/landing.html
+msgid "Plan your learning and keep going"
+msgstr "अपनी पढ़ाई की योजना बनाएँ और आगे बढ़ते रहें"
+
+#: dashboard/templates/dashboard/landing.html
+msgid "StudyMate is your personal learning and growth platform."
+msgstr "StudyMate सीखने और आगे बढ़ने का आपका अपना प्लेटफ़ॉर्म है।"
+
+#: goals/exceptions.py
+msgid "You already have an unfinished goal with this title."
+msgstr "इस नाम का एक अधूरा लक्ष्य पहले से है।"
+
+#: goals/exceptions.py
+msgid "This change is not possible for the goal's current status."
+msgstr "लक्ष्य की मौजूदा स्थिति में यह बदलाव नहीं हो सकता।"
+
+#: goals/forms.py
+msgid "Goal"
+msgstr "लक्ष्य"
+
+#: goals/forms.py
+msgid "Details (optional)"
+msgstr "विवरण (वैकल्पिक)"
+
+#: goals/forms.py goals/templates/goals/detail.html
+msgid "Subject"
+msgstr "विषय"
+
+#: goals/forms.py goals/templates/goals/detail.html
+msgid "Level"
+msgstr "स्तर"
+
+#: goals/forms.py goals/templates/goals/detail.html
+msgid "Start date"
+msgstr "शुरू करने की तारीख"
+
+#: goals/forms.py goals/templates/goals/detail.html
+msgid "Target date"
+msgstr "पूरा करने की तारीख"
+
+#: goals/forms.py goals/templates/goals/detail.html
+msgid "Topics"
+msgstr "टॉपिक"
+
+#: goals/forms.py
+msgid "For example: Learn Python in 60 days"
+msgstr "जैसे: 60 दिनों में Python सीखना"
+
+#: goals/forms.py
+msgid "For example: Python, Java or English"
+msgstr "जैसे: Python, Java या अंग्रेज़ी"
+
+#: goals/models.py
+msgid "I add my own topics"
+msgstr "मैं अपने टॉपिक खुद जोड़ूँगा/जोड़ूँगी"
+
+#: goals/models.py
+msgid "Suggest topics for me"
+msgstr "मुझे टॉपिक सुझाएँ"
+
+#: goals/models.py
+msgid "Active"
+msgstr "सक्रिय"
+
+#: goals/models.py
+msgid "Paused"
+msgstr "रुका हुआ"
+
+#: goals/models.py
+msgid "Completed"
+msgstr "पूरा हुआ"
+
+#: goals/services.py
+msgid "The target date cannot be before the start date."
+msgstr "पूरा करने की तारीख, शुरू करने की तारीख से पहले नहीं हो सकती।"
+
+#: goals/services.py
+msgid "The target date cannot be in the past."
+msgstr "पूरा करने की तारीख बीती हुई नहीं हो सकती।"
+
+#: goals/templates/goals/_card.html
+#, python-format
+msgid "%(minutes)s minutes a day, until %(date)s"
+msgstr "रोज़ %(minutes)s मिनट, %(date)s तक"
+
+#: goals/templates/goals/_load_warning.html
+#, python-format
+msgid ""
+"Your active goals need %(planned)s minutes a day, but your limit is %(limit)s. Pause a goal, or "
+"change the time in your profile."
+msgstr ""
+"आपके सक्रिय लक्ष्यों को रोज़ %(planned)s मिनट चाहिए, लेकिन आपकी सीमा %(limit)s मिनट है। कोई "
+"लक्ष्य रोकें, या अपनी प्रोफ़ाइल में समय बदलें।"
+
+#: goals/templates/goals/confirm_delete.html
+msgid "Delete goal"
+msgstr "लक्ष्य हटाएँ"
+
+#: goals/templates/goals/confirm_delete.html
+msgid "Delete this goal?"
+msgstr "यह लक्ष्य हटाएँ?"
+
+#: goals/templates/goals/confirm_delete.html
+msgid "This cannot be undone. To stop for a while, pause the goal instead."
+msgstr "इसे वापस नहीं लाया जा सकता। कुछ समय रुकना हो, तो लक्ष्य को हटाने के बजाय रोकें।"
+
+#: goals/templates/goals/confirm_delete.html goals/templates/goals/form.html
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#: goals/templates/goals/detail.html
+msgid "All goals"
+msgstr "सभी लक्ष्य"
+
+#: goals/templates/goals/detail.html
+msgid "Edit"
+msgstr "बदलें"
+
+#: goals/templates/goals/detail.html
+msgid "Pause"
+msgstr "रोकें"
+
+#: goals/templates/goals/detail.html
+msgid "Resume"
+msgstr "फिर शुरू करें"
+
+#: goals/templates/goals/detail.html
+msgid "Reopen"
+msgstr "फिर से खोलें"
+
+#: goals/templates/goals/detail.html
+msgid "Mark as completed"
+msgstr "पूरा हुआ मानें"
+
+#: goals/templates/goals/detail.html
+msgid "Delete"
+msgstr "हटाएँ"
+
+#: goals/templates/goals/form.html
+msgid "Edit goal"
+msgstr "लक्ष्य बदलें"
+
+#: goals/templates/goals/form.html
+msgid "Save goal"
+msgstr "लक्ष्य सेव करें"
+
+#: goals/templates/goals/list.html templates/base.html
+msgid "Goals"
+msgstr "लक्ष्य"
+
+#: goals/templates/goals/list.html
+msgid "Your goals"
+msgstr "आपके लक्ष्य"
+
+#: goals/templates/goals/list.html
+msgid "Filter by status"
+msgstr "स्थिति के अनुसार देखें"
+
+#: goals/templates/goals/list.html
+msgid "No goals here yet."
+msgstr "यहाँ अभी कोई लक्ष्य नहीं है।"
+
+#: goals/views.py
+msgid "Your goal is deleted."
+msgstr "आपका लक्ष्य हटा दिया गया है।"
+
+#: goals/views.py
+msgid "The goal's status is changed."
+msgstr "लक्ष्य की स्थिति बदल गई है।"
+
+#: goals/views.py
+msgid "Your goal is saved."
+msgstr "आपका लक्ष्य सेव हो गया है।"
+
+#: goals/views.py
+msgid "All"
+msgstr "सभी"
+
+#: templates/404.html
+msgid "Page not found"
+msgstr "पेज नहीं मिला"
+
+#: templates/404.html
+msgid "The page does not exist, or you do not have access to it."
+msgstr "यह पेज मौजूद नहीं है, या आपको इसे देखने की अनुमति नहीं है।"
+
+#: templates/404.html
+msgid "Go to the home page"
+msgstr "होम पेज पर जाएँ"
+
+#: templates/base.html
+msgid "Skip to content"
+msgstr "सीधे मुख्य सामग्री पर जाएँ"
+
+#: templates/base.html
+msgid "Main"
+msgstr "मुख्य"
+
+#: templates/base.html
+msgid "Open menu"
+msgstr "मेन्यू खोलें"
+
+#: templates/base.html
+msgid "Admin"
+msgstr "एडमिन"
+
+#: templates/base.html
+msgid "Log out"
+msgstr "लॉग आउट करें"
+
+#. From Django
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "आपका पासवर्ड आपकी बाकी व्यक्तिगत जानकारी से बहुत मिलता-जुलता नहीं होना चाहिए।"
+
+#. From Django
+msgid "Your password can’t be a commonly used password."
+msgstr "आपका पासवर्ड बहुत आम पासवर्ड नहीं होना चाहिए।"
+
+#. From Django
+msgid "Your password can’t be entirely numeric."
+msgstr "आपका पासवर्ड सिर्फ़ अंकों का नहीं होना चाहिए।"
+
+#. From Django
+msgid "This password is too common."
+msgstr "यह पासवर्ड बहुत आम है।"
+
+#. From Django
+msgid "This password is entirely numeric."
+msgstr "यह पासवर्ड सिर्फ़ अंकों का है।"
+
+#. From Django
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "यह पासवर्ड %(verbose_name)s से बहुत मिलता-जुलता है।"
+
+#. From Django
+msgid "New password"
+msgstr "नया पासवर्ड"
+
+#. From Django
+msgid "New password confirmation"
+msgstr "नया पासवर्ड दोबारा लिखें"
+
+#. From Django
+msgid "The two password fields didn’t match."
+msgstr "दोनों पासवर्ड एक जैसे नहीं हैं।"
+
+#. From Django
+msgid "Enter a valid email address."
+msgstr "सही ईमेल पता लिखें।"
+
+#. From Django
+msgid "first name"
+msgstr "पहला नाम"
+
+#. From Django
+msgid "last name"
+msgstr "उपनाम"
+
+#. From Django
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "आपके पासवर्ड में कम से कम %(min_length)d अक्षर होने चाहिए।"
+msgstr[1] "आपके पासवर्ड में कम से कम %(min_length)d अक्षर होने चाहिए।"
+
+#. From Django
+#, python-format
+msgid "This password is too short. It must contain at least %(min_length)d character."
+msgid_plural "This password is too short. It must contain at least %(min_length)d characters."
+msgstr[0] "यह पासवर्ड बहुत छोटा है। इसमें कम से कम %(min_length)d अक्षर होने चाहिए।"
+msgstr[1] "यह पासवर्ड बहुत छोटा है। इसमें कम से कम %(min_length)d अक्षर होने चाहिए।"
+
+#. From Django
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural "This password is too short. It must contain at least %d characters."
+msgstr[0] "यह पासवर्ड बहुत छोटा है। इसमें कम से कम %d अक्षर होने चाहिए।"
+msgstr[1] "यह पासवर्ड बहुत छोटा है। इसमें कम से कम %d अक्षर होने चाहिए।"
+

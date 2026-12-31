@@ -5,11 +5,12 @@ from django.contrib.auth.password_validation import (
     validate_password,
 )
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
 from . import services
 from .exceptions import AccountError
-from .models import User, normalize_email
+from .models import Language, Level, User, UserProfile, known_timezones, normalize_email
 
 
 class BootstrapFormMixin:
@@ -18,13 +19,14 @@ class BootstrapFormMixin:
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for field in self.fields.values():
-            field.widget.attrs["class"] = "form-control"
+            is_select = isinstance(field.widget, forms.Select)
+            field.widget.attrs["class"] = "form-select" if is_select else "form-control"
 
     def full_clean(self):
         super().full_clean()
         for name in self.errors:
             if name in self.fields:
-                self.fields[name].widget.attrs["class"] = "form-control is-invalid"
+                self.fields[name].widget.attrs["class"] += " is-invalid"
 
 
 class RegistrationForm(BootstrapFormMixin, forms.Form):
@@ -118,3 +120,77 @@ class NewPasswordForm(BootstrapFormMixin, SetPasswordForm):
     def save(self, commit=True):
         services.reset_password(self.user, self.cleaned_data["new_password1"])
         return self.user
+
+
+def timezone_choices():
+    """Region names such as Asia/Kolkata, without technical aliases."""
+    names = (name for name in known_timezones() if "/" in name and not name.startswith("Etc/"))
+    return [("UTC", "UTC"), *((name, name.replace("_", " ")) for name in sorted(names))]
+
+
+class ProfileForm(BootstrapFormMixin, forms.Form):
+    first_name = forms.CharField(
+        label=_("First name"),
+        max_length=150,
+        widget=forms.TextInput(attrs={"autocomplete": "given-name"}),
+    )
+    last_name = forms.CharField(
+        label=_("Last name (optional)"),
+        max_length=150,
+        required=False,
+        widget=forms.TextInput(attrs={"autocomplete": "family-name"}),
+    )
+    language = forms.ChoiceField(label=_("Language"), choices=Language.choices)
+    timezone = forms.ChoiceField(label=_("Timezone"), choices=timezone_choices)
+    level = forms.ChoiceField(label=_("Learning level"), choices=Level.choices)
+    daily_minutes = forms.IntegerField(
+        label=_("Study time per day (minutes)"),
+        min_value=UserProfile.MIN_DAILY_MINUTES,
+        max_value=UserProfile.MAX_DAILY_MINUTES,
+        help_text=_("The most you want to study in a day, for all goals together."),
+    )
+    reminder_time = forms.TimeField(
+        label=_("Reminder time (optional)"),
+        required=False,
+        widget=forms.TimeInput(format="%H:%M", attrs={"type": "time"}),
+    )
+
+
+class StudyDaysForm(forms.Form):
+    """One checkbox and one start time for each weekday."""
+
+    def __init__(self, *args, availability, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.weekdays = []
+        for slot in availability:
+            day = slot.get_weekday_display()
+            self.weekdays.append(slot.weekday)
+            self.fields[f"active_{slot.weekday}"] = forms.BooleanField(
+                label=day,
+                required=False,
+                initial=slot.is_active,
+                widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),
+            )
+            self.fields[f"start_{slot.weekday}"] = forms.TimeField(
+                label=gettext("Start time on %(day)s") % {"day": day},
+                initial=slot.start_time,
+                widget=forms.TimeInput(
+                    format="%H:%M", attrs={"type": "time", "class": "form-control"}
+                ),
+            )
+
+    def rows(self):
+        return [(self[f"active_{day}"], self[f"start_{day}"]) for day in self.weekdays]
+
+    def study_days(self):
+        data = self.cleaned_data
+        return {day: (data[f"active_{day}"], data[f"start_{day}"]) for day in self.weekdays}
+
+
+class PictureForm(BootstrapFormMixin, forms.Form):
+    # The service checks the contents, so the web page and any later API agree.
+    picture = forms.FileField(
+        label=_("Choose a picture"),
+        widget=forms.FileInput(attrs={"accept": "image/jpeg,image/png,image/webp"}),
+        help_text=_("JPEG, PNG or WebP, up to 2 MB. Only you can see it."),
+    )

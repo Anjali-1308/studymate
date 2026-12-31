@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ goal.title }} | StudyMate{% endblock %}
+{% block content %}
+  <p><a href="{% url 'goals:list' %}">{% translate "All goals" %}</a></p>
+  {% include "goals/_load_warning.html" %}
+  <div class="card">
+    <div class="card-body">
+      <h1 class="h3 text-break">{{ goal.title }}</h1>
+      <p>{% include "goals/_status.html" %}</p>
+      {% if goal.description %}<p class="text-break-lines">{{ goal.description }}</p>{% endif %}
+      <dl class="row">
+        <dt class="col-sm-4">{% translate "Subject" %}</dt><dd class="col-sm-8">{{ goal.subject }}</dd>
+        <dt class="col-sm-4">{% translate "Level" %}</dt><dd class="col-sm-8">{{ goal.get_level_display }}</dd>
+        <dt class="col-sm-4">{% translate "Start date" %}</dt><dd class="col-sm-8">{{ goal.start_date|date:"j F Y" }}</dd>
+        <dt class="col-sm-4">{% translate "Target date" %}</dt><dd class="col-sm-8">{{ goal.target_date|date:"j F Y" }}</dd>
+        <dt class="col-sm-4">{% translate "Study time per day (minutes)" %}</dt><dd class="col-sm-8">{{ goal.daily_minutes }}</dd>
+        <dt class="col-sm-4">{% translate "Topics" %}</dt><dd class="col-sm-8">{{ goal.get_planning_mode_display }}</dd>
+      </dl>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-outline-primary" href="{% url 'goals:edit' goal.pk %}">{% translate "Edit" %}</a>
+        <form class="d-flex flex-wrap gap-2" method="post" action="{% url 'goals:status' goal.pk %}">
+          {% csrf_token %}
+          {% if goal.status == "active" %}
+            <button class="btn btn-outline-secondary" type="submit" name="action" value="pause">{% translate "Pause" %}</button>
+          {% elif goal.status == "paused" %}
+            <button class="btn btn-outline-secondary" type="submit" name="action" value="resume">{% translate "Resume" %}</button>
+          {% endif %}
+          {% if goal.status == "completed" %}
+            <button class="btn btn-outline-secondary" type="submit" name="action" value="reopen">{% translate "Reopen" %}</button>
+          {% else %}
+            <button class="btn btn-success" type="submit" name="action" value="complete">{% translate "Mark as completed" %}</button>
+          {% endif %}
+        </form>
+        <a class="btn btn-outline-danger" href="{% url 'goals:delete' goal.pk %}">{% translate "Delete" %}</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

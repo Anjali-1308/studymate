@@ -15,6 +15,10 @@ urlpatterns = [
         name="resend_verification",
     ),
     path("login/", views.LoginView.as_view(), name="login"),
+    path("language/", views.set_language, name="set_language"),
+    path("profile/", views.ProfileView.as_view(), name="profile"),
+    path("profile/picture/", views.PictureView.as_view(), name="picture"),
+    path("profile/picture/delete/", views.PictureDeleteView.as_view(), name="picture_delete"),
     path("logout/", LogoutView.as_view(), name="logout"),
     path("password-reset/", views.PasswordResetRequestView.as_view(), name="password_reset"),
     path(

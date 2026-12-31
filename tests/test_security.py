@@ -75,7 +75,8 @@ class EveryAddressTests(TestCase):
         client.force_login(user)
         for name, path in addresses():
             with self.subTest(name=name):
-                self.assertEqual(client.post(path).status_code, 403)
+                response = client.post(path, "{}", content_type="application/json")
+                self.assertEqual(response.status_code, 403)
 
 
 class HeaderTests(TestCase):
@@ -97,6 +98,16 @@ class HeaderTests(TestCase):
         self.client.force_login(self.user)
         self.assertIn("no-store", self.client.get("/dashboard/")["Cache-Control"])
         self.assertIn("no-store", self.client.get("/api/v1/progress/")["Cache-Control"])
+
+    def test_headers_are_plain_text(self):
+        """Test clients accept other types, but the development server answers with an error."""
+        self.client.force_login(self.user)
+        # The first page creates the profile, the second one loads it.
+        for _ in range(2):
+            response = self.client.get("/dashboard/")
+            for name, value in response.items():
+                with self.subTest(name=name):
+                    self.assertIs(type(value), str)
 
     def test_friendly_pages_for_refused_requests(self):
         self.client.force_login(self.user)

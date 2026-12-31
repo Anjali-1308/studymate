@@ -18,17 +18,19 @@ class UserPreferencesMiddleware:
             return self.get_response(request)
 
         profile = get_profile(request.user)
-        with timezone.override(profile.timezone), translation.override(profile.language):
-            request.LANGUAGE_CODE = profile.language
+        # A new profile can hold the enum member, and servers accept only plain text in headers.
+        language = str(profile.language)
+        with timezone.override(profile.timezone), translation.override(language):
+            request.LANGUAGE_CODE = language
             response = self.get_response(request)
-            response.headers.setdefault("Content-Language", profile.language)
+            response.headers.setdefault("Content-Language", language)
 
         # Keep the choice for the login page after logging out.
         name = settings.LANGUAGE_COOKIE_NAME
-        if name not in response.cookies and request.COOKIES.get(name) != profile.language:
+        if name not in response.cookies and request.COOKIES.get(name) != language:
             response.set_cookie(
                 name,
-                profile.language,
+                language,
                 max_age=settings.LANGUAGE_COOKIE_AGE,
                 path=settings.LANGUAGE_COOKIE_PATH,
                 domain=settings.LANGUAGE_COOKIE_DOMAIN,

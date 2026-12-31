@@ -75,13 +75,13 @@ class ListTests(QueryTestMixin, PracticeTestMixin, TestCase):
 
 class TimetableTests(QueryTestMixin, PlannerTestMixin, TestCase):
     def test_more_sessions(self):
-        self.add_own()
+        # Enough for the whole goal, so the hint to plan again needs the same checks both times.
+        self.add_sessions(range(8, 12))
         week = f"{reverse('planner:timetable')}?week={self.start}"
         urls = [week, reverse("planner:timetable"), reverse("dashboard:home")]
+        self.assert_constant(urls, lambda: self.add_sessions(range(12, 20)))
 
-        def add_data():
-            for hour in range(8, 14):
-                for day in (0, 1):
-                    self.add_own(day=day, time=datetime.time(hour, 0))
-
-        self.assert_constant(urls, add_data)
+    def add_sessions(self, hours):
+        for hour in hours:
+            for day in (0, 1):
+                self.add_own(day=day, time=datetime.time(hour, 0))

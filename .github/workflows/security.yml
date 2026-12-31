@@ -26,4 +26,8 @@ jobs:
           sudo apt-get update && sudo apt-get install -y default-libmysqlclient-dev pkg-config
           pip install pip-audit
       - name: Check the packages
-        run: pip-audit -r requirements/prod.txt
+        shell: bash
+        run: pip-audit -r requirements/prod.txt --desc off 2>&1 | tee audit.log
+      - name: Show the result
+        if: failure() && hashFiles('audit.log') != ''
+        run: python .github/report_failures.py audit.log

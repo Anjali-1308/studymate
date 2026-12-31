@@ -18,7 +18,7 @@ PROFILE_FIELDS = ("language", "timezone", "level", "daily_minutes", "reminder_ti
 
 def create_profile(user, *, language=None):
     if language not in Language.values:
-        language = Language.ENGLISH
+        language = Language.ENGLISH.value
     profile, _ = UserProfile.objects.get_or_create(user=user, defaults={"language": language})
     return profile
 

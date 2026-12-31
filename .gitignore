@@ -17,6 +17,7 @@ htmlcov/
 # Django
 /media/
 /staticfiles/
+/browser-screenshots/
 *.log
 *.sqlite3
 *.sql

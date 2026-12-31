@@ -1,0 +1,8 @@
+{% extends "base_card.html" %}
+{% load i18n %}
+{% block title %}{% translate "No access" %} | StudyMate{% endblock %}
+{% block card %}
+  <h1 class="h4">{% translate "No access" %}</h1>
+  <p>{% translate "You do not have permission to open this page." %}</p>
+  <a class="btn btn-primary" href="{% url 'dashboard:landing' %}">{% translate "Go to the home page" %}</a>
+{% endblock %}

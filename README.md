@@ -5,7 +5,7 @@ A personal learning and growth platform, built with Django, Django REST Framewor
 - Requirements: [STUDYMATE_SRS.md](STUDYMATE_SRS.md)
 - Architecture decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-**Status:** Phase 12 of 14 (admin dashboard).
+**Status:** Phase 13 of 14 (testing, security and speed).
 
 ## Run it locally
 
@@ -206,6 +206,20 @@ python manage.py send_reminders --every 60   # keeps running, for local use
 | Quiz suggestions | At most once a week, for a topic with a difficult quiz |
 
 All times are in the learner's timezone. Everyone chooses in the notification settings what they get in the app and by email. At first only the daily and the goal reminder come by email.
+
+## Browser test
+
+GitHub opens the pages in a real browser after every push: at the width of a phone and of a computer, in English and Hindi. It looks for script errors, pages that are too wide, and fields without a label. The pictures of all pages are on the page of the run under **Artifacts**.
+
+To run it on your own computer:
+
+```bash
+pip install -r requirements/browser.txt
+playwright install chromium
+python manage.py test browser_tests --pattern "smoke*.py" --settings=config.settings.test
+```
+
+On Windows, first run `$env:DJANGO_ALLOW_ASYNC_UNSAFE = "true"` in PowerShell.
 
 ## Managing content
 

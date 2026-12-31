@@ -41,6 +41,11 @@
 - One email holds all reminders of a run. Its link turns the emails off without a login.
 - The admin dashboard shows only totals. It never shows what one learner did.
 - Publishing a topic needs the version of the content that was read. If something changed in the meantime, nothing is published.
+- `config/middleware.py` sends a content security policy. Scripts are allowed only from this site and from two exact packages on the CDN. Inline scripts are blocked, and a test looks for them.
+- Private pages are sent with `no-store`, so nobody sees them with the back button on a shared computer.
+- `tests/test_security.py` calls every address without a login. A new address fails this test until it asks for a login or is added to the list of public ones.
+- The API allows 300 requests a minute for each user.
+- `tests/test_speed.py` checks that lists need the same number of queries for more data.
 - AI-written syllabi are postponed. The Gemini API terms exclude services that people under 18 are likely to use.
 - `SyllabusRequest` counts searches without a result. It stores no user.
 - Profile pictures are private and served only by a view to their owner. Nginx must not serve the `media` folder publicly.

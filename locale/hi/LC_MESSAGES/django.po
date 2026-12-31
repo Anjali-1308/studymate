@@ -2320,6 +2320,30 @@ msgstr "भाषाएँ"
 msgid "Career skills"
 msgstr "करियर के हुनर"
 
+#: templates/403.html
+msgid "No access"
+msgstr "अनुमति नहीं है"
+
+#: templates/403.html
+msgid "You do not have permission to open this page."
+msgstr "आपको यह पेज खोलने की अनुमति नहीं है।"
+
+#: templates/403.html templates/403_csrf.html templates/404.html
+msgid "Go to the home page"
+msgstr "होम पेज पर जाएँ"
+
+#: templates/403_csrf.html
+msgid "Please try again"
+msgstr "कृपया फिर से कोशिश करें"
+
+#: templates/403_csrf.html
+msgid ""
+"The page was open for too long, or you logged in somewhere else in the meantime. Go back, load "
+"the page again, and repeat your last step."
+msgstr ""
+"पेज बहुत देर से खुला था, या इस बीच आपने कहीं और लॉग इन किया। वापस जाएँ, पेज फिर से लोड करें, और "
+"अपना आखिरी काम दोहराएँ।"
+
 #: templates/404.html
 msgid "Page not found"
 msgstr "पेज नहीं मिला"
@@ -2327,10 +2351,6 @@ msgstr "पेज नहीं मिला"
 #: templates/404.html
 msgid "The page does not exist, or you do not have access to it."
 msgstr "यह पेज मौजूद नहीं है, या आपको इसे देखने की अनुमति नहीं है।"
-
-#: templates/404.html
-msgid "Go to the home page"
-msgstr "होम पेज पर जाएँ"
 
 #: templates/base.html
 msgid "Skip to content"

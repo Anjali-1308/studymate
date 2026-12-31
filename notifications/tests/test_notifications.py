@@ -16,6 +16,7 @@ from learning_studio import notes
 from learning_studio.models import FlashcardProgress, QuizAttempt
 from notifications import services
 from notifications.models import Kind, Notification
+from notifications.rules import users_with_reminders
 from planner.models import StudySession
 from planner.tests.test_timetable import PlannerTestMixin
 from progress.services import record_activity
@@ -247,6 +248,7 @@ class CommandTests(NotificationTestMixin, TestCase):
 
     def test_one_problem_does_not_stop_the_others(self):
         make = services.create_notifications
+        self.make_planned_goal(self.other)
 
         def broken(user):
             if user == self.other:
@@ -259,6 +261,16 @@ class CommandTests(NotificationTestMixin, TestCase):
             self.assertLogs("notifications.services", "ERROR"),
         ):
             self.assertEqual(services.create_for_everyone(), 1)
+
+
+class RelevantUsersTests(NotificationTestMixin, TestCase):
+    def test_only_learners_with_an_active_goal_or_a_note_to_revise(self):
+        self.assertEqual(list(users_with_reminders()), [self.user])
+        LearningGoal.objects.update(status="paused")
+        self.assertEqual(list(users_with_reminders()), [])
+        note = notes.create_note(self.other, title="Loops")
+        notes.plan_revision(self.other, note.pk, 7)
+        self.assertEqual(list(users_with_reminders()), [self.other])
 
 
 class PageTests(NotificationTestMixin, TestCase):

@@ -7,14 +7,15 @@ The name keeps an event from being announced twice, so the rules may run as ofte
 import datetime
 from dataclasses import dataclass, field
 
-from django.db.models import Q
+from django.db.models import Exists, OuterRef, Q
 from django.urls import reverse
 from django.utils import timezone
 
+from accounts.models import User
 from accounts.profile_services import get_availability, get_profile
 from goals.models import LearningGoal
 from goals.selectors import active_goals
-from learning_studio.models import FlashcardProgress
+from learning_studio.models import FlashcardProgress, UserNote
 from learning_studio.notes import notes_to_revise
 from learning_studio.quiz import weak_topics
 from planner.models import StudySession
@@ -47,6 +48,13 @@ def is_time_for(time, now):
     """Whether now, in the learner's timezone, is at most two hours after the given time."""
     start = datetime.datetime.combine(now.date(), time, tzinfo=now.tzinfo)
     return start <= now < start + WINDOW
+
+
+def users_with_reminders():
+    """Everyone for whom a rule can find something. The others cost no further queries."""
+    goals = LearningGoal.objects.filter(user=OuterRef("pk"), status=LearningGoal.Status.ACTIVE)
+    notes = UserNote.objects.filter(user=OuterRef("pk"), revise_on__isnull=False)
+    return User.objects.filter(Exists(goals) | Exists(notes))
 
 
 def events_for_user(user):

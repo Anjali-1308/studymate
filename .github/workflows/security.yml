@@ -1,0 +1,29 @@
+name: Security
+
+# Looks for known security problems in the packages, also when nobody changes the code.
+on:
+  schedule:
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["requirements/**", ".github/workflows/security.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install pip-audit and the MySQL client libraries
+        run: |
+          sudo apt-get update && sudo apt-get install -y default-libmysqlclient-dev pkg-config
+          pip install pip-audit
+      - name: Check the packages
+        run: pip-audit -r requirements/prod.txt

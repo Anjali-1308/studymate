@@ -16,7 +16,7 @@ from accounts.models import User
 from accounts.profile_services import get_profile
 
 from .models import Kind, Notification, NotificationPreference
-from .rules import events_for_user
+from .rules import events_for_user, users_with_reminders
 from .texts import render
 
 logger = logging.getLogger(__name__)
@@ -122,7 +122,7 @@ def create_notifications(user):
 def create_for_everyone():
     """One learner with a problem must not keep the others from getting their reminders."""
     created = 0
-    users = User.objects.filter(is_active=True, email_verified_at__isnull=False)
+    users = users_with_reminders().filter(is_active=True, email_verified_at__isnull=False)
     for user in users.select_related("profile").iterator(chunk_size=500):
         try:
             created += create_notifications(user)

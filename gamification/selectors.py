@@ -39,7 +39,8 @@ class Badge:
 
 
 def streaks_for_user(user):
-    days = set(StudyActivityLog.objects.filter(user=user).values_list("local_date", flat=True))
+    log = StudyActivityLog.objects.filter(user=user).order_by()
+    days = set(log.values_list("local_date", flat=True).distinct())
     weekdays = {slot.weekday for slot in get_availability(user) if slot.is_active}
     today = local_date(user)
     daily, longest_daily = daily_streak(days, weekdays, today)

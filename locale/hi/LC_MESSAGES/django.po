@@ -274,6 +274,7 @@ msgstr ""
 "सकते हैं।"
 
 #: accounts/templates/accounts/emails/verify_email.txt dashboard/templates/dashboard/home.html
+#: notifications/templates/notifications/emails/reminder.txt
 #, python-format
 msgid "Hello, %(name)s"
 msgstr "नमस्ते, %(name)s"
@@ -536,7 +537,8 @@ msgstr "सारे टॉपिक"
 msgid "Topics still open"
 msgstr "बाकी टॉपिक"
 
-#: dashboard/templates/dashboard/progress.html planner/templates/planner/_missed.html
+#: dashboard/templates/dashboard/progress.html notifications/models.py
+#: planner/templates/planner/_missed.html
 msgid "Missed sessions"
 msgstr "छूटे हुए सेशन"
 
@@ -577,7 +579,7 @@ msgstr "आपने अभी तक कोई क्विज़ पूरी 
 msgid "Badges"
 msgstr "बैज"
 
-#: dashboard/templates/dashboard/progress.html
+#: dashboard/templates/dashboard/progress.html notifications/templates/notifications/list.html
 msgid "New"
 msgstr "नया"
 
@@ -1494,15 +1496,15 @@ msgstr "किसी नोट में ये सारे शब्द नह
 msgid "You have no notes yet."
 msgstr "अभी आपका कोई नोट नहीं है।"
 
-#: learning_studio/templates/learning_studio/notes.html
+#: learning_studio/templates/learning_studio/notes.html notifications/templates/notifications/list.html
 msgid "Pages"
 msgstr "पेज"
 
-#: learning_studio/templates/learning_studio/notes.html
+#: learning_studio/templates/learning_studio/notes.html notifications/templates/notifications/list.html
 msgid "Newer"
 msgstr "नए"
 
-#: learning_studio/templates/learning_studio/notes.html
+#: learning_studio/templates/learning_studio/notes.html notifications/templates/notifications/list.html
 msgid "Older"
 msgstr "पुराने"
 
@@ -1666,6 +1668,161 @@ msgstr "शाबाश! यह पाठ पूरा हुआ।"
 #: learning_studio/views.py
 msgid "Not all answers are right yet. Read the hints and try again."
 msgstr "अभी सारे जवाब सही नहीं हैं। संकेत पढ़ें और फिर से कोशिश करें।"
+
+#: notifications/models.py
+msgid "Daily study reminder"
+msgstr "रोज़ पढ़ाई की याद"
+
+#: notifications/models.py
+msgid "A session starts soon"
+msgstr "सेशन जल्द शुरू होने वाला है"
+
+#: notifications/models.py
+msgid "Revision for today"
+msgstr "आज का दोहराना"
+
+#: notifications/models.py
+msgid "A goal ends soon"
+msgstr "कोई लक्ष्य जल्द पूरा होने वाला है"
+
+#: notifications/models.py
+msgid "Quiz suggestions"
+msgstr "क्विज़ के सुझाव"
+
+#: notifications/services.py
+msgid "Your reminders for today"
+msgstr "आज के लिए आपकी सूचनाएँ"
+
+#: notifications/templates/notifications/email_off.html
+msgid "Reminder emails"
+msgstr "याद दिलाने वाले ईमेल"
+
+#: notifications/templates/notifications/email_off.html
+msgid ""
+"You will not get any more reminder emails. You can turn them on again in the notification "
+"settings."
+msgstr "अब आपको याद दिलाने वाले ईमेल नहीं आएँगे। आप उन्हें सूचनाओं की सेटिंग में फिर चालू कर सकते हैं।"
+
+#: notifications/templates/notifications/email_off.html
+msgid "Do you want to turn off all reminder emails?"
+msgstr "क्या आप याद दिलाने वाले सारे ईमेल बंद करना चाहते हैं?"
+
+#: notifications/templates/notifications/email_off.html
+msgid "Turn them off"
+msgstr "बंद करें"
+
+#: notifications/templates/notifications/emails/reminder.txt
+msgid "Turn off all reminder emails:"
+msgstr "याद दिलाने वाले सारे ईमेल बंद करें:"
+
+#: notifications/templates/notifications/list.html
+#: notifications/templates/notifications/preferences.html templates/base.html
+msgid "Notifications"
+msgstr "सूचनाएँ"
+
+#: notifications/templates/notifications/list.html
+msgid "Mark all as read"
+msgstr "सबको पढ़ा हुआ मानें"
+
+#: notifications/templates/notifications/list.html
+msgid "Settings"
+msgstr "सेटिंग"
+
+#: notifications/templates/notifications/list.html
+msgid "You have no notifications."
+msgstr "आपके लिए कोई सूचना नहीं है।"
+
+#: notifications/templates/notifications/preferences.html
+msgid "Notification settings"
+msgstr "सूचनाओं की सेटिंग"
+
+#: notifications/templates/notifications/preferences.html
+msgid ""
+"The daily reminder comes at the reminder time from your profile. Without a time there is no daily"
+" reminder."
+msgstr "रोज़ की याद आपकी प्रोफ़ाइल में दिए समय पर आती है। समय न हो तो रोज़ की याद नहीं आती।"
+
+#: notifications/templates/notifications/preferences.html
+msgid "Open the profile"
+msgstr "प्रोफ़ाइल खोलें"
+
+#: notifications/templates/notifications/preferences.html
+msgid "About"
+msgstr "किस बारे में"
+
+#: notifications/templates/notifications/preferences.html
+msgid "In the app"
+msgstr "ऐप में"
+
+#: notifications/templates/notifications/preferences.html
+msgid "By email"
+msgstr "ईमेल से"
+
+#: notifications/templates/notifications/preferences.html
+msgid "Save"
+msgstr "सेव करें"
+
+#: notifications/texts.py
+#, python-format
+msgid "The last quiz about %(topic)s was difficult. Would you like to try again?"
+msgstr "%(topic)s की पिछली क्विज़ मुश्किल थी। क्या आप फिर से कोशिश करना चाहेंगे?"
+
+#: notifications/texts.py
+msgid "A quiz worth repeating"
+msgstr "एक क्विज़ जो दोहराने लायक है"
+
+#: notifications/texts.py
+msgid "Even 15 minutes help you to keep going."
+msgstr "सिर्फ़ 15 मिनट भी पढ़ाई जारी रखने में मदद करते हैं।"
+
+#: notifications/texts.py
+msgid "Time to study"
+msgstr "पढ़ाई का समय"
+
+#: notifications/texts.py
+#, python-format
+msgid "%(topic)s starts at %(time)s."
+msgstr "%(topic)s %(time)s बजे शुरू होगा।"
+
+#: notifications/texts.py
+msgid "Your next session starts soon"
+msgstr "आपका अगला सेशन जल्द शुरू होगा"
+
+#: notifications/texts.py
+#, python-format
+msgid "Missed sessions today: %(sessions)s. You can choose new times for them."
+msgstr "आज छूटे हुए सेशन: %(sessions)s। आप उनके लिए नया समय चुन सकते हैं।"
+
+#: notifications/texts.py
+msgid "You missed something today"
+msgstr "आज कुछ छूट गया"
+
+#: notifications/texts.py
+#, python-format
+msgid "Flashcards: %(cards)s. Notes: %(notes)s."
+msgstr "फ़्लैशकार्ड: %(cards)s। नोट्स: %(notes)s।"
+
+#: notifications/texts.py
+msgid "Time for a short revision"
+msgstr "थोड़ा दोहराने का समय"
+
+#: notifications/texts.py
+#, python-format
+msgid "%(goal)s: the target date is %(date)s."
+msgstr "%(goal)s: लक्ष्य की तारीख %(date)s है।"
+
+#: notifications/texts.py
+msgid "Your goal ends soon"
+msgstr "आपका लक्ष्य जल्द पूरा होने वाला है"
+
+#: notifications/texts.py
+#, python-format
+msgid "Sessions planned for today: %(sessions)s."
+msgstr "आज के लिए तय सेशन: %(sessions)s।"
+
+#: notifications/views.py
+msgid "Your settings are saved."
+msgstr "आपकी सेटिंग सेव हो गई।"
 
 #: planner/exceptions.py
 msgid "There is nothing to plan yet. Add topics to an active goal first."

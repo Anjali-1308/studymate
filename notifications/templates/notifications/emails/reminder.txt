@@ -1,0 +1,10 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with name=user.first_name|default:user.email %}Hello, {{ name }}{% endblocktranslate %}
+{% for item in items %}
+{{ item.title }}
+{{ item.text }}
+{{ item.url }}
+{% endfor %}
+--
+{% translate "Turn off all reminder emails:" %}
+{{ off_url }}
+{% endautoescape %}

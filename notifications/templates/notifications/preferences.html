@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Notification settings" %} | StudyMate{% endblock %}
+{% block content %}
+  <div class="lesson mx-auto">
+    <p><a href="{% url 'notifications:list' %}">← {% translate "Notifications" %}</a></p>
+    <h1 class="h3">{% translate "Notification settings" %}</h1>
+    <p>{% translate "The daily reminder comes at the reminder time from your profile. Without a time there is no daily reminder." %} <a href="{% url 'accounts:profile' %}">{% translate "Open the profile" %}</a></p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th scope="col">{% translate "About" %}</th><th scope="col" class="text-center">{% translate "In the app" %}</th><th scope="col" class="text-center">{% translate "By email" %}</th></tr></thead>
+          <tbody>
+            {% for row in form.rows %}
+              <tr>
+                <th scope="row" class="fw-normal">{{ row.label }}</th>
+                <td class="text-center"><label class="visually-hidden" for="{{ row.in_app.id_for_label }}">{{ row.label }}: {% translate "In the app" %}</label>{{ row.in_app }}</td>
+                <td class="text-center"><label class="visually-hidden" for="{{ row.email.id_for_label }}">{{ row.label }}: {% translate "By email" %}</label>{{ row.email }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <button class="btn btn-primary" type="submit">{% translate "Save" %}</button>
+    </form>
+  </div>
+{% endblock %}

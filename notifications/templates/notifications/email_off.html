@@ -1,0 +1,12 @@
+{% extends "base_card.html" %}
+{% load i18n %}
+{% block title %}{% translate "Reminder emails" %} | StudyMate{% endblock %}
+{% block card %}
+  <h1 class="h4">{% translate "Reminder emails" %}</h1>
+  {% if is_done %}
+    <p class="mb-0">{% translate "You will not get any more reminder emails. You can turn them on again in the notification settings." %}</p>
+  {% else %}
+    <p>{% translate "Do you want to turn off all reminder emails?" %}</p>
+    <form method="post">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Turn them off" %}</button></form>
+  {% endif %}
+{% endblock %}

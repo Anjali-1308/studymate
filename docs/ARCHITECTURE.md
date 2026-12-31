@@ -35,6 +35,10 @@
 - `TopicProgress` and `GoalProgress` from the SRS are not tables: progress is worked out from topics and the activity log, so it can never disagree with them.
 - Point keys use the shared topic, so adding the same topic again gives no new points. There is no ranking between learners.
 - The progress page collects its numbers in `dashboard/progress.py`.
+- Reminders run through one command, `send_reminders`, instead of Celery and Redis. It may run at any time and as often as you like: every event has a key and is announced once. If the load grows, a Celery task can call the same functions in `notifications/services.py`.
+- The `Reminder` table from the SRS is not needed, because reminders follow from the timetable, the goals and the profile.
+- Notifications store values, not text, so they appear in the language chosen now.
+- One email holds all reminders of a run. Its link turns the emails off without a login.
 - AI-written syllabi are postponed. The Gemini API terms exclude services that people under 18 are likely to use.
 - `SyllabusRequest` counts searches without a result. It stores no user.
 - Profile pictures are private and served only by a view to their owner. Nginx must not serve the `media` folder publicly.

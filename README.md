@@ -5,7 +5,7 @@ A personal learning and growth platform, built with Django, Django REST Framewor
 - Requirements: [STUDYMATE_SRS.md](STUDYMATE_SRS.md)
 - Architecture decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-**Status:** Phase 10 of 14 (progress and achievements).
+**Status:** Phase 11 of 14 (reminders and notifications).
 
 ## Run it locally
 
@@ -171,6 +171,9 @@ All paths start with `/api/v1/timetable/` and need a login. Dates and times you 
 | POST | `/api/v1/learn/notes/<id>/revision/` | `days`: 0, 1, 7 or 30 |
 | POST | `/api/v1/learn/reports/` | `kind`, `object_id`, `reason`, `message` |
 | GET | `/api/v1/progress/` | |
+| GET | `/api/v1/notifications/` | |
+| POST | `/api/v1/notifications/read/` | `id`, or nothing for all |
+| GET, PATCH | `/api/v1/notifications/preferences/` | A list of `kind`, `in_app`, `email` |
 
 ## Points, streaks and badges
 
@@ -185,6 +188,24 @@ All paths start with `/api/v1/timetable/` and need a login. Dates and times you 
 
 A daily streak counts days with any activity. Only a planned study day without activity ends it. Administrators change badges in the admin site under **Achievements**. The points are in `gamification/services.py`.
 
+## Reminders
+
+```bash
+python manage.py send_reminders              # once, for cron every 5 minutes
+python manage.py send_reminders --every 60   # keeps running, for local use
+```
+
+| Reminder | When |
+| --- | --- |
+| Daily study reminder | At the reminder time in the profile, on study days, if nothing was done yet |
+| A session starts soon | 15 minutes before the first session of a block |
+| Missed sessions | At 21:00, if a session was missed since the evening before |
+| Revision | At the reminder time, or at 9:00: flashcards and notes that are due |
+| A goal ends soon | 7, 3 and 1 days before the target date, and on the day |
+| Quiz suggestions | At most once a week, for a topic with a difficult quiz |
+
+All times are in the learner's timezone. Everyone chooses in the notification settings what they get in the app and by email. At first only the daily and the goal reminder come by email.
+
 ## Managing content
 
 Administrators work in the admin site:
@@ -198,12 +219,12 @@ Do not copy text from paid books or courses. Write down where the content comes 
 
 ## Known limitations
 
-- Sessions are marked as missed when the user opens the dashboard or timetable, and by `python manage.py mark_missed_sessions`, which cron can run.
+- Sessions are marked as missed when the user opens the dashboard or timetable, and by `send_reminders`.
 - A timetable covers up to one year. For longer goals, make it again later.
 
 - Ready syllabi cover the subjects in the starter library. For anything else, users add their own topics.
 - Some messages that come from Django REST Framework or the admin site may stay in English.
 
-- Emails are sent during the request until background tasks arrive in Phase 11, so a slow mail server slows the page.
+- Emails for the account, such as the verification link, are sent during the request, so that they arrive at once. A slow mail server slows these pages.
 - For the same reason, response time could hint whether an address has an account, although the answer is the same.
 - Bootstrap loads from a CDN, so styling needs an internet connection.

@@ -6,5 +6,6 @@ urlpatterns = [
     path("goals/", include("goals.api.urls")),
     path("learn/", include("learning_studio.api.urls")),
     path("progress/", include("dashboard.api.urls")),
+    path("notifications/", include("notifications.api.urls")),
     path("timetable/", include("planner.api.urls")),
 ]

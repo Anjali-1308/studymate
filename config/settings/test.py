@@ -1,0 +1,11 @@
+"""Automated tests. They run on MySQL, like production."""
+
+from .base import *  # noqa: F403
+
+ALLOWED_HOSTS = ["testserver"]
+SITE_URL = "http://testserver"
+TRUSTED_PROXY_COUNT = 0
+EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+# A fast hasher keeps the test run short. Never use it outside tests.
+PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}

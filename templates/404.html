@@ -1,0 +1,8 @@
+{% extends "base_card.html" %}
+{% load i18n %}
+{% block title %}{% translate "Page not found" %} | StudyMate{% endblock %}
+{% block card %}
+  <h1 class="h4">{% translate "Page not found" %}</h1>
+  <p>{% translate "The page does not exist, or you do not have access to it." %}</p>
+  <a class="btn btn-primary" href="{% url 'dashboard:landing' %}">{% translate "Go to the home page" %}</a>
+{% endblock %}

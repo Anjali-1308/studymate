@@ -1,0 +1,11 @@
+{% extends "base_card.html" %}
+{% load i18n %}
+{% block title %}{% translate "Verify your email" %} | StudyMate{% endblock %}
+{% block card %}
+  <h1 class="h4">{% translate "Verify your email" %}</h1>
+  <p>{% translate "Continue only if you created this StudyMate account yourself." %}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-primary w-100" type="submit">{% translate "Verify my email" %}</button>
+  </form>
+{% endblock %}

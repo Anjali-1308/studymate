@@ -1,0 +1,10 @@
+{% extends "base_card.html" %}
+{% load i18n %}
+{% block title %}{% translate "Verify your email" %} | StudyMate{% endblock %}
+{% block card %}
+  <h1 class="h4 mb-3">{% translate "Send the verification email again" %}</h1>
+  <form method="post" novalidate>
+    {% include "partials/form_fields.html" %}
+    <button class="btn btn-primary w-100" type="submit">{% translate "Send email" %}</button>
+  </form>
+{% endblock %}

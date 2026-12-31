@@ -1,0 +1,7 @@
+{% load i18n %}{% autoescape off %}{% translate "Someone tried to create a StudyMate account with this email, but you already have one." %}
+
+{% translate "Log in:" %} {{ login_url }}
+{% translate "Forgot your password?" %} {{ reset_url }}
+
+{% translate "If this was not you, you can ignore this email. Nothing has changed." %}
+{% endautoescape %}

@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Django
+/media/
+/staticfiles/
+*.log
+*.sqlite3
+*.sql
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Dashboard" %} | StudyMate{% endblock %}
+{% block content %}
+  <h1 class="h3">{% blocktranslate with name=user.first_name|default:user.email %}Hello, {{ name }}{% endblocktranslate %}</h1>
+  <div class="card mt-3">
+    <div class="card-body text-center py-5">
+      <p class="mb-0">{% translate "You have no learning goals yet." %}</p>
+    </div>
+  </div>
+{% endblock %}

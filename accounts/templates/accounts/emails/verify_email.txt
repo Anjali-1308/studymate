@@ -1,0 +1,8 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with name=user.first_name %}Hello {{ name }},
+
+Verify your email to start using StudyMate:{% endblocktranslate %}
+
+{{ verify_url }}
+
+{% translate "The link works for 24 hours. If you did not create this account, do not open the link; you can ignore this email." %}
+{% endautoescape %}

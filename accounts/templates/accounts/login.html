@@ -1,0 +1,16 @@
+{% extends "base_card.html" %}
+{% load i18n %}
+{% block title %}{% translate "Log in" %} | StudyMate{% endblock %}
+{% block card %}
+  <h1 class="h4 mb-3">{% translate "Log in" %}</h1>
+  <form method="post" novalidate>
+    {% include "partials/form_fields.html" %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary w-100" type="submit">{% translate "Log in" %}</button>
+  </form>
+  <ul class="list-unstyled mt-3 mb-0">
+    <li><a href="{% url 'accounts:password_reset' %}">{% translate "Forgot your password?" %}</a></li>
+    <li><a href="{% url 'accounts:resend_verification' %}">{% translate "Send the verification email again" %}</a></li>
+    <li><a href="{% url 'accounts:register' %}">{% translate "Create an account" %}</a></li>
+  </ul>
+{% endblock %}

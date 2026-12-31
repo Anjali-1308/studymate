@@ -63,3 +63,8 @@
   padding-bottom: 0.25rem;
   padding-top: 0.25rem;
 }
+
+.chart-box {
+  height: 15rem;
+  position: relative;
+}

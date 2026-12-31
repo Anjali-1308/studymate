@@ -1,0 +1,14 @@
+{% load i18n %}
+{% if weak_attempts %}
+  <section class="mb-4" aria-labelledby="weak-heading">
+    <h2 class="h5" id="weak-heading">{% translate "Worth revising" %}</h2>
+    <ul class="list-group">
+      {% for attempt in weak_attempts %}
+        <li class="list-group-item d-flex flex-wrap justify-content-between gap-2">
+          <a href="{% url 'learning_studio:topic' attempt.topic.goal_id attempt.topic_id %}">{{ attempt.topic.title }}</a>
+          <span>{% translate "Last quiz" %}: {{ attempt.score }}/{{ attempt.total }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

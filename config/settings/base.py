@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     "syllabus",
     "goals",
     "progress",
+    "gamification",
     "planner",
     "learning_studio",
     "dashboard",

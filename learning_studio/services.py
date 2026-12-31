@@ -4,6 +4,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from accounts.models import User
+from gamification.services import Reason, award, topic_key
 from goals.models import LearningTopic
 from goals.topic_services import set_status
 from progress.models import StudyActivityLog
@@ -70,6 +71,7 @@ def submit_lesson(user, topic, lesson, answers):
     if topic.status == LearningTopic.Status.PENDING:
         set_status(user, topic.goal_id, topic.pk, LearningTopic.Status.IN_PROGRESS)
     if is_new:
+        award(user, Reason.LESSON, topic_key(topic, lesson.slug))
         complete_topic_if_done(user, topic)
     return results, passed
 

@@ -11,6 +11,7 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
 from accounts.models import Level, User
+from gamification.services import Reason, award
 from goals.models import LearningTopic
 from goals.topic_services import set_status
 from progress.models import StudyActivityLog
@@ -199,6 +200,7 @@ def answer_round(user, game_round, submission_id, **raw):
         submission.points = POINTS[exercise.level] - (HINT_COST if submission.used_hint else 0)
     submission.answered_at = now
     submission.save()
+    _award(user, submission)
     if _next_open(game_round) is None or seconds_left(game_round) == 0:
         _finish(user, game_round)
     return submission
@@ -251,8 +253,16 @@ def practise(user, topic, exercise, **raw):
         event_key=f"practice:{topic.pk}:{local_date(user)}",
         topic=topic,
     )
+    _award(user, submission)
     _topic_in_progress(user, topic)
     return submission
+
+
+def _award(user, submission):
+    """Points for the learner, once for each exercise. Round points are only for the game."""
+    if submission.is_correct:
+        exercise = submission.exercise
+        award(user, Reason.EXERCISE, f"catalog-{exercise.topic_id}:{exercise.slug}")
 
 
 def _lock(user):

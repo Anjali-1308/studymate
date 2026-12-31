@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "My progress" %} | StudyMate{% endblock %}
+{% block content %}
+  <h1 class="h3 mb-3">{% translate "My progress" %}</h1>
+  <dl class="row row-cols-2 row-cols-md-4 g-3 mb-4">
+    <div class="col"><div class="card h-100"><div class="card-body"><dt class="small fw-normal text-body-secondary">{% translate "Daily streak" %}</dt><dd class="h3 mb-0">{{ streaks.daily }}</dd><dd class="small text-body-secondary mb-0">{% translate "Longest" %}: {{ streaks.longest_daily }}</dd></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><dt class="small fw-normal text-body-secondary">{% translate "Weekly streak" %}</dt><dd class="h3 mb-0">{{ streaks.weekly }}</dd><dd class="small text-body-secondary mb-0">{% translate "Longest" %}: {{ streaks.longest_weekly }}</dd></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><dt class="small fw-normal text-body-secondary">{% translate "Points" %}</dt><dd class="h3 mb-0">{{ totals.points }}</dd></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><dt class="small fw-normal text-body-secondary">{% translate "Study time" %}</dt><dd class="h3 mb-0">{% blocktranslate %}{{ hours }} h {{ minutes }} min{% endblocktranslate %}</dd></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><dt class="small fw-normal text-body-secondary">{% translate "Goals" %}</dt><dd class="h3 mb-0">{{ totals.goals }}</dd><dd class="small text-body-secondary mb-0">{% translate "Completed" %}: {{ totals.goals_completed }}</dd></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><dt class="small fw-normal text-body-secondary">{% translate "Topics finished" %}</dt><dd class="h3 mb-0">{{ totals.topics_completed }}</dd><dd class="small text-body-secondary mb-0">{% translate "All topics" %}: {{ totals.topics }}</dd></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><dt class="small fw-normal text-body-secondary">{% translate "Topics still open" %}</dt><dd class="h3 mb-0">{{ totals.topics_pending }}</dd></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><dt class="small fw-normal text-body-secondary">{% translate "Missed sessions" %}</dt><dd class="h3 mb-0">{{ totals.missed_sessions }}</dd>{% if totals.missed_sessions %}<dd class="small mb-0"><a href="{% url 'planner:timetable' %}">{% translate "Choose new times" %}</a></dd>{% endif %}</div></div></div>
+  </dl>
+  <div class="row g-3 mb-4">
+    <section class="col-lg-6" aria-labelledby="week-heading">
+      <div class="card h-100"><div class="card-body">
+        <h2 class="h5" id="week-heading">{% translate "Study minutes in the last 7 days" %}</h2>
+        <div class="chart-box"><canvas id="week-chart" role="img" aria-labelledby="week-heading"></canvas></div>
+        <details class="mt-2">
+          <summary>{% translate "Show as a table" %}</summary>
+          <table class="table table-sm mt-2">
+            <thead><tr><th scope="col">{% translate "Day" %}</th><th scope="col" class="text-end">{% translate "Minutes" %}</th><th scope="col" class="text-end">{% translate "Activities" %}</th></tr></thead>
+            <tbody>{% for day in week %}<tr><th scope="row" class="fw-normal">{{ day.date|date:"l, j F" }}</th><td class="text-end">{{ day.minutes }}</td><td class="text-end">{{ day.activities }}</td></tr>{% endfor %}</tbody>
+          </table>
+        </details>
+      </div></div>
+    </section>
+    <section class="col-lg-6" aria-labelledby="quiz-heading">
+      <div class="card h-100"><div class="card-body">
+        <h2 class="h5" id="quiz-heading">{% translate "Latest quiz results in percent" %}</h2>
+        {% if quizzes %}
+          <div class="chart-box"><canvas id="quiz-chart" role="img" aria-labelledby="quiz-heading"></canvas></div>
+          <details class="mt-2">
+            <summary>{% translate "Show as a table" %}</summary>
+            <table class="table table-sm mt-2">
+              <thead><tr><th scope="col">{% translate "Topic" %}</th><th scope="col">{% translate "Day" %}</th><th scope="col" class="text-end">%</th></tr></thead>
+              <tbody>{% for attempt in quizzes %}<tr><th scope="row" class="fw-normal text-break">{{ attempt.topic.title }}</th><td>{{ attempt.finished_at|date:"j F" }}</td><td class="text-end">{{ attempt.percent }}</td></tr>{% endfor %}</tbody>
+            </table>
+          </details>
+        {% else %}
+          <p class="mb-0">{% translate "You have not finished a quiz yet." %}</p>
+        {% endif %}
+      </div></div>
+    </section>
+  </div>
+  {% include "dashboard/_weak_topics.html" %}
+  {% if goals %}
+    <h2 class="h5">{% translate "Your goals" %}</h2>
+    <div class="row g-3 mb-4">{% for goal in goals %}<div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body"><h3 class="h6 text-break"><a href="{% url 'goals:detail' goal.pk %}">{{ goal.title }}</a></h3>{% include "goals/_progress.html" %}</div></div></div>{% endfor %}</div>
+  {% endif %}
+  <h2 class="h5">{% translate "Badges" %}</h2>
+  <ul class="row g-3 list-unstyled">
+    {% for badge in badges %}
+      <li class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body">
+        <div class="fw-semibold">{{ badge.achievement.local_title }}{% if badge.is_new %} <span class="badge text-bg-primary">{% translate "New" %}</span>{% endif %}</div>
+        <div class="small text-body-secondary">{{ badge.achievement.get_metric_display }}: {{ badge.achievement.threshold }}</div>
+        {% if badge.earned_at %}
+          <div class="mt-2"><span class="badge text-bg-success">{% translate "Earned" %}</span> <span class="small">{{ badge.earned_at|date:"j F Y" }}</span></div>
+        {% else %}
+          <div class="progress mt-2" role="progressbar" aria-label="{{ badge.achievement.local_title }}" aria-valuenow="{{ badge.percent }}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: {{ badge.percent }}%"></div></div>
+          <div class="small mt-1">{{ badge.value }}/{{ badge.achievement.threshold }}</div>
+        {% endif %}
+      </div></div></li>
+    {% endfor %}
+  </ul>
+  {{ chart_data|json_script:"chart-data" }}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha256-SERKgtTty1vsDxll+qzd4Y2cF9swY9BCq62i9wXJ9Uo=" crossorigin="anonymous" defer></script>
+  <script src="{% static 'js/progress-charts.js' %}" defer></script>
+{% endblock %}

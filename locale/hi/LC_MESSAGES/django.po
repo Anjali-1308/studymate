@@ -412,6 +412,14 @@ msgstr "आपकी फ़ोटो सेव हो गई है।"
 msgid "Your profile is saved."
 msgstr "आपकी प्रोफ़ाइल सेव हो गई है।"
 
+#: dashboard/templates/dashboard/_weak_topics.html
+msgid "Worth revising"
+msgstr "दोहराने लायक"
+
+#: dashboard/templates/dashboard/_weak_topics.html
+msgid "Last quiz"
+msgstr "पिछली क्विज़"
+
 #: dashboard/templates/dashboard/home.html templates/base.html
 msgid "Dashboard"
 msgstr "डैशबोर्ड"
@@ -421,7 +429,7 @@ msgstr "डैशबोर्ड"
 msgid "New goal"
 msgstr "नया लक्ष्य"
 
-#: dashboard/templates/dashboard/home.html
+#: dashboard/templates/dashboard/home.html dashboard/templates/dashboard/progress.html
 msgid "Choose new times"
 msgstr "नए समय चुनें"
 
@@ -441,22 +449,24 @@ msgstr "आज कोई सेशन नहीं है।"
 msgid "Open the notes"
 msgstr "नोट्स खोलें"
 
-#: dashboard/templates/dashboard/home.html
-msgid "Worth revising"
-msgstr "दोहराने लायक"
-
-#: dashboard/templates/dashboard/home.html
-msgid "Last quiz"
-msgstr "पिछली क्विज़"
-
-#: dashboard/templates/dashboard/home.html goals/templates/goals/list.html
-#: planner/templates/planner/timetable.html
+#: dashboard/templates/dashboard/home.html dashboard/templates/dashboard/progress.html
+#: goals/templates/goals/list.html planner/templates/planner/timetable.html
 msgid "Your goals"
 msgstr "आपके लक्ष्य"
 
 #: dashboard/templates/dashboard/home.html planner/templates/planner/timetable.html
 msgid "You have no active goals. Create one to start learning."
 msgstr "आपका कोई सक्रिय लक्ष्य नहीं है। सीखना शुरू करने के लिए एक लक्ष्य बनाएँ।"
+
+#: dashboard/templates/dashboard/home.html
+#, python-format
+msgid "Daily streak: %(days)s"
+msgstr "दैनिक स्ट्रीक: %(days)s"
+
+#: dashboard/templates/dashboard/home.html
+#, python-format
+msgid "Points: %(points)s"
+msgstr "अंक: %(points)s"
 
 #: dashboard/templates/dashboard/home.html
 #, python-format
@@ -479,6 +489,152 @@ msgstr "अपनी पढ़ाई की योजना बनाएँ औ�
 #: dashboard/templates/dashboard/landing.html
 msgid "StudyMate is your personal learning and growth platform."
 msgstr "StudyMate सीखने और आगे बढ़ने का आपका अपना प्लेटफ़ॉर्म है।"
+
+#: dashboard/templates/dashboard/progress.html
+msgid "My progress"
+msgstr "मेरी प्रगति"
+
+#: dashboard/templates/dashboard/progress.html gamification/models.py
+msgid "Daily streak"
+msgstr "दैनिक स्ट्रीक"
+
+#: dashboard/templates/dashboard/progress.html
+msgid "Longest"
+msgstr "सबसे लंबी"
+
+#: dashboard/templates/dashboard/progress.html gamification/models.py
+msgid "Weekly streak"
+msgstr "साप्ताहिक स्ट्रीक"
+
+#: dashboard/templates/dashboard/progress.html gamification/models.py
+msgid "Points"
+msgstr "अंक"
+
+#: dashboard/templates/dashboard/progress.html
+msgid "Study time"
+msgstr "पढ़ाई का समय"
+
+#: dashboard/templates/dashboard/progress.html goals/templates/goals/list.html templates/base.html
+msgid "Goals"
+msgstr "लक्ष्य"
+
+#: dashboard/templates/dashboard/progress.html goals/models.py
+#: learning_studio/templates/learning_studio/lesson.html
+#: learning_studio/templates/learning_studio/topic.html planner/models.py
+msgid "Completed"
+msgstr "पूरा हुआ"
+
+#: dashboard/templates/dashboard/progress.html gamification/models.py
+msgid "Topics finished"
+msgstr "पूरे किए गए टॉपिक"
+
+#: dashboard/templates/dashboard/progress.html
+msgid "All topics"
+msgstr "सारे टॉपिक"
+
+#: dashboard/templates/dashboard/progress.html
+msgid "Topics still open"
+msgstr "बाकी टॉपिक"
+
+#: dashboard/templates/dashboard/progress.html planner/templates/planner/_missed.html
+msgid "Missed sessions"
+msgstr "छूटे हुए सेशन"
+
+#: dashboard/templates/dashboard/progress.html
+msgid "Study minutes in the last 7 days"
+msgstr "पिछले 7 दिनों में पढ़ाई के मिनट"
+
+#: dashboard/templates/dashboard/progress.html
+msgid "Show as a table"
+msgstr "टेबल में दिखाएँ"
+
+#: dashboard/templates/dashboard/progress.html
+msgid "Day"
+msgstr "दिन"
+
+#: dashboard/templates/dashboard/progress.html dashboard/views.py
+msgid "Minutes"
+msgstr "मिनट"
+
+#: dashboard/templates/dashboard/progress.html
+msgid "Activities"
+msgstr "गतिविधियाँ"
+
+#: dashboard/templates/dashboard/progress.html
+msgid "Latest quiz results in percent"
+msgstr "हाल की क्विज़ के नतीजे, प्रतिशत में"
+
+#: dashboard/templates/dashboard/progress.html goals/forms.py goals/templates/goals/topic_form.html
+#: planner/forms.py
+msgid "Topic"
+msgstr "टॉपिक"
+
+#: dashboard/templates/dashboard/progress.html
+msgid "You have not finished a quiz yet."
+msgstr "आपने अभी तक कोई क्विज़ पूरी नहीं की है।"
+
+#: dashboard/templates/dashboard/progress.html
+msgid "Badges"
+msgstr "बैज"
+
+#: dashboard/templates/dashboard/progress.html
+msgid "New"
+msgstr "नया"
+
+#: dashboard/templates/dashboard/progress.html
+msgid "Earned"
+msgstr "मिल गया"
+
+#: dashboard/templates/dashboard/progress.html
+#, python-format
+msgid "%(hours)s h %(minutes)s min"
+msgstr "%(hours)s घंटे %(minutes)s मिनट"
+
+#: dashboard/views.py
+msgid "Percent"
+msgstr "प्रतिशत"
+
+#: gamification/models.py planner/templates/planner/session_form.html progress/models.py
+msgid "Study session"
+msgstr "पढ़ाई का सेशन"
+
+#: gamification/models.py learning_studio/models.py progress/models.py
+msgid "Lesson"
+msgstr "पाठ"
+
+#: gamification/models.py
+msgid "Quiz passed"
+msgstr "क्विज़ पास"
+
+#: gamification/models.py learning_studio/templates/learning_studio/flashcards.html
+#: learning_studio/templates/learning_studio/quiz_result.html
+#: learning_studio/templates/learning_studio/topic.html progress/models.py
+msgid "Flashcards"
+msgstr "फ़्लैशकार्ड"
+
+#: gamification/models.py learning_studio/models.py
+msgid "Exercise"
+msgstr "अभ्यास"
+
+#: gamification/models.py
+msgid "Topic finished"
+msgstr "टॉपिक पूरा"
+
+#: gamification/models.py
+msgid "Lessons finished"
+msgstr "पूरे किए गए पाठ"
+
+#: gamification/models.py
+msgid "Quizzes passed"
+msgstr "पास की गई क्विज़"
+
+#: gamification/models.py
+msgid "Exercises solved"
+msgstr "हल किए गए अभ्यास"
+
+#: gamification/models.py
+msgid "Study hours"
+msgstr "पढ़ाई के घंटे"
 
 #: goals/api/views.py goals/topic_views.py
 msgid "This syllabus is not available."
@@ -550,10 +706,6 @@ msgstr "जैसे: Python, Java या अंग्रेज़ी"
 msgid "Study these first (optional)"
 msgstr "पहले ये पढ़ें (वैकल्पिक)"
 
-#: goals/forms.py goals/templates/goals/topic_form.html planner/forms.py
-msgid "Topic"
-msgstr "टॉपिक"
-
 #: goals/forms.py
 msgid "Time needed (minutes)"
 msgstr "ज़रूरी समय (मिनट)"
@@ -586,11 +738,6 @@ msgstr "सक्रिय"
 msgid "Paused"
 msgstr "रुका हुआ"
 
-#: goals/models.py learning_studio/templates/learning_studio/lesson.html
-#: learning_studio/templates/learning_studio/topic.html planner/models.py
-msgid "Completed"
-msgstr "पूरा हुआ"
-
 #: goals/models.py
 msgid "Not started"
 msgstr "शुरू नहीं हुआ"
@@ -621,7 +768,7 @@ msgstr ""
 "आपके सक्रिय लक्ष्यों को रोज़ %(planned)s मिनट चाहिए, लेकिन आपकी सीमा %(limit)s मिनट है। कोई "
 "लक्ष्य रोकें, या अपनी प्रोफ़ाइल में समय बदलें।"
 
-#: goals/templates/goals/_progress.html
+#: goals/templates/goals/_progress.html templates/base.html
 msgid "Progress"
 msgstr "प्रगति"
 
@@ -746,10 +893,6 @@ msgstr "लक्ष्य सेव करें"
 #, python-format
 msgid "%(number)s topics from “%(title)s” will be added. You can change them later."
 msgstr "“%(title)s” के %(number)s टॉपिक जुड़ेंगे। आप उन्हें बाद में बदल सकते हैं।"
-
-#: goals/templates/goals/list.html templates/base.html
-msgid "Goals"
-msgstr "लक्ष्य"
 
 #: goals/templates/goals/list.html
 msgid "Filter by status"
@@ -1009,10 +1152,6 @@ msgstr "गलती ढूँढें"
 msgid "Timed challenge"
 msgstr "समय वाली चुनौती"
 
-#: learning_studio/models.py progress/models.py
-msgid "Lesson"
-msgstr "पाठ"
-
 #: learning_studio/models.py
 msgid "Quiz question"
 msgstr "क्विज़ का सवाल"
@@ -1020,10 +1159,6 @@ msgstr "क्विज़ का सवाल"
 #: learning_studio/models.py
 msgid "Flashcard"
 msgstr "फ़्लैशकार्ड"
-
-#: learning_studio/models.py
-msgid "Exercise"
-msgstr "अभ्यास"
 
 #: learning_studio/models.py
 msgid "Something is wrong"
@@ -1122,12 +1257,6 @@ msgstr "हल दिखाएँ"
 #: learning_studio/templates/learning_studio/exercise.html
 msgid "Next exercise"
 msgstr "अगला अभ्यास"
-
-#: learning_studio/templates/learning_studio/flashcards.html
-#: learning_studio/templates/learning_studio/quiz_result.html
-#: learning_studio/templates/learning_studio/topic.html progress/models.py
-msgid "Flashcards"
-msgstr "फ़्लैशकार्ड"
 
 #: learning_studio/templates/learning_studio/flashcards.html
 msgid "There are no flashcards for this topic yet."
@@ -1665,10 +1794,6 @@ msgid "You need about %(needed)s minutes on each study day; this goal has %(curr
 msgstr "आपको पढ़ाई के हर दिन लगभग %(needed)s मिनट चाहिए; इस लक्ष्य के लिए अभी %(current)s मिनट हैं।"
 
 #: planner/templates/planner/_missed.html
-msgid "Missed sessions"
-msgstr "छूटे हुए सेशन"
-
-#: planner/templates/planner/_missed.html
 msgid "Here is a free time for each one. Nothing changes until you say yes."
 msgstr "हर सेशन के लिए एक खाली समय यहाँ है। आपकी हाँ के बिना कुछ नहीं बदलेगा।"
 
@@ -1710,10 +1835,6 @@ msgstr "वापस लें"
 #, python-format
 msgid "Moved to %(date)s"
 msgstr "नया समय: %(date)s"
-
-#: planner/templates/planner/session_form.html progress/models.py
-msgid "Study session"
-msgstr "पढ़ाई का सेशन"
 
 #: planner/templates/planner/session_form.html
 msgid "Change session"

@@ -13,6 +13,7 @@ from .exceptions import (
 )
 from .models import LearningGoal, LearningTopic, TopicPrerequisite
 from .selectors import goal_for_user, topic_for_user
+from .signals import topic_completed
 
 MAX_TOPICS = 300
 EDITABLE_FIELDS = ("title", "description", "estimated_minutes", "priority")
@@ -79,6 +80,8 @@ def set_status(user, goal_id, topic_id, status):
         topic.status = status
         topic.completed_at = timezone.now() if done else None
         topic.save()
+        if done:
+            topic_completed.send(sender=LearningTopic, user=user, topic=topic)
     return topic
 
 

@@ -9,6 +9,7 @@ from django.utils.translation import gettext_lazy as _
 
 from accounts.models import User
 from accounts.profile_services import get_availability, get_profile
+from gamification.services import award_session, revoke_session
 from goals.models import LearningGoal, LearningTopic
 from goals.selectors import active_goals
 from goals.topic_services import set_status
@@ -156,8 +157,10 @@ def set_done(user, session_id, done, *, studied_minutes=None):
             topic=session.topic,
             minutes=session.studied_minutes,
         )
+        award_session(user, session.pk, session.studied_minutes)
     else:
         remove_activity(user, event_key)
+        revoke_session(user, session.pk)
     return session
 
 

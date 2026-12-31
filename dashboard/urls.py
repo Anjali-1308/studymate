@@ -7,4 +7,5 @@ app_name = "dashboard"
 urlpatterns = [
     path("", views.LandingView.as_view(), name="landing"),
     path("dashboard/", views.HomeView.as_view(), name="home"),
+    path("progress/", views.ProgressView.as_view(), name="progress"),
 ]

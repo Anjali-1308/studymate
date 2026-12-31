@@ -10,6 +10,7 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
 from accounts.models import Level, User
+from gamification.services import Reason, award, topic_key
 from goals.models import LearningGoal, LearningTopic
 from goals.topic_services import set_status
 from progress.models import StudyActivityLog
@@ -165,6 +166,7 @@ def _finish(user, attempt, now):
         topic=attempt.topic,
     )
     if attempt.is_passed:
+        award(user, Reason.QUIZ, topic_key(attempt.topic))
         complete_topic_if_done(user, attempt.topic)
 
 

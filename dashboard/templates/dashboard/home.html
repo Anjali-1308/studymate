@@ -6,6 +6,7 @@
     <h1 class="h3 mb-0">{% blocktranslate with name=user.first_name|default:user.email %}Hello, {{ name }}{% endblocktranslate %}</h1>
     <a class="btn btn-primary" href="{% url 'goals:start' %}">{% translate "New goal" %}</a>
   </div>
+  <p><a href="{% url 'dashboard:progress' %}">{% blocktranslate with days=streaks.daily %}Daily streak: {{ days }}{% endblocktranslate %} · {% blocktranslate %}Points: {{ points }}{% endblocktranslate %}</a></p>
   {% include "goals/_load_warning.html" %}
   {% if missed_count %}
     <div class="alert alert-warning">{% blocktranslate with number=missed_count %}Missed sessions: {{ number }}.{% endblocktranslate %} <a href="{% url 'planner:timetable' %}">{% translate "Choose new times" %}</a></div>
@@ -24,19 +25,7 @@
   {% if note_count %}
     <div class="alert alert-info">{% blocktranslate with number=note_count %}Notes to revise today: {{ number }}.{% endblocktranslate %} <a href="{% url 'learning_studio:notes' %}">{% translate "Open the notes" %}</a></div>
   {% endif %}
-  {% if weak_attempts %}
-    <section class="mb-4" aria-labelledby="weak-heading">
-      <h2 class="h5" id="weak-heading">{% translate "Worth revising" %}</h2>
-      <ul class="list-group">
-        {% for attempt in weak_attempts %}
-          <li class="list-group-item d-flex flex-wrap justify-content-between gap-2">
-            <a href="{% url 'learning_studio:topic' attempt.topic.goal_id attempt.topic_id %}">{{ attempt.topic.title }}</a>
-            <span>{% translate "Last quiz" %}: {{ attempt.score }}/{{ attempt.total }}</span>
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
-  {% endif %}
+  {% include "dashboard/_weak_topics.html" %}
   <h2 class="h5">{% translate "Your goals" %}</h2>
   <div class="row g-3">
     {% for goal in goals %}

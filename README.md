@@ -5,7 +5,7 @@ A personal learning and growth platform, built with Django, Django REST Framewor
 - Requirements: [STUDYMATE_SRS.md](STUDYMATE_SRS.md)
 - Architecture decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-**Status:** Phase 9 of 14 (notes and content management).
+**Status:** Phase 10 of 14 (progress and achievements).
 
 ## Run it locally
 
@@ -170,6 +170,20 @@ All paths start with `/api/v1/timetable/` and need a login. Dates and times you 
 | GET, PATCH, DELETE | `/api/v1/learn/notes/<id>/` | Any of `title`, `body`, `topic` |
 | POST | `/api/v1/learn/notes/<id>/revision/` | `days`: 0, 1, 7 or 30 |
 | POST | `/api/v1/learn/reports/` | `kind`, `object_id`, `reason`, `message` |
+| GET | `/api/v1/progress/` | |
+
+## Points, streaks and badges
+
+| For | Points |
+| --- | --- |
+| Study session | 5 for every full 15 minutes, at most 40 a day |
+| Lesson finished | 20 |
+| Quiz passed, once for each topic | 30 |
+| Flashcards, once a day for each topic | 5 |
+| Exercise solved for the first time | 5 |
+| Topic finished | 50 |
+
+A daily streak counts days with any activity. Only a planned study day without activity ends it. Administrators change badges in the admin site under **Achievements**. The points are in `gamification/services.py`.
 
 ## Managing content
 

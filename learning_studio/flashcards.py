@@ -8,6 +8,7 @@ from django.http import Http404
 from django.utils import timezone
 
 from accounts.models import User
+from gamification.services import Reason, award, topic_key
 from goals.models import LearningTopic
 from goals.topic_services import set_status
 from progress.models import StudyActivityLog
@@ -92,6 +93,7 @@ def review_card(user, topic, slug, *, is_known):
         event_key=f"cards:{topic.pk}:{today}",
         topic=topic,
     )
+    award(user, Reason.FLASHCARDS, topic_key(topic, str(today)))
     if topic.status == LearningTopic.Status.PENDING:
         set_status(user, topic.goal_id, topic.pk, LearningTopic.Status.IN_PROGRESS)
     return progress

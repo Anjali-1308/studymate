@@ -31,6 +31,10 @@
 - The level in games counts different solved exercises, so repeating one exercise does not raise it.
 - `UserNote` is never registered in the admin site, and its text form shows only ids. A test checks both.
 - Reports name the content by kind and id and keep its title, so they stay readable when the content is deleted.
+- `gamification` depends on `progress` and `accounts`. `planner` and `learning_studio` call it; `goals` only sends the signal `topic_completed`.
+- `TopicProgress` and `GoalProgress` from the SRS are not tables: progress is worked out from topics and the activity log, so it can never disagree with them.
+- Point keys use the shared topic, so adding the same topic again gives no new points. There is no ranking between learners.
+- The progress page collects its numbers in `dashboard/progress.py`.
 - AI-written syllabi are postponed. The Gemini API terms exclude services that people under 18 are likely to use.
 - `SyllabusRequest` counts searches without a result. It stores no user.
 - Profile pictures are private and served only by a view to their owner. Nginx must not serve the `media` folder publicly.

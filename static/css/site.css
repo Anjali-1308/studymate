@@ -39,3 +39,16 @@
   border: 1px solid var(--bs-border-color);
   color: var(--bs-body-color);
 }
+
+.flashcard summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.flashcard summary::-webkit-details-marker {
+  display: none;
+}
+
+.flashcard[open] .flashcard-hint {
+  display: none;
+}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n lesson_text %}
+{% block title %}{% translate "Flashcards" %}: {{ topic.title }} | StudyMate{% endblock %}
+{% block content %}
+  <div class="lesson mx-auto">
+    <p><a href="{% url 'learning_studio:topic' topic.goal_id topic.pk %}">← {{ topic.title }}</a></p>
+    <h1 class="h3">{% translate "Flashcards" %}</h1>
+    {% if not card_count %}
+      <p>{% translate "There are no flashcards for this topic yet." %}</p>
+    {% elif state %}
+      <p class="text-body-secondary">{% blocktranslate with number=due_count %}Cards for today: {{ number }}{% endblocktranslate %}</p>
+      <details class="flashcard card" lang="{{ state.card.language }}">
+        <summary class="card-body text-center">
+          <span class="fs-4 d-block mb-3">{{ state.card.front }}</span>
+          <span class="btn btn-outline-primary flashcard-hint">{% translate "Turn the card over" %}</span>
+        </summary>
+        <div class="card-body border-top text-center">
+          <div class="fs-5">{{ state.card.back|lesson_text }}</div>
+          <form class="d-flex justify-content-center flex-wrap gap-2" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="card" value="{{ state.card.slug }}">
+            {% if practise_all %}<input type="hidden" name="all" value="1">{% endif %}
+            <button class="btn btn-warning" type="submit" name="result" value="revision">{% translate "Need revision" %}</button>
+            <button class="btn btn-success" type="submit" name="result" value="known">{% translate "I know it" %}</button>
+          </form>
+        </div>
+      </details>
+    {% else %}
+      <div class="alert alert-success">{% translate "All cards are done for today." %}{% if next_due %} {% blocktranslate with date=next_due|date:"j F" %}The next ones come on {{ date }}.{% endblocktranslate %}{% endif %}</div>
+      <a class="btn btn-outline-primary" href="?all=1">{% translate "Practise all cards anyway" %}</a>
+    {% endif %}
+    {% if difficult %}
+      <h2 class="h5 mt-4">{% translate "Difficult cards" %}</h2>
+      <ul>{% for card in difficult %}<li lang="{{ card.language }}">{{ card.front }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if history %}
+      <h2 class="h5 mt-4">{% translate "Latest reviews" %}</h2>
+      <ul class="list-unstyled">
+        {% for review in history %}
+          <li>{{ review.reviewed_at|date:"j F, g:i A" }} · {% if review.is_known %}{% translate "I know it" %}{% else %}{% translate "Need revision" %}{% endif %}{% if review.front %} · {{ review.front }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+{% endblock %}

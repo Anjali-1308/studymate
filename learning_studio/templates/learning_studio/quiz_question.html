@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n static lesson_text %}
+{% block title %}{% translate "Quiz" %}: {{ topic.title }} | StudyMate{% endblock %}
+{% block content %}
+  <div class="lesson mx-auto" lang="{{ answer.question.language }}">
+    <div class="d-flex justify-content-between mb-2">
+      <span class="text-body-secondary">{% blocktranslate with number=answer.sequence total=attempt.total %}Question {{ number }} of {{ total }}{% endblocktranslate %}</span>
+      {% if seconds_left is not None %}<span class="fw-semibold" id="quiz-timer" role="timer" data-seconds="{{ seconds_left }}">{{ seconds_left }}</span>{% endif %}
+    </div>
+    <div class="progress mb-3" role="progressbar" aria-label="{% translate 'Quiz' %}" aria-valuemin="1" aria-valuenow="{{ answer.sequence }}" aria-valuemax="{{ attempt.total }}">
+      <div class="progress-bar" style="width: {% widthratio answer.sequence attempt.total 100 %}%"></div>
+    </div>
+    <div class="card card-body">
+      {% if answer.answered_at %}
+        <h1 class="h5">{{ answer.question.text }}</h1>
+        {% if answer.question.code %}<pre class="code-block"><code>{{ answer.question.code }}</code></pre>{% endif %}
+        <ul class="list-group mb-3">
+          {% for option in options %}
+            <li class="list-group-item {% if option.is_correct %}list-group-item-success{% elif option == answer.option %}list-group-item-danger{% endif %}">{{ option.text }}{% if option.is_correct %} <span class="badge text-bg-success">{% translate "Right answer" %}</span>{% endif %}{% if option == answer.option %} <span class="badge text-bg-secondary">{% translate "Your answer" %}</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+        <div class="alert {% if answer.is_correct %}alert-success{% else %}alert-warning{% endif %}" role="status">
+          <strong>{% if answer.is_correct %}{% translate "Right." %}{% elif answer.is_late %}{% translate "The time was over." %}{% else %}{% translate "Not yet." %}{% endif %}</strong> {{ answer.question.explanation }}
+        </div>
+        <a class="btn btn-primary" href="{% url 'learning_studio:quiz_attempt' topic.goal_id topic.pk attempt.pk %}">{% if attempt.finished_at %}{% translate "See the result" %}{% else %}{% translate "Next question" %}{% endif %}</a>
+      {% else %}
+        <form method="post" id="quiz-form">
+          {% csrf_token %}
+          <input type="hidden" name="question" value="{{ answer.pk }}">
+          <fieldset>
+            <legend class="h5">{{ answer.question.text }}</legend>
+            {% if answer.question.code %}<pre class="code-block"><code>{{ answer.question.code }}</code></pre>{% endif %}
+            {% for option in options %}
+              <div class="form-check my-2">
+                <input class="form-check-input" type="radio" name="option" id="option-{{ option.pk }}" value="{{ option.pk }}" required>
+                <label class="form-check-label" for="option-{{ option.pk }}">{{ option.text }}</label>
+              </div>
+            {% endfor %}
+          </fieldset>
+          <button class="btn btn-primary mt-3" type="submit">{% translate "Check the answer" %}</button>
+        </form>
+        {% if seconds_left is not None %}<script src="{% static 'js/quiz-timer.js' %}" defer></script>{% endif %}
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,492 @@
+# python.intro
+?out b
+code:
+print("Start")
+* Start
+- "Start"
+- print Start
+why: print() shows the text without the quotation marks. | print() टेक्स्ट को कोटेशन मार्क के बिना दिखाता है।
+?out b
+code:
+# print("One")
+print("Two")
+- One
+* Two
+- One Two
+why: The first line is a comment, so Python ignores it. | पहली लाइन कमेंट है, इसलिए पाइथन उसे अनदेखा करता है।
+?tf b | Python runs the lines of a program from top to bottom. | पाइथन प्रोग्राम की लाइनों को ऊपर से नीचे चलाता है।
+true
+why: The lines run in the order in which they are written. | लाइनें उसी क्रम में चलती हैं जिसमें लिखी हैं।
+? b | What should the name of a Python file end with? | पाइथन फ़ाइल के नाम के अंत में क्या होना चाहिए?
+- .txt
+* .py
+- .exe
+why: Python programs are saved with the ending .py. | पाइथन प्रोग्राम .py के साथ सेव किए जाते हैं।
+? i | print("Hi) gives an error. Why? | print("Hi) एरर देता है। क्यों?
+* The closing quotation mark is missing | बंद करने वाला कोटेशन मार्क नहीं है
+- print must start with a capital letter | print बड़े अक्षर से शुरू होना चाहिए
+- Text cannot be printed | टेक्स्ट प्रिंट नहीं किया जा सकता
+why: Every text needs a quotation mark at the start and at the end. | हर टेक्स्ट की शुरुआत और अंत में कोटेशन मार्क चाहिए।
+?out i
+code:
+print("A", "B")
+- AB
+* A B
+- A, B
+why: print() puts a space between its values. | print() अपने मानों के बीच एक खाली जगह रखता है।
+@ What does print() do? | print() क्या करता है?
+= It shows a value on the screen. | वह मान को स्क्रीन पर दिखाता है।
+@ How do you write a comment? | कमेंट कैसे लिखते हैं?
+= Start it with #. Python ignores the rest of the line. | उसे # से शुरू करें। पाइथन बाकी लाइन को अनदेखा करता है।
+@ What goes around text? | टेक्स्ट के चारों ओर क्या लगता है?
+= Quotation marks, for example "Hello". | कोटेशन मार्क, जैसे "Hello"।
+@ Which key runs a program in IDLE? | IDLE में प्रोग्राम किस बटन से चलता है?
+= F5
+
+# python.variables
+?out b
+code:
+x = 4
+x = 9
+print(x)
+- 4
+* 9
+- 13
+why: The new value replaces the old one. | नया मान पुराने की जगह ले लेता है।
+?out b
+code:
+name = "Ravi"
+print("name")
+- Ravi
+* name
+- An error | एरर
+why: Inside quotation marks, name is plain text and not the variable. | कोटेशन मार्क के अंदर name सादा टेक्स्ट है, वेरिएबल नहीं।
+?tf b | age and Age are the same variable. | age और Age एक ही वेरिएबल हैं।
+false
+why: Python treats capital and small letters as different. | पाइथन बड़े और छोटे अक्षरों को अलग मानता है।
+? b | Which line stores 10 in total? | कौन सी लाइन total में 10 रखती है?
+* total = 10
+- 10 = total
+- total == 10
+why: The name stands on the left and the value on the right. | नाम बाईं ओर और मान दाईं ओर होता है।
+? i | How do you read a whole number from the user? | यूज़र से पूर्ण संख्या कैसे लेते हैं?
+- input("Age: ")
+* int(input("Age: "))
+- input(int("Age: "))
+why: input() gives text, and int() around it makes a number. | input() टेक्स्ट देता है, और उसके बाहर int() उसे संख्या बनाता है।
+?out i
+code:
+a = 2
+b = a
+a = 5
+print(b)
+* 2
+- 5
+- 7
+why: b received the value 2. Changing a later does not change b. | b को मान 2 मिला था। बाद में a बदलने से b नहीं बदलता।
+@ What is a variable? | वेरिएबल क्या है?
+= A name for a value. | किसी मान का नाम।
+@ What type does input() always give? | input() हमेशा कौन सा टाइप देता है?
+= Text (str). | टेक्स्ट (str)।
+@ How do you put a variable into text? | टेक्स्ट के अंदर वेरिएबल कैसे लिखते हैं?
+= With an f-string: f"Hello {name}" | f-string से: f"Hello {name}"
+@ May a variable name start with a digit? | क्या वेरिएबल का नाम अंक से शुरू हो सकता है?
+= No. It starts with a letter or _. | नहीं। वह अक्षर या _ से शुरू होता है।
+
+# python.types
+?out b
+code:
+print(7 // 2)
+- 3.5
+* 3
+- 1
+why: // gives only the whole part of the division. | // भाग का सिर्फ़ पूर्ण हिस्सा देता है।
+?out b
+code:
+print(10 % 3)
+* 1
+- 3
+- 0
+why: 3 goes into 10 three times, and 1 is left over. | 10 में 3 तीन बार जाता है और 1 बचता है।
+?tf b | 6 / 2 gives the decimal number 3.0. | 6 / 2 का जवाब दशमलव संख्या 3.0 है।
+true
+why: A single / always gives a decimal number. | एक / हमेशा दशमलव संख्या देता है।
+? b | What is the type of "25"? | "25" का टाइप क्या है?
+- int
+* str
+- float
+why: The quotation marks make it text. | कोटेशन मार्क इसे टेक्स्ट बनाते हैं।
+?out i
+code:
+print("ab" * 2)
+* abab
+- ab2
+- An error | एरर
+why: * repeats text. | * टेक्स्ट को दोहराता है।
+? i | Why does "Age: " + 20 give an error? | "Age: " + 20 एरर क्यों देता है?
+* Text and a number cannot be added | टेक्स्ट और संख्या को जोड़ा नहीं जा सकता
+- 20 is too large | 20 बहुत बड़ा है
+- + works only with text | + सिर्फ़ टेक्स्ट के साथ चलता है
+why: Convert the number first: "Age: " + str(20). | पहले संख्या को बदलें: "Age: " + str(20)।
+@ What does % give? | % क्या देता है?
+= The remainder of a division. | भाग का शेषफल।
+@ What does ** mean? | ** का मतलब क्या है?
+= To the power of: 2 ** 3 is 8. | घात: 2 ** 3 का मान 8 है।
+@ Which two values can a bool have? | bool के दो मान कौन से हैं?
+= True and False | True और False
+@ How do you turn "5" into a number? | "5" को संख्या कैसे बनाते हैं?
+= int("5")
+
+# python.conditions
+?out b
+code:
+if 5 > 8:
+    print("Yes")
+else:
+    print("No")
+- Yes
+* No
+- Yes No
+why: 5 is not greater than 8, so the else block runs. | 5, 8 से बड़ा नहीं है, इसलिए else वाला ब्लॉक चलता है।
+? b | Which sign checks whether two values are equal? | दो मान बराबर हैं या नहीं, यह कौन सा चिह्न जाँचता है?
+- =
+* ==
+- !=
+why: == compares, and = stores a value. | == तुलना करता है, और = मान रखता है।
+?tf b | An if statement always needs an else. | if के साथ else हमेशा ज़रूरी है।
+false
+why: Without else, Python simply goes on when the condition is false. | else न हो तो शर्त गलत होने पर पाइथन आगे बढ़ जाता है।
+? b | What stands at the end of an if line? | if वाली लाइन के अंत में क्या होता है?
+* :
+- ;
+- .
+why: The colon starts the block that belongs to the condition. | कोलन से शर्त का ब्लॉक शुरू होता है।
+?out i
+code:
+x = 15
+if x > 10:
+    print("A")
+elif x > 5:
+    print("B")
+* A
+- B
+- A B
+why: Only the first true condition runs, although 15 is also more than 5. | सिर्फ़ पहली सही शर्त चलती है, भले ही 15, 5 से भी बड़ा है।
+?out i
+code:
+print(True and not False)
+* True
+- False
+- An error | एरर
+why: not False is True, and True and True is True. | not False का मान True है, और True and True भी True है।
+@ When does an else block run? | else वाला ब्लॉक कब चलता है?
+= When all conditions before it are false. | जब उससे पहले की सारी शर्तें गलत हों।
+@ When is "a and b" true? | "a and b" कब सही होता है?
+= Only when both are true. | सिर्फ़ जब दोनों सही हों।
+@ When is "a or b" true? | "a or b" कब सही होता है?
+= When at least one of them is true. | जब उनमें से कम से कम एक सही हो।
+@ What does != mean? | != का मतलब क्या है?
+= Not equal. | बराबर नहीं।
+
+# python.loops
+?out b
+code:
+total = 0
+for n in range(1, 4):
+    total = total + n
+print(total)
+* 6
+- 10
+- 4
+why: range(1, 4) gives 1, 2 and 3, and their sum is 6. | range(1, 4) से 1, 2 और 3 मिलते हैं, और उनका जोड़ 6 है।
+? b | How often does "for i in range(5):" repeat? | "for i in range(5):" कितनी बार दोहराता है?
+- 4
+* 5
+- 6
+why: range(5) gives 0, 1, 2, 3 and 4: five numbers. | range(5) से 0, 1, 2, 3 और 4 मिलते हैं: पाँच संख्याएँ।
+?tf b | range(2, 6) contains the number 6. | range(2, 6) में संख्या 6 शामिल है।
+false
+why: range stops before the second number. | range दूसरी संख्या से पहले रुक जाता है।
+? b | Which word ends a loop at once? | कौन सा शब्द लूप को तुरंत खत्म करता है?
+- continue
+* break
+- stop
+why: break leaves the loop; continue only skips to the next round. | break लूप से बाहर ले आता है; continue सिर्फ़ अगली बार पर जाता है।
+?out i
+code:
+n = 1
+while n < 20:
+    n = n * 3
+print(n)
+- 9
+* 27
+- 20
+why: n becomes 3, 9 and 27. Then n < 20 is false. | n का मान 3, 9 और 27 होता है। तब n < 20 गलत हो जाता है।
+?out i
+code:
+count = 0
+for n in [1, 2, 3, 4]:
+    if n % 2 == 0:
+        continue
+    count = count + 1
+print(count)
+- 4
+* 2
+- 0
+why: continue skips the even numbers, so only 1 and 3 are counted. | continue सम संख्याओं को छोड़ देता है, इसलिए सिर्फ़ 1 और 3 गिने जाते हैं।
+@ When do you use for, and when while? | for कब और while कब लगाते हैं?
+= for goes through items; while repeats as long as a condition is true. | for एक-एक चीज़ पर चलता है; while शर्त सही रहने तक दोहराता है।
+@ Which numbers does range(3) give? | range(3) से कौन सी संख्याएँ मिलती हैं?
+= 0, 1 and 2 | 0, 1 और 2
+@ What does continue do? | continue क्या करता है?
+= It skips the rest of this round. | इस बार का बाकी हिस्सा छोड़ देता है।
+@ How do you stop a loop that never ends? | कभी न रुकने वाले लूप को कैसे रोकते हैं?
+= Press Ctrl and C. | Ctrl और C दबाएँ।
+
+# python.strings
+?out b
+code:
+print("Mumbai"[0])
+* M
+- u
+- 0
+why: Counting starts at 0. | गिनती 0 से शुरू होती है।
+?out b
+code:
+print(len("book"))
+- 3
+* 4
+- 5
+why: len() counts the characters: b, o, o, k. | len() अक्षर गिनता है: b, o, o, k।
+?tf b | word[-1] is the last character of word. | word[-1], word का आखिरी अक्षर है।
+true
+why: Negative positions count from the end. | ऋण वाली जगहें अंत से गिनी जाती हैं।
+? b | Which method makes all letters small? | कौन सा मेथड सारे अक्षर छोटे करता है?
+- upper()
+* lower()
+- small()
+why: lower() gives small letters and upper() capital letters. | lower() छोटे अक्षर देता है और upper() बड़े।
+?out i
+code:
+print("computer"[0:4])
+* comp
+- compu
+- com
+why: The slice contains positions 0 to 3. Position 4 is not included. | टुकड़े में जगह 0 से 3 तक के अक्षर हैं। जगह 4 शामिल नहीं है।
+?out i
+code:
+print(len("a b c".split()))
+- 5
+* 3
+- 1
+why: split() cuts at the spaces and gives a list of 3 parts. | split() खाली जगह पर काटता है और 3 हिस्सों की लिस्ट देता है।
+@ At which number do positions start? | जगह की गिनती किस संख्या से शुरू होती है?
+= At 0. | 0 से।
+@ What does strip() do? | strip() क्या करता है?
+= It removes spaces at the start and the end. | शुरुआत और अंत की खाली जगह हटाता है।
+@ Does text.upper() change text itself? | क्या text.upper() खुद text को बदलता है?
+= No, it gives a new string. | नहीं, वह नई स्ट्रिंग देता है।
+@ What does split(",") give? | split(",") क्या देता है?
+= A list of the parts between the commas. | कॉमा के बीच के हिस्सों की लिस्ट।
+
+# python.lists
+?out b
+code:
+a = [5, 6, 7]
+print(a[1])
+- 5
+* 6
+- 7
+why: Position 1 is the second value. | जगह 1 पर दूसरा मान है।
+?out b
+code:
+a = [1, 2]
+a.append(9)
+print(len(a))
+- 2
+* 3
+- 9
+why: append() adds one value, so the list has three. | append() एक मान जोड़ता है, इसलिए लिस्ट में तीन मान हैं।
+?tf b | A tuple can be changed after it is made. | टपल को बनाने के बाद बदला जा सकता है।
+false
+why: Lists can change, tuples cannot. | लिस्ट बदल सकती है, टपल नहीं।
+? b | Which brackets make a list? | लिस्ट किस ब्रैकेट से बनती है?
+- ( )
+* [ ]
+- { }
+why: Square brackets make a list and round ones a tuple. | चौकोर ब्रैकेट से लिस्ट बनती है और गोल से टपल।
+?out i
+code:
+a = [3, 1, 2]
+b = sorted(a)
+print(a)
+* [3, 1, 2]
+- [1, 2, 3]
+- [3, 2, 1]
+why: sorted() gives a new list and leaves a as it was. | sorted() नई लिस्ट देता है और a वैसी ही रहती है।
+?out i
+code:
+a = [1, 2]
+b = a
+b.append(3)
+print(a)
+- [1, 2]
+* [1, 2, 3]
+- [3]
+why: a and b are two names for the same list. | a और b एक ही लिस्ट के दो नाम हैं।
+@ How do you add a value at the end of a list? | लिस्ट के आखिर में मान कैसे जोड़ते हैं?
+= my_list.append(value)
+@ How do you check whether 5 is in a list? | 5 लिस्ट में है या नहीं, कैसे जाँचते हैं?
+= 5 in my_list
+@ How does a tuple differ from a list? | टपल लिस्ट से कैसे अलग है?
+= It uses ( ) and cannot be changed. | वह ( ) में लिखा जाता है और बदला नहीं जा सकता।
+@ How do you make a real copy of a list? | लिस्ट की असली कॉपी कैसे बनाते हैं?
+= my_list.copy()
+
+# python.dicts
+?out b
+code:
+ages = {"Asha": 20, "Ravi": 25}
+print(ages["Ravi"])
+- 20
+* 25
+- Ravi
+why: The key "Ravi" leads to the value 25. | की "Ravi" से मान 25 मिलता है।
+?out b
+code:
+print(len({"a": 1, "b": 2}))
+* 2
+- 4
+- 1
+why: len() counts the pairs. | len() जोड़े गिनता है।
+?tf b | A key can appear twice in the same dictionary. | एक ही डिक्शनरी में कोई की दो बार हो सकती है।
+false
+why: A second value for the same key replaces the first. | उसी की का दूसरा मान पहले की जगह ले लेता है।
+? b | What does a set do with repeated values? | सेट दोहराए गए मानों का क्या करता है?
+* It keeps each value once | हर मान को एक बार रखता है
+- It gives an error | एरर देता है
+- It keeps all of them | सबको रखता है
+why: A set never contains the same value twice. | सेट में एक मान कभी दो बार नहीं होता।
+?out i
+code:
+d = {"x": 1}
+print(d.get("y", 0))
+- 1
+* 0
+- An error | एरर
+why: "y" is missing, so get() gives the second value, 0. | "y" मौजूद नहीं है, इसलिए get() दूसरा मान 0 देता है।
+? i | Which one gives keys and values together in a loop? | लूप में की और मान एक साथ कौन देता है?
+- d.keys()
+- d.values()
+* d.items()
+why: items() gives pairs, such as for key, value in d.items(). | items() जोड़े देता है, जैसे for key, value in d.items()।
+@ What does a dictionary connect? | डिक्शनरी किसे जोड़ती है?
+= Keys with values. | की को मान से।
+@ How do you add the pair "city" and "Pune" to d? | d में "city" और "Pune" का जोड़ा कैसे जोड़ते हैं?
+= d["city"] = "Pune"
+@ Why is get() useful? | get() क्यों काम का है?
+= It gives no error when the key is missing. | की न होने पर वह एरर नहीं देता।
+@ How do you remove repeated values from a list? | लिस्ट से दोहराए गए मान कैसे हटाते हैं?
+= set(my_list) keeps each value once. | set(my_list) हर मान को एक बार रखता है।
+
+# python.functions
+?out b
+code:
+def double(n):
+    return n * 2
+
+print(double(4))
+- 4
+* 8
+- 42
+why: n is 4, and the function returns 4 * 2. | n का मान 4 है, और फ़ंक्शन 4 * 2 वापस देता है।
+? b | Which word starts a new function? | नया फ़ंक्शन किस शब्द से शुरू होता है?
+* def
+- function
+- return
+why: def is followed by the name and the brackets. | def के बाद नाम और ब्रैकेट आते हैं।
+?tf b | The code in a function runs as soon as Python reads def. | def पढ़ते ही फ़ंक्शन के अंदर का कोड चल जाता है।
+false
+why: It runs only when the function is called. | वह तभी चलता है जब फ़ंक्शन को बुलाया जाता है।
+? b | What does return do? | return क्या करता है?
+- It shows a value on the screen | मान स्क्रीन पर दिखाता है
+* It gives a value back and ends the function | मान वापस देता है और फ़ंक्शन खत्म करता है
+- It starts the function again | फ़ंक्शन दोबारा शुरू करता है
+why: Showing a value is the job of print(). | मान दिखाना print() का काम है।
+?out i
+code:
+def add(a, b=10):
+    return a + b
+
+print(add(5, 1))
+- 15
+* 6
+- 16
+why: b is given here, so the default value 10 is not used. | यहाँ b दिया गया है, इसलिए डिफ़ॉल्ट मान 10 काम नहीं आता।
+?out i
+code:
+def hello():
+    x = 1
+
+print(hello())
+- 1
+* None
+- x
+why: A function without return gives back None. | return के बिना फ़ंक्शन None वापस देता है।
+@ What is a parameter? | पैरामीटर क्या है?
+= A name in the brackets of def that receives a value. | def के ब्रैकेट में लिखा नाम, जिसे मान मिलता है।
+@ How do print() and return differ? | print() और return में क्या फ़र्क है?
+= print() only shows a value, return gives it back. | print() मान सिर्फ़ दिखाता है, return वापस देता है।
+@ What is a default value? | डिफ़ॉल्ट मान क्या है?
+= The value a parameter has when you give none. | वह मान जो कुछ न देने पर पैरामीटर को मिलता है।
+@ Can you use a variable from inside a function outside it? | क्या फ़ंक्शन के अंदर का वेरिएबल बाहर इस्तेमाल हो सकता है?
+= No. Give it back with return. | नहीं। उसे return से वापस दें।
+
+# python.first-project
+?out b
+code:
+marks = {"maths": 60, "science": 80}
+print(sum(marks.values()) / len(marks))
+- 140
+* 70.0
+- 2
+why: The sum is 140, and there are 2 subjects. | जोड़ 140 है, और विषय 2 हैं।
+?tf b | Running a program after every small step makes errors easier to find. | हर छोटे चरण के बाद प्रोग्राम चलाने से गलतियाँ ढूँढना आसान होता है।
+true
+why: The error is most likely in the part you have just written. | गलती ज़्यादातर उसी हिस्से में होती है जो आपने अभी लिखा है।
+? b | Which line of an error message do you read first? | एरर संदेश की कौन सी लाइन पहले पढ़ते हैं?
+- The first | पहली
+* The last | आखिरी
+why: The last line names the kind of error. | आखिरी लाइन गलती का प्रकार बताती है।
+? b | Which part suits storing marks by subject best? | विषय के हिसाब से अंक रखने के लिए सबसे सही क्या है?
+* A dictionary | डिक्शनरी
+- A loop | लूप
+- A condition | शर्त
+why: A dictionary connects each subject with its marks. | डिक्शनरी हर विषय को उसके अंकों से जोड़ती है।
+?out i
+code:
+print(f"{66.666:.1f}")
+- 66.6
+* 66.7
+- 67
+why: .1f rounds to one digit after the decimal point. | .1f दशमलव के बाद एक अंक तक पूर्णांकित करता है।
+?out i
+code:
+def grade(value):
+    if value >= 80:
+        return "A"
+    return "B"
+
+print(grade(80))
+* A
+- B
+- A B
+why: 80 is at least 80, and return ends the function there. | 80, 80 के बराबर है, और return वहीं फ़ंक्शन खत्म कर देता है।
+@ What happens when you divide by zero? | शून्य से भाग देने पर क्या होता है?
+= The program stops with a ZeroDivisionError. | प्रोग्राम ZeroDivisionError देकर रुक जाता है।
+@ What does :.1f do in an f-string? | f-string में :.1f क्या करता है?
+= It shows one digit after the decimal point. | दशमलव के बाद एक अंक दिखाता है।
+@ How do you work out an average? | औसत कैसे निकालते हैं?
+= sum(values) / len(values)
+@ Why split a program into functions? | प्रोग्राम को फ़ंक्शन में क्यों बाँटते हैं?
+= Each part is easier to test and to use again. | हर हिस्से को जाँचना और दोबारा इस्तेमाल करना आसान होता है।

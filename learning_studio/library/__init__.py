@@ -17,7 +17,7 @@ FOLDER = Path(__file__).parent
 KINDS = {"text", "example", "diagram", "key_points", "summary", "check"}
 
 
-def _pair(text):
+def pair(text):
     """English and Hindi, separated by " | ". One value serves both languages."""
     english, _, hindi = text.partition(" | ")
     return {"en": english.strip(), "hi": (hindi or english).strip()}
@@ -30,7 +30,7 @@ def read_course(path):
         if match := re.match(r"# (\S+) \| (.+)", line):
             # A code line may start with "#" too, so the subject.topic part is required.
             if re.fullmatch(r"[a-z0-9-]+\.[a-z0-9-]+", match[1]):
-                lesson = {"topic": match[1], "title": _pair(match[2]), "sections": []}
+                lesson = {"topic": match[1], "title": pair(match[2]), "sections": []}
                 lessons.append(lesson)
                 section = block = None
                 continue
@@ -39,7 +39,7 @@ def read_course(path):
                 raise ValueError(f"{path.name}:{number}: unknown kind {match[1]}")
             section = {
                 "kind": match[1],
-                "title": _pair(match[2] or ""),
+                "title": pair(match[2] or ""),
                 "body": {"en": [], "hi": []},
                 "code": [],
                 "output": [],
@@ -58,9 +58,9 @@ def read_course(path):
         elif line.startswith(("* ", "- ")) and section and section["kind"] == "check":
             if line.startswith("* "):
                 section["answer"] = len(section["options"])
-            section["options"].append(_pair(line[2:]))
+            section["options"].append(pair(line[2:]))
         elif line.startswith("why: "):
-            section["why"] = _pair(line[5:])
+            section["why"] = pair(line[5:])
         elif line.strip():
             raise ValueError(f"{path.name}:{number}: cannot read {line!r}")
     for lesson in lessons:

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Quiz" %}: {{ topic.title }} | StudyMate{% endblock %}
+{% block content %}
+  <div class="lesson mx-auto">
+    <p><a href="{% url 'learning_studio:topic' topic.goal_id topic.pk %}">← {{ topic.title }}</a></p>
+    <h1 class="h3">{% translate "Quiz" %}</h1>
+    {% if open_attempt %}
+      <div class="alert alert-info">{% translate "You have an unfinished quiz." %} <a href="{% url 'learning_studio:quiz_attempt' topic.goal_id topic.pk open_attempt.pk %}">{% translate "Continue" %}</a></div>
+    {% endif %}
+    {% if levels %}
+      <form class="card card-body mb-4" method="post">
+        {% csrf_token %}
+        <label class="form-label" for="level">{% translate "Level" %}</label>
+        <select class="form-select mb-3" name="level" id="level">
+          <option value="">{% translate "All levels" %}</option>
+          {% for value, label in levels %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+        </select>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" name="timed" id="timed">
+          <label class="form-check-label" for="timed">{% blocktranslate %}With a timer: {{ question_seconds }} seconds for each question{% endblocktranslate %}</label>
+        </div>
+        <button class="btn btn-primary" type="submit">{% translate "Start the quiz" %}</button>
+      </form>
+    {% else %}
+      <p>{% translate "There is no quiz for this topic yet." %}</p>
+    {% endif %}
+    {% if attempts %}
+      <h2 class="h5">{% translate "Your results" %}</h2>
+      <ul class="list-group">
+        {% for attempt in attempts %}
+          <li class="list-group-item d-flex flex-wrap justify-content-between gap-2">
+            <a href="{% url 'learning_studio:quiz_attempt' topic.goal_id topic.pk attempt.pk %}">{{ attempt.finished_at|date:"j F Y, g:i A" }}</a>
+            <span>{{ attempt.score }}/{{ attempt.total }}{% if attempt.level %} · {{ attempt.get_level_display }}{% endif %}
+              <span class="badge {% if attempt.is_passed %}text-bg-success{% else %}text-bg-warning{% endif %}">{{ attempt.percent }}%</span></span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+{% endblock %}

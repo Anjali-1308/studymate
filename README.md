@@ -5,7 +5,7 @@ A personal learning and growth platform, built with Django, Django REST Framewor
 - Requirements: [STUDYMATE_SRS.md](STUDYMATE_SRS.md)
 - Architecture decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-**Status:** Phase 6 of 14 (Learning Studio: lessons).
+**Status:** Phase 7 of 14 (quiz and flashcards).
 
 ## Run it locally
 
@@ -71,7 +71,7 @@ python manage.py load_starter_lessons             # after load_starter_syllabus
 python manage.py load_starter_lessons --publish   # local development only
 ```
 
-The first course is Python for beginners: 10 lessons in English and Hindi. AI wrote them, so they load as drafts. In the admin site under **Topic contents**, open **Read it as a learner**, then run **Mark selected lessons as reviewed** and **Publish selected lessons**. New lessons go into a text file in `learning_studio/library/`; its `__init__.py` explains the format.
+The first course is Python for beginners, in English and Hindi: 10 lessons, 60 quiz questions and 40 flashcards. AI wrote them, so they load as drafts. In the admin site under **Learning_Studio**, read them, then run **Mark selected items as reviewed** and **Publish selected items**. New content goes into the text files in `learning_studio/library/` and its folder `practice`; each `__init__.py` explains the format.
 
 ## Test
 
@@ -159,6 +159,9 @@ All paths start with `/api/v1/timetable/` and need a login. Dates and times you 
 | --- | --- | --- |
 | GET | `/api/v1/learn/<goal>/<topic>/` | |
 | GET, POST | `/api/v1/learn/<goal>/<topic>/<slug>/` | For POST, `answers`: `{"<section id>": <option index>}` |
+| GET, POST | `/api/v1/learn/<goal>/<topic>/quiz/` | For POST: `level`, `is_timed` |
+| GET, POST | `/api/v1/learn/<goal>/<topic>/quiz/<id>/` | For POST: `question`, `option` |
+| GET, POST | `/api/v1/learn/<goal>/<topic>/cards/` | For POST: `card`, `is_known` |
 
 ## Known limitations
 

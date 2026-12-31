@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Quiz result" %}: {{ topic.title }} | StudyMate{% endblock %}
+{% block content %}
+  <div class="lesson mx-auto">
+    <p><a href="{% url 'learning_studio:topic' topic.goal_id topic.pk %}">← {{ topic.title }}</a></p>
+    <h1 class="h3">{% translate "Quiz result" %}</h1>
+    <p class="display-5">{{ attempt.score }}/{{ attempt.total }} <span class="fs-4 text-body-secondary">{{ attempt.percent }}%</span></p>
+    {% if attempt.is_passed %}
+      <div class="alert alert-success">{% translate "Well done, you passed the quiz." %}{% if topic.status == "completed" %} {% translate "This topic is finished." %}{% endif %}</div>
+    {% else %}
+      <div class="alert alert-warning">{% blocktranslate %}Below {{ pass_percent }} percent: it is worth revising this topic. Read the lesson again, practise the flashcards, and then try once more.{% endblocktranslate %}</div>
+    {% endif %}
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <a class="btn btn-primary" href="{% url 'learning_studio:quiz' topic.goal_id topic.pk %}">{% translate "New quiz" %}</a>
+      <a class="btn btn-outline-primary" href="{% url 'learning_studio:flashcards' topic.goal_id topic.pk %}">{% translate "Flashcards" %}</a>
+      <a class="btn btn-outline-primary" href="{% url 'learning_studio:topic' topic.goal_id topic.pk %}">{% translate "Lessons" %}</a>
+    </div>
+    <ol class="list-group list-group-numbered">
+      {% for answer in answers %}
+        <li class="list-group-item" lang="{{ answer.question.language }}">
+          <span class="badge {% if answer.is_correct %}text-bg-success{% else %}text-bg-warning{% endif %}">{% if answer.is_correct %}{% translate "Right." %}{% else %}{% translate "Not yet." %}{% endif %}</span>
+          <strong>{{ answer.question.text }}</strong>
+          {% if answer.question.code %}<pre class="code-block mt-2"><code>{{ answer.question.code }}</code></pre>{% endif %}
+          <div>{% translate "Your answer" %}: {{ answer.option.text|default:"–" }}</div>
+          {% if not answer.is_correct %}{% for option in answer.question.options.all %}{% if option.is_correct %}<div>{% translate "Right answer" %}: {{ option.text }}</div>{% endif %}{% endfor %}{% endif %}
+          <div class="text-body-secondary">{{ answer.question.explanation }}</div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+{% endblock %}

@@ -12,6 +12,16 @@ class StudioError(Exception):
         return str(self.message)
 
 
+class NoQuestions(StudioError):
+    code = "no_questions"
+    message = _("There are no quiz questions of this level yet.")
+
+
+class ChooseAnAnswer(StudioError):
+    code = "choose_an_answer"
+    message = _("Choose an answer.")
+
+
 class AnswersMissing(StudioError):
     code = "answers_missing"
     message = _("Answer every question first.")

@@ -11,6 +11,8 @@ class StudyActivityLog(models.Model):
     class Kind(models.TextChoices):
         SESSION = "session", _("Study session")
         LESSON = "lesson", _("Lesson")
+        QUIZ = "quiz", _("Quiz")
+        FLASHCARDS = "flashcards", _("Flashcards")
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="activity_log"

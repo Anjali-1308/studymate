@@ -6,7 +6,7 @@ from django.views.generic import View
 
 from goals.selectors import goal_for_user, topic_for_user
 
-from . import selectors, services
+from . import flashcards, quiz, selectors, services
 from .exceptions import StudioError
 from .models import TopicContent
 
@@ -30,6 +30,7 @@ class TopicView(LoginRequiredMixin, View):
     def get(self, request, goal_id, topic_id):
         topic = topic_for_user(request.user, goal_id, topic_id)
         lessons = selectors.lesson_statuses(request.user, topic)
+        cards = flashcards.card_states(request.user, topic)
         return render(
             request,
             "learning_studio/topic.html",
@@ -37,6 +38,10 @@ class TopicView(LoginRequiredMixin, View):
                 "goal": goal_for_user(request.user, goal_id),
                 "topic": topic,
                 "lessons": lessons,
+                "has_quiz": bool(quiz.questions_for_topic(topic)),
+                "last_quiz": quiz.finished_attempts(request.user, topic).first(),
+                "card_count": len(cards),
+                "due_count": sum(item.is_due for item in cards),
                 "all_done": bool(lessons) and all(item.is_completed for item in lessons),
             },
         )

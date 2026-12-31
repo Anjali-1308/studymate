@@ -22,7 +22,10 @@
 - The scheduling rules are plain Python in `planner/scheduler.py`, without Django.
 - The generator never exceeds the daily limit. A manual change may, after a warning.
 - A lesson counts as completed when all its checks are answered correctly, in any language. Opening it is not enough.
-- The learner decides when a topic is done; finishing all lessons only suggests it.
+- A topic is finished automatically when all its lessons are done and one quiz reached 60 percent. The learner can also mark it, or open it again, at any time.
+- Quiz scores are kept apart from progress. If the latest quiz of a topic is below 60 percent, the dashboard suggests revising it.
+- The server measures the time for a quiz question. Reloading the page does not start it again.
+- A flashcard that is known comes back after 1, 3, 7, 14 and 30 days; "need revision" brings it back the same day.
 - `progress.record_activity()` is the one place that logs finished activities. Its event key prevents double counting.
 - AI-written syllabi are postponed. The Gemini API terms exclude services that people under 18 are likely to use.
 - `SyllabusRequest` counts searches without a result. It stores no user.

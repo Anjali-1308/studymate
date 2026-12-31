@@ -3,6 +3,7 @@ from django.shortcuts import redirect
 from django.views.generic import TemplateView
 
 from goals import selectors
+from learning_studio.quiz import weak_topics
 from planner.selectors import local_today, open_missed_sessions, sessions_between
 from planner.services import mark_missed
 
@@ -27,6 +28,7 @@ class HomeView(LoginRequiredMixin, TemplateView):
             goals=selectors.active_goals(user),
             daily_load=selectors.daily_load(user),
             sessions=sessions_between(user, today, today),
+            weak_attempts=weak_topics(user),
             missed_count=open_missed_sessions(user).count(),
             **kwargs,
         )

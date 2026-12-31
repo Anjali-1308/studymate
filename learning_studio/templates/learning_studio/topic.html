@@ -23,8 +23,26 @@
       {% endif %}
     </div>
   </section>
+  {% if has_quiz or card_count %}
+    <div class="row g-3 mb-4">
+      {% if card_count %}
+        <div class="col-md-6"><section class="card h-100"><div class="card-body">
+          <h2 class="h5">{% translate "Flashcards" %}</h2>
+          <p>{% blocktranslate with number=due_count %}Cards for today: {{ number }}{% endblocktranslate %}</p>
+          <a class="btn btn-outline-primary" href="{% url 'learning_studio:flashcards' goal.pk topic.pk %}">{% translate "Open the flashcards" %}</a>
+        </div></section></div>
+      {% endif %}
+      {% if has_quiz %}
+        <div class="col-md-6"><section class="card h-100"><div class="card-body">
+          <h2 class="h5">{% translate "Quiz" %}</h2>
+          <p>{% if last_quiz %}{% translate "Last result" %}: {{ last_quiz.score }}/{{ last_quiz.total }}{% else %}{% translate "Not tried yet" %}{% endif %}</p>
+          <a class="btn btn-outline-primary" href="{% url 'learning_studio:quiz' goal.pk topic.pk %}">{% translate "Open the quiz" %}</a>
+        </div></section></div>
+      {% endif %}
+    </div>
+  {% endif %}
   {% if all_done and topic.status != "completed" %}
-    <div class="alert alert-success">{% translate "You have finished all lessons of this topic. If you feel sure, mark the topic as done." %}</div>
+    <div class="alert alert-success">{% if has_quiz %}{% translate "You have finished all lessons. Pass the quiz to finish this topic, or mark it as done yourself." %}{% else %}{% translate "You have finished all lessons of this topic. If you feel sure, mark the topic as done." %}{% endif %}</div>
   {% endif %}
   <div class="d-flex flex-wrap gap-2">
     <form method="post" action="{% url 'planner:study_now' goal.pk topic.pk %}">

@@ -12,19 +12,23 @@ class LessonStatus:
     is_completed: bool
 
 
-def lessons_for_topic(topic):
-    """Published lessons for a learner's topic, each in the best available language."""
-    if topic.catalog_topic_id is None:
-        return []
+def in_best_language(items):
+    """One item for each slug: in the learner's language, else in English, else in any."""
     order = [get_language(), "en"]
     best = {}
-    for lesson in TopicContent.objects.filter(topic_id=topic.catalog_topic_id, is_published=True):
-        rank = order.index(lesson.language) if lesson.language in order else len(order)
-        if lesson.slug not in best or rank < best[lesson.slug][0]:
-            best[lesson.slug] = (rank, lesson)
-    return sorted(
-        (lesson for _, lesson in best.values()), key=lambda item: (item.sequence, item.slug)
-    )
+    for item in items:
+        rank = order.index(item.language) if item.language in order else len(order)
+        if item.slug not in best or rank < best[item.slug][0]:
+            best[item.slug] = (rank, item)
+    return [item for _, item in best.values()]
+
+
+def lessons_for_topic(topic):
+    """Published lessons for a learner's topic."""
+    if topic.catalog_topic_id is None:
+        return []
+    lessons = TopicContent.objects.filter(topic_id=topic.catalog_topic_id, is_published=True)
+    return sorted(in_best_language(lessons), key=lambda item: (item.sequence, item.slug))
 
 
 def lesson_statuses(user, topic):

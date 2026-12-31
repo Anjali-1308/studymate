@@ -8,19 +8,15 @@ from goals.models import LearningTopic
 from syllabus.models import CatalogTopic
 
 
-class TopicContent(models.Model):
-    """A lesson in one language. Lessons with the same slug are translations of each other."""
+class SharedContent(models.Model):
+    """Learning material in one language. The same slug means the same thing translated."""
 
     class ReviewStatus(models.TextChoices):
         DRAFT = "draft", _("Draft")
         REVIEWED = "reviewed", _("Reviewed")
 
-    topic = models.ForeignKey(CatalogTopic, on_delete=models.PROTECT, related_name="lessons")
     slug = models.SlugField(max_length=80)
     language = models.CharField(max_length=8, choices=Language.choices)
-    title = models.CharField(max_length=200)
-    level = models.CharField(max_length=20, choices=Level.choices, default=Level.BEGINNER)
-    sequence = models.PositiveSmallIntegerField(default=1)
     source = models.TextField(blank=True, help_text="Who wrote it, and from what.")
     review_status = models.CharField(
         max_length=20, choices=ReviewStatus.choices, default=ReviewStatus.DRAFT
@@ -28,6 +24,18 @@ class TopicContent(models.Model):
     is_published = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        abstract = True
+
+
+class TopicContent(SharedContent):
+    """A lesson."""
+
+    topic = models.ForeignKey(CatalogTopic, on_delete=models.PROTECT, related_name="lessons")
+    title = models.CharField(max_length=200)
+    level = models.CharField(max_length=20, choices=Level.choices, default=Level.BEGINNER)
+    sequence = models.PositiveSmallIntegerField(default=1)
 
     class Meta:
         ordering = ["topic", "sequence", "slug", "language"]
@@ -107,3 +115,169 @@ class LearningActivity(models.Model):
 
     def __str__(self):
         return f"Lesson {self.lesson_slug} of user {self.user_id}"
+
+
+# --- Quiz ---------------------------------------------------------------------------
+
+
+class QuizQuestion(SharedContent):
+    class Kind(models.TextChoices):
+        MCQ = "mcq", _("Multiple choice")
+        TRUE_FALSE = "true_false", _("True or false")
+
+    topic = models.ForeignKey(CatalogTopic, on_delete=models.PROTECT, related_name="quiz_questions")
+    kind = models.CharField(max_length=20, choices=Kind.choices, default=Kind.MCQ)
+    level = models.CharField(max_length=20, choices=Level.choices, default=Level.BEGINNER)
+    text = models.TextField()
+    code = models.TextField(blank=True)
+    explanation = models.TextField()
+
+    class Meta:
+        ordering = ["topic", "slug", "language"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["topic", "slug", "language"], name="one_question_per_language"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.text[:80]} ({self.language})"
+
+
+class QuizOption(models.Model):
+    question = models.ForeignKey(QuizQuestion, on_delete=models.CASCADE, related_name="options")
+    text = models.CharField(max_length=300)
+    is_correct = models.BooleanField(default=False)
+    sequence = models.PositiveSmallIntegerField(default=1)
+
+    class Meta:
+        ordering = ["sequence", "id"]
+
+    def __str__(self):
+        return self.text
+
+
+class QuizAttempt(models.Model):
+    """One round of a quiz. Finished attempts stay as history."""
+
+    PASS_PERCENT = 60
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="quiz_attempts"
+    )
+    topic = models.ForeignKey(LearningTopic, on_delete=models.CASCADE, related_name="quiz_attempts")
+    # Empty when the learner chose questions of every level.
+    level = models.CharField(max_length=20, choices=Level.choices, blank=True)
+    is_timed = models.BooleanField(default=False)
+    score = models.PositiveSmallIntegerField(default=0)
+    total = models.PositiveSmallIntegerField()
+    started_at = models.DateTimeField(auto_now_add=True)
+    finished_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-started_at", "-id"]
+        indexes = [models.Index(fields=["user", "topic", "finished_at"], name="attempt_by_topic")]
+
+    def __str__(self):
+        return f"Quiz {self.pk} of user {self.user_id}"
+
+    @property
+    def percent(self):
+        return round(100 * self.score / self.total) if self.total else 0
+
+    @property
+    def is_passed(self):
+        return 100 * self.score >= self.PASS_PERCENT * self.total
+
+
+class QuizAnswer(models.Model):
+    """A question of an attempt, with the answer once there is one."""
+
+    attempt = models.ForeignKey(QuizAttempt, on_delete=models.CASCADE, related_name="answers")
+    # Unpublish a question instead of deleting it, so that old results stay complete.
+    question = models.ForeignKey(QuizQuestion, on_delete=models.PROTECT, related_name="+")
+    sequence = models.PositiveSmallIntegerField()
+    option = models.ForeignKey(
+        QuizOption, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    is_correct = models.BooleanField(default=False)
+    is_late = models.BooleanField(default=False)
+    shown_at = models.DateTimeField(null=True, blank=True)
+    answered_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["sequence"]
+        constraints = [
+            models.UniqueConstraint(fields=["attempt", "sequence"], name="answer_place_once")
+        ]
+
+    def __str__(self):
+        return f"Question {self.sequence} of quiz {self.attempt_id}"
+
+
+# --- Flashcards ---------------------------------------------------------------------
+
+
+class Flashcard(SharedContent):
+    topic = models.ForeignKey(CatalogTopic, on_delete=models.PROTECT, related_name="flashcards")
+    front = models.CharField(max_length=300)
+    back = models.TextField()
+    sequence = models.PositiveSmallIntegerField(default=1)
+
+    class Meta:
+        ordering = ["topic", "sequence", "slug", "language"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["topic", "slug", "language"], name="one_card_per_language"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.front[:80]} ({self.language})"
+
+
+class FlashcardProgress(models.Model):
+    """When a learner should see a card again. The language does not matter."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="card_progress"
+    )
+    topic = models.ForeignKey(LearningTopic, on_delete=models.CASCADE, related_name="card_progress")
+    card_slug = models.SlugField(max_length=80)
+    # The higher the box, the longer the pause until the next review.
+    box = models.PositiveSmallIntegerField(default=0)
+    due_date = models.DateField()
+    known_count = models.PositiveIntegerField(default=0)
+    revision_count = models.PositiveIntegerField(default=0)
+    reviewed_at = models.DateTimeField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "topic", "card_slug"], name="one_progress_per_card"
+            )
+        ]
+
+    def __str__(self):
+        return f"Card {self.card_slug} of user {self.user_id}"
+
+    @property
+    def is_difficult(self):
+        """Often not known, and not yet known twice in a row since."""
+        return self.revision_count >= 2 and self.box < 2
+
+
+class FlashcardReview(models.Model):
+    """The history: one line for every time a card was turned over."""
+
+    progress = models.ForeignKey(
+        FlashcardProgress, on_delete=models.CASCADE, related_name="reviews"
+    )
+    is_known = models.BooleanField()
+    reviewed_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ["-reviewed_at", "-id"]
+
+    def __str__(self):
+        return f"Review of {self.progress_id}"

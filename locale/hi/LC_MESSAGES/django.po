@@ -58,7 +58,8 @@ msgstr "अगर खाता मौजूद है, तो रीसेट �
 msgid "Your password is changed. You can log in now."
 msgstr "आपका पासवर्ड बदल गया है। अब आप लॉग इन कर सकते हैं।"
 
-#: accounts/exceptions.py goals/exceptions.py learning_studio/exceptions.py planner/exceptions.py
+#: accounts/exceptions.py goals/exceptions.py learning_studio/exceptions.py
+#: learning_studio/practice_views.py planner/exceptions.py
 msgid "Something went wrong. Please try again."
 msgstr "कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।"
 
@@ -436,6 +437,14 @@ msgstr "पूरी समय-सारणी"
 msgid "No sessions today."
 msgstr "आज कोई सेशन नहीं है।"
 
+#: dashboard/templates/dashboard/home.html
+msgid "Worth revising"
+msgstr "दोहराने लायक"
+
+#: dashboard/templates/dashboard/home.html
+msgid "Last quiz"
+msgstr "पिछली क्विज़"
+
 #: dashboard/templates/dashboard/home.html goals/templates/goals/list.html
 #: planner/templates/planner/timetable.html
 msgid "Your goals"
@@ -503,6 +512,7 @@ msgid "Subject"
 msgstr "विषय"
 
 #: goals/forms.py goals/templates/goals/detail.html
+#: learning_studio/templates/learning_studio/quiz_start.html
 msgid "Level"
 msgstr "स्तर"
 
@@ -849,6 +859,18 @@ msgstr "पब्लिश हुए: %(count)d"
 msgid "Unpublished: %(count)d"
 msgstr "अनपब्लिश हुए: %(count)d"
 
+#: learning_studio/api/views.py
+msgid "This question is not open. Load the quiz again."
+msgstr "यह सवाल अभी खुला नहीं है। क्विज़ फिर से लोड करें।"
+
+#: learning_studio/exceptions.py
+msgid "There are no quiz questions of this level yet."
+msgstr "इस स्तर के लिए अभी क्विज़ के सवाल नहीं हैं।"
+
+#: learning_studio/exceptions.py
+msgid "Choose an answer."
+msgstr "एक जवाब चुनें।"
+
 #: learning_studio/exceptions.py
 msgid "Answer every question first."
 msgstr "पहले हर सवाल का जवाब दें।"
@@ -885,15 +907,76 @@ msgstr "सारांश"
 msgid "Check yourself"
 msgstr "खुद को परखें"
 
+#: learning_studio/models.py
+msgid "Multiple choice"
+msgstr "बहुविकल्पी"
+
+#: learning_studio/models.py
+msgid "True or false"
+msgstr "सही या गलत"
+
+#: learning_studio/templates/learning_studio/flashcards.html
+#: learning_studio/templates/learning_studio/quiz_result.html
+#: learning_studio/templates/learning_studio/topic.html progress/models.py
+msgid "Flashcards"
+msgstr "फ़्लैशकार्ड"
+
+#: learning_studio/templates/learning_studio/flashcards.html
+msgid "There are no flashcards for this topic yet."
+msgstr "इस टॉपिक के लिए अभी फ़्लैशकार्ड नहीं हैं।"
+
+#: learning_studio/templates/learning_studio/flashcards.html
+msgid "Turn the card over"
+msgstr "कार्ड पलटें"
+
+#: learning_studio/templates/learning_studio/flashcards.html
+msgid "Need revision"
+msgstr "दोहराना है"
+
+#: learning_studio/templates/learning_studio/flashcards.html
+msgid "I know it"
+msgstr "मुझे आता है"
+
+#: learning_studio/templates/learning_studio/flashcards.html
+msgid "All cards are done for today."
+msgstr "आज के सारे कार्ड पूरे हुए।"
+
+#: learning_studio/templates/learning_studio/flashcards.html
+msgid "Practise all cards anyway"
+msgstr "फिर भी सारे कार्ड का अभ्यास करें"
+
+#: learning_studio/templates/learning_studio/flashcards.html
+msgid "Difficult cards"
+msgstr "मुश्किल कार्ड"
+
+#: learning_studio/templates/learning_studio/flashcards.html
+msgid "Latest reviews"
+msgstr "हाल के अभ्यास"
+
+#: learning_studio/templates/learning_studio/flashcards.html
+#: learning_studio/templates/learning_studio/topic.html
+#, python-format
+msgid "Cards for today: %(number)s"
+msgstr "आज के कार्ड: %(number)s"
+
+#: learning_studio/templates/learning_studio/flashcards.html
+#, python-format
+msgid "The next ones come on %(date)s."
+msgstr "अगले कार्ड %(date)s को आएँगे।"
+
 #: learning_studio/templates/learning_studio/lesson.html
 msgid "Preview for administrators. Learners cannot see this page."
 msgstr "एडमिन के लिए पूर्वावलोकन। सीखने वाले यह पेज नहीं देख सकते।"
 
 #: learning_studio/templates/learning_studio/lesson.html
+#: learning_studio/templates/learning_studio/quiz_question.html
+#: learning_studio/templates/learning_studio/quiz_result.html
 msgid "Right."
 msgstr "सही।"
 
 #: learning_studio/templates/learning_studio/lesson.html
+#: learning_studio/templates/learning_studio/quiz_question.html
+#: learning_studio/templates/learning_studio/quiz_result.html
 msgid "Not yet."
 msgstr "अभी नहीं।"
 
@@ -909,6 +992,101 @@ msgstr "जाँचें और पाठ पूरा करें"
 msgid "Next lesson"
 msgstr "अगला पाठ"
 
+#: learning_studio/templates/learning_studio/quiz_question.html
+#: learning_studio/templates/learning_studio/quiz_start.html
+#: learning_studio/templates/learning_studio/topic.html progress/models.py
+msgid "Quiz"
+msgstr "क्विज़"
+
+#: learning_studio/templates/learning_studio/quiz_question.html
+#: learning_studio/templates/learning_studio/quiz_result.html
+msgid "Right answer"
+msgstr "सही जवाब"
+
+#: learning_studio/templates/learning_studio/quiz_question.html
+#: learning_studio/templates/learning_studio/quiz_result.html
+msgid "Your answer"
+msgstr "आपका जवाब"
+
+#: learning_studio/templates/learning_studio/quiz_question.html
+msgid "The time was over."
+msgstr "समय खत्म हो गया था।"
+
+#: learning_studio/templates/learning_studio/quiz_question.html
+msgid "See the result"
+msgstr "नतीजा देखें"
+
+#: learning_studio/templates/learning_studio/quiz_question.html
+msgid "Next question"
+msgstr "अगला सवाल"
+
+#: learning_studio/templates/learning_studio/quiz_question.html
+msgid "Check the answer"
+msgstr "जवाब जाँचें"
+
+#: learning_studio/templates/learning_studio/quiz_question.html
+#, python-format
+msgid "Question %(number)s of %(total)s"
+msgstr "सवाल %(number)s / %(total)s"
+
+#: learning_studio/templates/learning_studio/quiz_result.html
+msgid "Quiz result"
+msgstr "क्विज़ का नतीजा"
+
+#: learning_studio/templates/learning_studio/quiz_result.html
+msgid "Well done, you passed the quiz."
+msgstr "शाबाश, आपने क्विज़ पास कर ली।"
+
+#: learning_studio/templates/learning_studio/quiz_result.html
+msgid "This topic is finished."
+msgstr "यह टॉपिक पूरा हुआ।"
+
+#: learning_studio/templates/learning_studio/quiz_result.html
+msgid "New quiz"
+msgstr "नई क्विज़"
+
+#: learning_studio/templates/learning_studio/quiz_result.html
+msgid "Lessons"
+msgstr "पाठ"
+
+#: learning_studio/templates/learning_studio/quiz_result.html
+#, python-format
+msgid ""
+"Below %(pass_percent)s percent: it is worth revising this topic. Read the lesson again, practise "
+"the flashcards, and then try once more."
+msgstr ""
+"%(pass_percent)s प्रतिशत से कम: इस टॉपिक को दोहराना अच्छा रहेगा। पाठ फिर से पढ़ें, फ़्लैशकार्ड का"
+" अभ्यास करें, और फिर दोबारा कोशिश करें।"
+
+#: learning_studio/templates/learning_studio/quiz_start.html
+msgid "You have an unfinished quiz."
+msgstr "आपकी एक क्विज़ अधूरी है।"
+
+#: learning_studio/templates/learning_studio/quiz_start.html planner/templates/planner/_session.html
+msgid "Continue"
+msgstr "जारी रखें"
+
+#: learning_studio/templates/learning_studio/quiz_start.html
+msgid "All levels"
+msgstr "सभी स्तर"
+
+#: learning_studio/templates/learning_studio/quiz_start.html
+msgid "Start the quiz"
+msgstr "क्विज़ शुरू करें"
+
+#: learning_studio/templates/learning_studio/quiz_start.html
+msgid "There is no quiz for this topic yet."
+msgstr "इस टॉपिक के लिए अभी क्विज़ नहीं है।"
+
+#: learning_studio/templates/learning_studio/quiz_start.html
+msgid "Your results"
+msgstr "आपके नतीजे"
+
+#: learning_studio/templates/learning_studio/quiz_start.html
+#, python-format
+msgid "With a timer: %(question_seconds)s seconds for each question"
+msgstr "टाइमर के साथ: हर सवाल के लिए %(question_seconds)s सेकंड"
+
 #: learning_studio/templates/learning_studio/topic.html
 msgid "Learn"
 msgstr "सीखें"
@@ -916,6 +1094,28 @@ msgstr "सीखें"
 #: learning_studio/templates/learning_studio/topic.html
 msgid "There is no lesson for this topic yet. Study with your own book or notes and use the timer."
 msgstr "इस टॉपिक के लिए अभी कोई पाठ नहीं है। अपनी किताब या नोट्स से पढ़ें और टाइमर का इस्तेमाल करें।"
+
+#: learning_studio/templates/learning_studio/topic.html
+msgid "Open the flashcards"
+msgstr "फ़्लैशकार्ड खोलें"
+
+#: learning_studio/templates/learning_studio/topic.html
+msgid "Last result"
+msgstr "पिछला नतीजा"
+
+#: learning_studio/templates/learning_studio/topic.html
+msgid "Not tried yet"
+msgstr "अभी तक नहीं दी"
+
+#: learning_studio/templates/learning_studio/topic.html
+msgid "Open the quiz"
+msgstr "क्विज़ खोलें"
+
+#: learning_studio/templates/learning_studio/topic.html
+msgid "You have finished all lessons. Pass the quiz to finish this topic, or mark it as done yourself."
+msgstr ""
+"आपने सारे पाठ पूरे कर लिए हैं। इस टॉपिक को पूरा करने के लिए क्विज़ पास करें, या इसे खुद पूरा "
+"मानें।"
 
 #: learning_studio/templates/learning_studio/topic.html
 msgid "You have finished all lessons of this topic. If you feel sure, mark the topic as done."
@@ -1104,10 +1304,6 @@ msgstr "%(date)s को छूटा"
 #, python-format
 msgid "New time: %(date)s"
 msgstr "सुझाया गया समय: %(date)s"
-
-#: planner/templates/planner/_session.html
-msgid "Continue"
-msgstr "जारी रखें"
 
 #: planner/templates/planner/_session.html
 msgid "Undo"

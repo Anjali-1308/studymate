@@ -23,13 +23,17 @@
               {% endif %}
             </div>
             {% if topic.description %}<p class="text-break-lines">{{ topic.description }}</p>{% endif %}
+            <form class="mb-2" method="post" action="{% url 'planner:study_now' goal.pk topic.pk %}">
+              {% csrf_token %}
+              <button class="btn btn-primary btn-sm" type="submit">{% if topic.status == "completed" %}{% translate "Study again" %}{% else %}{% translate "Study now" %}{% endif %}</button>
+            </form>
             <form class="d-flex flex-wrap gap-2" method="post" action="{% url 'goals:topic_action' goal.pk topic.pk %}">
               {% csrf_token %}
               {% if topic.status == "pending" %}
                 <button class="btn btn-outline-primary btn-sm" type="submit" name="action" value="in_progress">{% translate "Start" %}</button>
               {% endif %}
               {% if topic.status == "completed" %}
-                <button class="btn btn-outline-secondary btn-sm" type="submit" name="action" value="in_progress">{% translate "Study again" %}</button>
+                <button class="btn btn-outline-secondary btn-sm" type="submit" name="action" value="in_progress">{% translate "Not finished" %}</button>
               {% else %}
                 <button class="btn btn-success btn-sm" type="submit" name="action" value="completed">{% translate "Done" %}</button>
               {% endif %}

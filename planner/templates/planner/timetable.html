@@ -15,6 +15,7 @@
   {% if needs_update %}
     <div class="alert alert-info">{% translate "Your goals, topics or study time have changed. Make the timetable again to include everything. Finished sessions and the ones you changed stay." %}</div>
   {% endif %}
+  {% if suggestions %}{% include "planner/_missed.html" %}{% endif %}
   {% if forecasts %}
     <section class="mb-4" aria-labelledby="forecast-heading">
       <h2 class="h5" id="forecast-heading">{% translate "Your goals" %}</h2>

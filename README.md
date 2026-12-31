@@ -5,7 +5,7 @@ A personal learning and growth platform, built with Django, Django REST Framewor
 - Requirements: [STUDYMATE_SRS.md](STUDYMATE_SRS.md)
 - Architecture decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-**Status:** Phase 4 of 14 (smart timetable).
+**Status:** Phase 5 of 14 (missed sessions and study timer).
 
 ## Run it locally
 
@@ -135,11 +135,18 @@ All paths start with `/api/v1/timetable/` and need a login. Dates and times you 
 | POST | `generate/` | |
 | POST | `sessions/` | `topic`, `date`, `start_time`, `minutes` |
 | GET, PUT, DELETE | `sessions/<id>/` | For PUT, `date`, `start_time`, `minutes` |
-| POST | `sessions/<id>/done/` | `done`: true or false |
+| POST | `sessions/<id>/start/` | Starts the timer |
+| POST | `sessions/<id>/done/` | `done`: true or false; optional `minutes` really studied |
+| POST | `study-now/` | `topic`: starts an extra session at once |
+| GET | `missed/` | Missed sessions with a suggested new time |
+| POST | `missed/accept-all/` | |
+| POST | `missed/<id>/accept/` | `start`: the suggested time |
+| POST | `missed/<id>/reschedule/` | `date`, `start_time`, `minutes` |
+| POST | `missed/<id>/reject/` | |
 
 ## Known limitations
 
-- Missed sessions stay in the timetable without a special mark until Phase 5. Making the timetable again plans their topics anew.
+- Sessions are marked as missed when the user opens the dashboard or timetable, and by `python manage.py mark_missed_sessions`, which cron can run.
 - A timetable covers up to one year. For longer goals, make it again later.
 
 - Ready syllabi cover the subjects in the starter library. For anything else, users add their own topics.

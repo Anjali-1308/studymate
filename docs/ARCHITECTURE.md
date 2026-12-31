@@ -15,6 +15,9 @@
 - Exam syllabi share topics such as Percentage, so one lesson will serve several exams.
 - Starter syllabi load unpublished. Exam and school lists cannot be published in bulk until an administrator marks them as checked.
 - Sessions last at most 15 minutes, with a 5-minute break. Breaks do not count as study time.
+- 15 minutes is a suggestion. The timer runs as long as the learner likes, and the minutes really studied count.
+- Any topic can be repeated at any time, also after it is finished.
+- A missed session stays as a record. A new time creates a new session, only after the learner agrees.
 - A finished topic is revised after 2 and 7 days, for 15 minutes each, but not after the target date.
 - The scheduling rules are plain Python in `planner/scheduler.py`, without Django.
 - The generator never exceeds the daily limit. A manual change may, after a warning.

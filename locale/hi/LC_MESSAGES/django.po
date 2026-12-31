@@ -420,6 +420,10 @@ msgstr "डैशबोर्ड"
 msgid "New goal"
 msgstr "नया लक्ष्य"
 
+#: dashboard/templates/dashboard/home.html
+msgid "Choose new times"
+msgstr "नए समय चुनें"
+
 #: dashboard/templates/dashboard/home.html planner/templates/planner/timetable.html
 msgid "Today"
 msgstr "आज"
@@ -440,6 +444,11 @@ msgstr "आपके लक्ष्य"
 #: dashboard/templates/dashboard/home.html planner/templates/planner/timetable.html
 msgid "You have no active goals. Create one to start learning."
 msgstr "आपका कोई सक्रिय लक्ष्य नहीं है। सीखना शुरू करने के लिए एक लक्ष्य बनाएँ।"
+
+#: dashboard/templates/dashboard/home.html
+#, python-format
+msgid "Missed sessions: %(number)s."
+msgstr "छूटे हुए सेशन: %(number)s।"
 
 #: dashboard/templates/dashboard/landing.html
 msgid "StudyMate: your personal learning and growth platform"
@@ -616,13 +625,22 @@ msgstr "तैयार सिलेबस खोजें"
 msgid "Study first:"
 msgstr "पहले पढ़ें:"
 
+#: goals/templates/goals/_topics.html planner/templates/planner/_session.html
+msgid "Study again"
+msgstr "फिर से पढ़ें"
+
 #: goals/templates/goals/_topics.html
+msgid "Study now"
+msgstr "अभी पढ़ें"
+
+#: goals/templates/goals/_topics.html planner/templates/planner/_session.html
+#: planner/templates/planner/study.html
 msgid "Start"
 msgstr "शुरू करें"
 
 #: goals/templates/goals/_topics.html
-msgid "Study again"
-msgstr "फिर से पढ़ें"
+msgid "Not finished"
+msgstr "अभी पूरा नहीं"
 
 #: goals/templates/goals/_topics.html planner/templates/planner/_session.html
 msgid "Done"
@@ -839,6 +857,18 @@ msgstr "पूरा हो चुका सेशन बदला नहीं 
 msgid "Choose a topic from an active goal."
 msgstr "किसी सक्रिय लक्ष्य का टॉपिक चुनें।"
 
+#: planner/exceptions.py
+msgid "This session was missed. Choose a new time for it, or mark it as done."
+msgstr "यह सेशन छूट गया था। इसके लिए नया समय चुनें, या इसे पूरा मानें।"
+
+#: planner/exceptions.py
+msgid "This session does not need a new time any more."
+msgstr "इस सेशन को अब नए समय की ज़रूरत नहीं है।"
+
+#: planner/exceptions.py
+msgid "This time is no longer free. Here is a new suggestion."
+msgstr "यह समय अब खाली नहीं है। यह रहा नया सुझाव।"
+
 #: planner/forms.py
 msgid "Date"
 msgstr "तारीख"
@@ -851,6 +881,14 @@ msgstr "शुरू करने का समय"
 msgid "Length (minutes)"
 msgstr "अवधि (मिनट)"
 
+#: planner/forms.py
+msgid "Minutes you studied"
+msgstr "आपने कितने मिनट पढ़ा"
+
+#: planner/forms.py
+msgid "Change it if needed."
+msgstr "ज़रूरत हो तो बदल दें।"
+
 #: planner/models.py
 msgid "Study"
 msgstr "पढ़ाई"
@@ -862,6 +900,26 @@ msgstr "दोहराना"
 #: planner/models.py
 msgid "Planned"
 msgstr "तय"
+
+#: planner/models.py
+msgid "Missed"
+msgstr "छूट गया"
+
+#: planner/models.py
+msgid "Suggestion accepted"
+msgstr "सुझाव माना गया"
+
+#: planner/models.py
+msgid "Own time chosen"
+msgstr "अपना समय चुना"
+
+#: planner/models.py planner/templates/planner/_missed.html
+msgid "Not needed"
+msgstr "ज़रूरत नहीं"
+
+#: planner/models.py
+msgid "New timetable made"
+msgstr "नई समय-सारणी बनी"
 
 #: planner/services.py
 msgid "This day now has more study time than your daily limit."
@@ -905,9 +963,56 @@ msgstr "पूरा होने का अनुमान: %(date)s। लक�
 msgid "You need about %(needed)s minutes on each study day; this goal has %(current)s."
 msgstr "आपको पढ़ाई के हर दिन लगभग %(needed)s मिनट चाहिए; इस लक्ष्य के लिए अभी %(current)s मिनट हैं।"
 
+#: planner/templates/planner/_missed.html
+msgid "Missed sessions"
+msgstr "छूटे हुए सेशन"
+
+#: planner/templates/planner/_missed.html
+msgid "Here is a free time for each one. Nothing changes until you say yes."
+msgstr "हर सेशन के लिए एक खाली समय यहाँ है। आपकी हाँ के बिना कुछ नहीं बदलेगा।"
+
+#: planner/templates/planner/_missed.html
+msgid "No free time found. Choose one yourself, or make the timetable again."
+msgstr "कोई खाली समय नहीं मिला। खुद समय चुनें, या समय-सारणी फिर से बनाएँ।"
+
+#: planner/templates/planner/_missed.html
+msgid "Yes, move it"
+msgstr "हाँ, बदल दें"
+
+#: planner/templates/planner/_missed.html
+msgid "Another time"
+msgstr "दूसरा समय"
+
+#: planner/templates/planner/_missed.html
+msgid "I did study it"
+msgstr "मैंने पढ़ लिया था"
+
+#: planner/templates/planner/_missed.html
+msgid "Accept all new times"
+msgstr "सभी नए समय मान लें"
+
+#: planner/templates/planner/_missed.html
+#, python-format
+msgid "Missed on %(date)s"
+msgstr "%(date)s को छूटा"
+
+#: planner/templates/planner/_missed.html
+#, python-format
+msgid "New time: %(date)s"
+msgstr "सुझाया गया समय: %(date)s"
+
+#: planner/templates/planner/_session.html
+msgid "Continue"
+msgstr "जारी रखें"
+
 #: planner/templates/planner/_session.html
 msgid "Undo"
 msgstr "वापस लें"
+
+#: planner/templates/planner/_session.html
+#, python-format
+msgid "Moved to %(date)s"
+msgstr "नया समय: %(date)s"
 
 #: planner/templates/planner/session_form.html
 msgid "Study session"
@@ -928,6 +1033,32 @@ msgstr "सेशन सेव करें"
 #: planner/templates/planner/session_form.html
 msgid "Delete session"
 msgstr "सेशन हटाएँ"
+
+#: planner/templates/planner/study.html
+msgid "Study it again"
+msgstr "इसे फिर से पढ़ें"
+
+#: planner/templates/planner/study.html
+msgid "Timer running"
+msgstr "टाइमर चल रहा है"
+
+#: planner/templates/planner/study.html
+msgid "Finish and save"
+msgstr "पूरा करें और सेव करें"
+
+#: planner/templates/planner/study.html
+msgid "Back to the timetable"
+msgstr "समय-सारणी पर वापस"
+
+#: planner/templates/planner/study.html
+#, python-format
+msgid "You studied for %(minutes)s minutes."
+msgstr "आपने %(minutes)s मिनट पढ़ाई की।"
+
+#: planner/templates/planner/study.html
+#, python-format
+msgid "%(minutes)s minutes is only a suggestion. Stop earlier or go on as long as you like."
+msgstr "%(minutes)s मिनट सिर्फ़ एक सुझाव है। पहले रुक जाएँ या जितनी देर चाहें पढ़ते रहें।"
 
 #: planner/templates/planner/timetable.html templates/base.html
 msgid "Timetable"
@@ -975,6 +1106,15 @@ msgid "%(minutes)s of %(limit)s minutes"
 msgstr "%(limit)s में से %(minutes)s मिनट"
 
 #: planner/views.py
+msgid "Well done! Your study time is saved."
+msgstr "शाबाश! आपकी पढ़ाई का समय सेव हो गया है।"
+
+#: planner/views.py
+#, python-format
+msgid "Sessions with a new time: %(count)d"
+msgstr "नए समय वाले सेशन: %(count)d"
+
+#: planner/views.py
 #, python-format
 msgid "Your timetable is ready. Sessions: %(count)d"
 msgstr "आपकी समय-सारणी तैयार है। सेशन: %(count)d"
@@ -986,6 +1126,14 @@ msgstr "आपका सेशन सेव हो गया है।"
 #: planner/views.py
 msgid "The session is deleted."
 msgstr "सेशन हटा दिया गया है।"
+
+#: planner/views.py
+msgid "The missed session is removed from the list."
+msgstr "छूटा हुआ सेशन सूची से हटा दिया गया है।"
+
+#: planner/views.py
+msgid "The session has a new time."
+msgstr "सेशन को नया समय मिल गया है।"
 
 #: syllabus/admin.py
 #, python-format

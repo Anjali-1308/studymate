@@ -7,6 +7,9 @@
     <a class="btn btn-primary" href="{% url 'goals:start' %}">{% translate "New goal" %}</a>
   </div>
   {% include "goals/_load_warning.html" %}
+  {% if missed_count %}
+    <div class="alert alert-warning">{% blocktranslate with number=missed_count %}Missed sessions: {{ number }}.{% endblocktranslate %} <a href="{% url 'planner:timetable' %}">{% translate "Choose new times" %}</a></div>
+  {% endif %}
   <section class="mb-4" aria-labelledby="today-heading">
     <div class="d-flex justify-content-between align-items-center mb-2">
       <h2 class="h5 mb-0" id="today-heading">{% translate "Today" %}</h2>

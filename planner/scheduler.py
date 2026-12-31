@@ -116,6 +116,47 @@ def make_plan(goals, *, study_days, daily_limit, now, busy=None, used=None, fini
     return sessions
 
 
+@dataclass(frozen=True)
+class SlotRequest:
+    key: int
+    minutes: int
+    priority: int
+    planned_at: datetime.datetime
+    last_date: datetime.date | None = None
+
+
+def find_slots(requests, *, study_days, daily_limit, now, busy=None, used=None):
+    """Free times for missed sessions: {key: start}. Requests without a free time are left out.
+
+    High priority first, then the oldest. No day gets more than the daily limit.
+    """
+    busy = {date: list(items) for date, items in (busy or {}).items()}
+    used = dict(used or {})
+    slots = {}
+    for request in sorted(requests, key=lambda r: (-r.priority, r.planned_at, r.key)):
+        length = datetime.timedelta(minutes=request.minutes)
+        for offset in range(HORIZON_DAYS):
+            date = now.date() + datetime.timedelta(days=offset)
+            if request.last_date and date > request.last_date:
+                break
+            if date.weekday() not in study_days:
+                continue
+            if used.get(date, 0) + request.minutes > daily_limit:
+                continue
+            moment = datetime.datetime.combine(date, study_days[date.weekday()])
+            if offset == 0:
+                moment = max(moment, _round_up(now))
+            start = _free_start(moment, request.minutes, sorted(busy.get(date, [])))
+            midnight = datetime.datetime.combine(date, datetime.time())
+            if start + length > midnight + datetime.timedelta(days=1):
+                continue
+            slots[request.key] = start
+            busy.setdefault(date, []).append((start, start + length))
+            used[date] = used.get(date, 0) + request.minutes
+            break
+    return slots
+
+
 def _fill_day(goals, sessions, *, moment, room, busy, finished_at):
     date = moment.date()
     midnight = datetime.datetime.combine(date, datetime.time()) + datetime.timedelta(days=1)

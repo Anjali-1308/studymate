@@ -1,0 +1,34 @@
+{% load i18n %}
+<section class="card border-warning mb-4" aria-labelledby="missed-heading">
+  <div class="card-body">
+    <h2 class="h5" id="missed-heading">{% translate "Missed sessions" %}</h2>
+    <p>{% translate "Here is a free time for each one. Nothing changes until you say yes." %}</p>
+    <ul class="list-group mb-3">
+      {% for item in suggestions %}
+        <li class="list-group-item">
+          <div class="fw-semibold text-break">{{ item.session.topic.title }}</div>
+          <div class="small text-body-secondary">{% blocktranslate with date=item.session.starts_at|date:"j F, g:i A" %}Missed on {{ date }}{% endblocktranslate %}</div>
+          {% if item.start %}
+            <div>{% blocktranslate with date=item.start|date:"l, j F, g:i A" %}New time: {{ date }}{% endblocktranslate %}</div>
+          {% else %}
+            <div>{% translate "No free time found. Choose one yourself, or make the timetable again." %}</div>
+          {% endif %}
+          <form class="d-flex flex-wrap gap-2 mt-2" method="post" action="{% url 'planner:session_action' item.session.pk %}">
+            {% csrf_token %}
+            {% if item.start %}
+              <input type="hidden" name="start" value="{{ item.start|date:'c' }}">
+              <button class="btn btn-primary btn-sm" type="submit" name="action" value="accept">{% translate "Yes, move it" %}</button>
+            {% endif %}
+            <a class="btn btn-outline-primary btn-sm" href="{% url 'planner:session_edit' item.session.pk %}">{% translate "Another time" %}</a>
+            <button class="btn btn-outline-success btn-sm" type="submit" name="action" value="done">{% translate "I did study it" %}</button>
+            <button class="btn btn-outline-secondary btn-sm" type="submit" name="action" value="reject">{% translate "Not needed" %}</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+    <form method="post" action="{% url 'planner:accept_all' %}">
+      {% csrf_token %}
+      <button class="btn btn-primary" type="submit">{% translate "Accept all new times" %}</button>
+    </form>
+  </div>
+</section>

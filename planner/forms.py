@@ -32,3 +32,12 @@ class NewSessionForm(SessionForm):
             .select_related("goal")
             .order_by("goal", "sequence", "id")
         )
+
+
+class StudiedForm(BootstrapFormMixin, forms.Form):
+    minutes = forms.IntegerField(
+        label=_("Minutes you studied"),
+        min_value=1,
+        max_value=720,
+        help_text=_("Change it if needed."),
+    )

@@ -1,0 +1,28 @@
+{% extends "base_card.html" %}
+{% load i18n static %}
+{% block title %}{{ session.topic.title }} | StudyMate{% endblock %}
+{% block card %}
+  <h1 class="h4 text-break">{{ session.topic.title }}</h1>
+  <p class="text-body-secondary text-break">{{ session.goal.title }}</p>
+  {% if session.is_completed %}
+    <p>{% blocktranslate with minutes=session.counted_minutes %}You studied for {{ minutes }} minutes.{% endblocktranslate %}</p>
+    <form method="post" action="{% url 'planner:study_now' session.goal_id session.topic_id %}">
+      {% csrf_token %}
+      <button class="btn btn-primary w-100" type="submit">{% translate "Study it again" %}</button>
+    </form>
+  {% elif session.started_at %}
+    <p class="display-4 text-center" id="study-timer" role="timer" data-elapsed="{{ elapsed|stringformat:'d' }}">{% translate "Timer running" %}</p>
+    <p class="text-center">{% blocktranslate with minutes=session.minutes %}{{ minutes }} minutes is only a suggestion. Stop earlier or go on as long as you like.{% endblocktranslate %}</p>
+    <form method="post" novalidate>
+      {% include "partials/form_fields.html" %}
+      <button class="btn btn-success w-100" type="submit" name="action" value="finish">{% translate "Finish and save" %}</button>
+    </form>
+    <script src="{% static 'js/study-timer.js' %}" defer></script>
+  {% else %}
+    <form method="post">
+      {% csrf_token %}
+      <button class="btn btn-primary w-100" type="submit" name="action" value="start">{% translate "Start" %}</button>
+    </form>
+  {% endif %}
+  <p class="mt-3 mb-0 text-center"><a href="{% url 'planner:timetable' %}">{% translate "Back to the timetable" %}</a></p>
+{% endblock %}

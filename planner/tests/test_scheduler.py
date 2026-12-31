@@ -4,7 +4,7 @@ import datetime
 import random
 from unittest import TestCase
 
-from planner.scheduler import GoalPlan, Task, make_plan
+from planner.scheduler import GoalPlan, SlotRequest, Task, find_slots, make_plan
 
 MONDAY = datetime.date(2027, 1, 4)
 MORNING = datetime.datetime(2027, 1, 4, 8, 0)
@@ -135,3 +135,29 @@ class SchedulerTests(TestCase):
         for topic_id, before in required.items():
             for needed in before:
                 self.assertLess(last_end[needed], first_start[topic_id])
+
+
+class FindSlotsTests(TestCase):
+    def find(self, *requests, limit=30, **options):
+        return find_slots(requests, study_days=EVERY_DAY, daily_limit=limit, now=MORNING, **options)
+
+    def request(self, key, minutes=15, priority=2, **options):
+        planned_at = MORNING - datetime.timedelta(days=10 - key)
+        return SlotRequest(key, minutes, priority, planned_at, **options)
+
+    def test_high_priority_first_and_never_over_the_limit(self):
+        slots = self.find(self.request(1), self.request(2), self.request(3, priority=3))
+        self.assertEqual(slots[3], datetime.datetime(2027, 1, 4, 18, 0))
+        self.assertEqual(slots[1], datetime.datetime(2027, 1, 4, 18, 20))
+        self.assertEqual(slots[2].date(), MONDAY + datetime.timedelta(days=1))
+
+    def test_full_days_and_busy_times_are_skipped(self):
+        start = datetime.datetime(2027, 1, 5, 18, 0)
+        busy = {start.date(): [(start, start + datetime.timedelta(minutes=15))]}
+        slots = self.find(self.request(1), busy=busy, used={MONDAY: 30, start.date(): 15})
+        self.assertEqual(slots[1], datetime.datetime(2027, 1, 5, 18, 20))
+
+    def test_no_time_before_the_last_date(self):
+        request = self.request(1, last_date=MONDAY)
+        self.assertEqual(self.find(request, used={MONDAY: 30}), {})
+        self.assertEqual(self.find(self.request(1, minutes=60)), {})

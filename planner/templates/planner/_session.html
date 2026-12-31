@@ -4,11 +4,24 @@
   <div class="flex-grow-1">
     <div class="text-break{% if session.is_completed %} text-decoration-line-through{% endif %}">{{ session.topic.title }}</div>
     <div class="small text-body-secondary text-break">
-      {{ session.goal.title }} · {% blocktranslate with minutes=session.minutes %}{{ minutes }} minutes{% endblocktranslate %}
+      {{ session.goal.title }} · {% if session.is_completed %}{% blocktranslate with minutes=session.counted_minutes %}{{ minutes }} minutes{% endblocktranslate %}{% else %}{% blocktranslate with minutes=session.minutes %}{{ minutes }} minutes{% endblocktranslate %}{% endif %}
       {% if session.kind == "revision" %}<span class="badge text-bg-info">{{ session.get_kind_display }}</span>{% endif %}
       {% if session.is_completed %}<span class="badge text-bg-success">{{ session.get_status_display }}</span>{% endif %}
+      {% if session.is_missed %}<span class="badge text-bg-warning">{{ session.get_status_display }}</span>{% endif %}
+      {% if session.is_missed and session.reschedule.new_start %}{% blocktranslate with date=session.reschedule.new_start|date:"j F, g:i A" %}Moved to {{ date }}{% endblocktranslate %}{% endif %}
     </div>
   </div>
+  {% if session.is_completed %}
+    <form method="post" action="{% url 'planner:study_now' session.goal_id session.topic_id %}">
+      {% csrf_token %}
+      <button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Study again" %}</button>
+    </form>
+  {% elif not session.is_missed %}
+    <form method="post" action="{% url 'planner:study' session.pk %}">
+      {% csrf_token %}
+      <button class="btn btn-primary btn-sm" type="submit" name="action" value="start">{% if session.started_at %}{% translate "Continue" %}{% else %}{% translate "Start" %}{% endif %}</button>
+    </form>
+  {% endif %}
   <form class="d-flex gap-2" method="post" action="{% url 'planner:session_action' session.pk %}">
     {% csrf_token %}
     {% if origin %}<input type="hidden" name="from" value="{{ origin }}">{% endif %}
@@ -16,7 +29,7 @@
       <button class="btn btn-outline-secondary btn-sm" type="submit" name="action" value="undo">{% translate "Undo" %}</button>
     {% else %}
       <button class="btn btn-success btn-sm" type="submit" name="action" value="done">{% translate "Done" %}</button>
-      <a class="btn btn-outline-secondary btn-sm" href="{% url 'planner:session_edit' session.pk %}">{% translate "Edit" %}</a>
+      {% if not session.is_missed %}<a class="btn btn-outline-secondary btn-sm" href="{% url 'planner:session_edit' session.pk %}">{% translate "Edit" %}</a>{% endif %}
     {% endif %}
   </form>
 </li>

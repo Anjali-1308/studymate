@@ -33,7 +33,7 @@ def day_start(user, date):
 
 def session_for_user(user, session_id):
     """The user's own session, or a 404 response."""
-    sessions = StudySession.objects.filter(user=user).select_related("goal", "topic")
+    sessions = StudySession.objects.filter(user=user).select_related("goal", "topic", "reschedule")
     return get_object_or_404(sessions, pk=session_id)
 
 
@@ -43,7 +43,7 @@ def sessions_between(user, first, last):
         user=user,
         starts_at__gte=day_start(user, first),
         starts_at__lt=day_start(user, last + datetime.timedelta(days=1)),
-    ).select_related("goal", "topic")
+    ).select_related("goal", "topic", "reschedule")
 
 
 @dataclass
@@ -55,7 +55,7 @@ class DayPlan:
 
     @property
     def minutes(self):
-        return sum(session.minutes for session in self.sessions)
+        return sum(session.counted_minutes for session in self.sessions)
 
     @property
     def is_over_limit(self):
@@ -72,6 +72,20 @@ def week_plan(user, first):
     return [DayPlan(date, by_date[date], limit, date == today) for date in dates]
 
 
+def open_missed_sessions(user):
+    """Missed sessions that still make sense and that the learner has not decided about."""
+    return (
+        StudySession.objects.filter(
+            user=user,
+            status=Status.MISSED,
+            reschedule=None,
+            goal__status=LearningGoal.Status.ACTIVE,
+        )
+        .exclude(kind=Kind.STUDY, topic__status=LearningTopic.Status.COMPLETED)
+        .select_related("goal", "topic")
+    )
+
+
 @dataclass
 class Forecast:
     goal: LearningGoal
@@ -79,6 +93,8 @@ class Forecast:
     planned: int  # minutes of that work in the timetable
     finish_date: datetime.date | None
     needed_per_day: int | None
+    missed: int = 0  # minutes that wait for a new time
+    has_surplus: bool = False  # more is planned than still needed
 
     @property
     def state(self):
@@ -99,8 +115,8 @@ def minutes_by_topic(user, **filters):
     """Study minutes for each topic, without revision."""
     totals = {}
     sessions = StudySession.objects.filter(user=user, kind=Kind.STUDY, **filters)
-    for topic_id, minutes in sessions.values_list("topic_id", "minutes"):
-        totals[topic_id] = totals.get(topic_id, 0) + minutes
+    for session in sessions.only("topic_id", "minutes", "studied_minutes", "status"):
+        totals[session.topic_id] = totals.get(session.topic_id, 0) + session.counted_minutes
     return totals
 
 
@@ -111,6 +127,10 @@ def forecasts(user):
     done = minutes_by_topic(user, status=Status.COMPLETED)
     upcoming = {"status": Status.PLANNED, "ends_at__gt": timezone.now()}
     planned = minutes_by_topic(user, **upcoming)
+    chosen = minutes_by_topic(user, is_locked=True, **upcoming)
+    missed = {}
+    for session in open_missed_sessions(user).filter(kind=Kind.STUDY):
+        missed[session.topic_id] = missed.get(session.topic_id, 0) + session.minutes
     last = {}
     for topic_id, starts_at in StudySession.objects.filter(
         user=user, kind=Kind.STUDY, **upcoming
@@ -134,6 +154,14 @@ def forecasts(user):
                 planned=sum(planned.get(t.pk, 0) for t in topics),
                 finish_date=max(ends).astimezone(zone).date() if ends else None,
                 needed_per_day=math.ceil(remaining / days / 5) * 5 if days else None,
+                missed=sum(missed.get(t.pk, 0) for t in topics),
+                has_surplus=any(
+                    planned.get(t.pk, 0)
+                    - chosen.get(t.pk, 0)
+                    - max(0, t.estimated_minutes - done.get(t.pk, 0) - chosen.get(t.pk, 0))
+                    >= scheduler.SHORTEST_SESSION
+                    for t in topics
+                ),
             )
         )
     return result
@@ -144,7 +172,10 @@ def needs_update(user, goal_forecasts):
     # Work beyond the planning horizon is expected to be missing.
     horizon = local_today(user) + datetime.timedelta(days=scheduler.HORIZON_DAYS - 30)
     for item in goal_forecasts:
-        if item.remaining > item.planned and (
+        if item.has_surplus:
+            return True
+        # Missed sessions have their own list, so they are no reason for this hint.
+        if item.remaining > item.planned + item.missed and (
             item.finish_date is None or item.finish_date < horizon
         ):
             return True

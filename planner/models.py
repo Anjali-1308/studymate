@@ -37,6 +37,7 @@ class StudySession(models.Model):
     class Status(models.TextChoices):
         PLANNED = "planned", _("Planned")
         COMPLETED = "completed", _("Completed")
+        MISSED = "missed", _("Missed")
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="study_sessions"
@@ -51,6 +52,11 @@ class StudySession(models.Model):
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.PLANNED)
     # Added or changed by the learner, so a new timetable leaves it alone.
     is_locked = models.BooleanField(default=False)
+    # Started by the learner outside the timetable, for example to repeat a topic.
+    is_extra = models.BooleanField(default=False)
+    started_at = models.DateTimeField(null=True, blank=True)
+    # What the learner really studied. It may be more or less than planned.
+    studied_minutes = models.PositiveSmallIntegerField(null=True, blank=True)
     completed_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -71,3 +77,44 @@ class StudySession(models.Model):
     @property
     def is_completed(self):
         return self.status == self.Status.COMPLETED
+
+    @property
+    def is_missed(self):
+        return self.status == self.Status.MISSED
+
+    @property
+    def counted_minutes(self):
+        """Minutes that count toward the day and the topic."""
+        if self.is_missed:
+            return 0
+        if self.is_completed and self.studied_minutes is not None:
+            return self.studied_minutes
+        return self.minutes
+
+
+class RescheduleHistory(models.Model):
+    """What the learner decided about a missed session. Without a decision there is no row."""
+
+    class Status(models.TextChoices):
+        ACCEPTED = "accepted", _("Suggestion accepted")
+        EDITED = "edited", _("Own time chosen")
+        REJECTED = "rejected", _("Not needed")
+        REPLACED = "replaced", _("New timetable made")
+
+    # One decision for each missed session, so it can never be moved twice.
+    session = models.OneToOneField(
+        StudySession, on_delete=models.CASCADE, related_name="reschedule"
+    )
+    new_session = models.OneToOneField(
+        StudySession, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    status = models.CharField(max_length=20, choices=Status.choices)
+    old_start = models.DateTimeField()
+    new_start = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"Session {self.session_id}: {self.status}"

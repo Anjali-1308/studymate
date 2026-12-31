@@ -21,6 +21,9 @@ class SessionSerializer(serializers.ModelSerializer):
             "minutes",
             "status",
             "is_locked",
+            "is_extra",
+            "started_at",
+            "studied_minutes",
         )
         read_only_fields = fields
 
@@ -37,6 +40,7 @@ class NewSessionSerializer(SessionTimeSerializer):
 
 class DoneSerializer(serializers.Serializer):
     done = serializers.BooleanField()
+    minutes = serializers.IntegerField(min_value=1, max_value=720, required=False)
 
 
 class PeriodSerializer(serializers.Serializer):
@@ -52,3 +56,16 @@ class ForecastSerializer(serializers.Serializer):
     planned = serializers.IntegerField()
     finish_date = serializers.DateField()
     needed_per_day = serializers.IntegerField()
+
+
+class TopicSerializer(serializers.Serializer):
+    topic = serializers.IntegerField()
+
+
+class StartSerializer(serializers.Serializer):
+    start = serializers.DateTimeField()
+
+
+class SuggestionSerializer(serializers.Serializer):
+    session = SessionSerializer()
+    start = serializers.DateTimeField()

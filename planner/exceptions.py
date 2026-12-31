@@ -43,3 +43,18 @@ class TopicNotActive(PlannerError):
     code = "topic_not_active"
     message = _("Choose a topic from an active goal.")
     status_code = 400
+
+
+class SessionMissed(PlannerError):
+    code = "session_missed"
+    message = _("This session was missed. Choose a new time for it, or mark it as done.")
+
+
+class NotMissed(PlannerError):
+    code = "not_missed"
+    message = _("This session does not need a new time any more.")
+
+
+class SlotTaken(PlannerError):
+    code = "slot_taken"
+    message = _("This time is no longer free. Here is a new suggestion.")

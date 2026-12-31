@@ -58,7 +58,7 @@ msgstr "अगर खाता मौजूद है, तो रीसेट �
 msgid "Your password is changed. You can log in now."
 msgstr "आपका पासवर्ड बदल गया है। अब आप लॉग इन कर सकते हैं।"
 
-#: accounts/exceptions.py goals/exceptions.py
+#: accounts/exceptions.py goals/exceptions.py planner/exceptions.py
 msgid "Something went wrong. Please try again."
 msgstr "कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।"
 
@@ -416,11 +416,28 @@ msgid "Dashboard"
 msgstr "डैशबोर्ड"
 
 #: dashboard/templates/dashboard/home.html goals/templates/goals/form.html
-#: goals/templates/goals/list.html
+#: goals/templates/goals/list.html planner/templates/planner/timetable.html
 msgid "New goal"
 msgstr "नया लक्ष्य"
 
+#: dashboard/templates/dashboard/home.html planner/templates/planner/timetable.html
+msgid "Today"
+msgstr "आज"
+
 #: dashboard/templates/dashboard/home.html
+msgid "Full timetable"
+msgstr "पूरी समय-सारणी"
+
+#: dashboard/templates/dashboard/home.html
+msgid "No sessions today."
+msgstr "आज कोई सेशन नहीं है।"
+
+#: dashboard/templates/dashboard/home.html goals/templates/goals/list.html
+#: planner/templates/planner/timetable.html
+msgid "Your goals"
+msgstr "आपके लक्ष्य"
+
+#: dashboard/templates/dashboard/home.html planner/templates/planner/timetable.html
 msgid "You have no active goals. Create one to start learning."
 msgstr "आपका कोई सक्रिय लक्ष्य नहीं है। सीखना शुरू करने के लिए एक लक्ष्य बनाएँ।"
 
@@ -504,7 +521,7 @@ msgstr "जैसे: Python, Java या अंग्रेज़ी"
 msgid "Study these first (optional)"
 msgstr "पहले ये पढ़ें (वैकल्पिक)"
 
-#: goals/forms.py goals/templates/goals/topic_form.html
+#: goals/forms.py goals/templates/goals/topic_form.html planner/forms.py
 msgid "Topic"
 msgstr "टॉपिक"
 
@@ -540,7 +557,7 @@ msgstr "सक्रिय"
 msgid "Paused"
 msgstr "रुका हुआ"
 
-#: goals/models.py
+#: goals/models.py planner/models.py
 msgid "Completed"
 msgstr "पूरा हुआ"
 
@@ -607,7 +624,7 @@ msgstr "शुरू करें"
 msgid "Study again"
 msgstr "फिर से पढ़ें"
 
-#: goals/templates/goals/_topics.html
+#: goals/templates/goals/_topics.html planner/templates/planner/_session.html
 msgid "Done"
 msgstr "पूरा हुआ"
 
@@ -620,6 +637,7 @@ msgid "Move down"
 msgstr "नीचे करें"
 
 #: goals/templates/goals/_topics.html goals/templates/goals/detail.html
+#: planner/templates/planner/_session.html
 msgid "Edit"
 msgstr "बदलें"
 
@@ -627,7 +645,7 @@ msgstr "बदलें"
 msgid "No topics yet. Find a ready syllabus, or add your own."
 msgstr "अभी कोई टॉपिक नहीं है। तैयार सिलेबस खोजें, या अपने टॉपिक जोड़ें।"
 
-#: goals/templates/goals/_topics.html
+#: goals/templates/goals/_topics.html planner/templates/planner/_session.html
 #, python-format
 msgid "%(minutes)s minutes"
 msgstr "%(minutes)s मिनट"
@@ -646,6 +664,7 @@ msgstr "इसे वापस नहीं लाया जा सकता। 
 
 #: goals/templates/goals/confirm_delete.html goals/templates/goals/form.html
 #: goals/templates/goals/topic_bulk_form.html goals/templates/goals/topic_form.html
+#: planner/templates/planner/session_form.html
 msgid "Cancel"
 msgstr "रद्द करें"
 
@@ -689,10 +708,6 @@ msgstr "“%(title)s” के %(number)s टॉपिक जुड़ेंग�
 #: goals/templates/goals/list.html templates/base.html
 msgid "Goals"
 msgstr "लक्ष्य"
-
-#: goals/templates/goals/list.html
-msgid "Your goals"
-msgstr "आपके लक्ष्य"
 
 #: goals/templates/goals/list.html
 msgid "Filter by status"
@@ -799,6 +814,178 @@ msgstr "आपका लक्ष्य सेव हो गया है।"
 #: goals/views.py
 msgid "All"
 msgstr "सभी"
+
+#: planner/exceptions.py
+msgid "There is nothing to plan yet. Add topics to an active goal first."
+msgstr "अभी योजना बनाने के लिए कुछ नहीं है। पहले किसी सक्रिय लक्ष्य में टॉपिक जोड़ें।"
+
+#: planner/exceptions.py
+msgid "You already have a session at this time."
+msgstr "इस समय आपका एक सेशन पहले से है।"
+
+#: planner/exceptions.py
+msgid "Choose a time in the future."
+msgstr "आने वाला समय चुनें।"
+
+#: planner/exceptions.py
+msgid "A session must end before midnight."
+msgstr "सेशन आधी रात से पहले खत्म होना चाहिए।"
+
+#: planner/exceptions.py
+msgid "A completed session cannot be changed."
+msgstr "पूरा हो चुका सेशन बदला नहीं जा सकता।"
+
+#: planner/exceptions.py
+msgid "Choose a topic from an active goal."
+msgstr "किसी सक्रिय लक्ष्य का टॉपिक चुनें।"
+
+#: planner/forms.py
+msgid "Date"
+msgstr "तारीख"
+
+#: planner/forms.py
+msgid "Start time"
+msgstr "शुरू करने का समय"
+
+#: planner/forms.py
+msgid "Length (minutes)"
+msgstr "अवधि (मिनट)"
+
+#: planner/models.py
+msgid "Study"
+msgstr "पढ़ाई"
+
+#: planner/models.py
+msgid "Revision"
+msgstr "दोहराना"
+
+#: planner/models.py
+msgid "Planned"
+msgstr "तय"
+
+#: planner/services.py
+msgid "This day now has more study time than your daily limit."
+msgstr "इस दिन की पढ़ाई अब आपकी रोज़ की सीमा से ज़्यादा है।"
+
+#: planner/services.py
+msgid "This session is before a topic that should be studied first."
+msgstr "यह सेशन उस टॉपिक से पहले है जिसे पहले पढ़ना चाहिए।"
+
+#: planner/templates/planner/_forecast.html
+msgid "This goal has no topics yet."
+msgstr "इस लक्ष्य में अभी कोई टॉपिक नहीं है।"
+
+#: planner/templates/planner/_forecast.html
+msgid "All study for this goal is done."
+msgstr "इस लक्ष्य की सारी पढ़ाई पूरी हो गई है।"
+
+#: planner/templates/planner/_forecast.html
+msgid "Not in the timetable yet."
+msgstr "अभी समय-सारणी में नहीं है।"
+
+#: planner/templates/planner/_forecast.html
+msgid "At this pace you will miss the target date."
+msgstr "इस गति से तय तारीख तक काम पूरा नहीं होगा।"
+
+#: planner/templates/planner/_forecast.html
+msgid "Some of the work does not fit in the timetable."
+msgstr "कुछ काम समय-सारणी में नहीं आ पा रहा है।"
+
+#: planner/templates/planner/_forecast.html
+msgid "Give the goal more time, choose a later date, or remove some topics."
+msgstr "लक्ष्य को ज़्यादा समय दें, आगे की तारीख चुनें, या कुछ टॉपिक हटाएँ।"
+
+#: planner/templates/planner/_forecast.html
+#, python-format
+msgid "Expected finish: %(date)s. Target: %(target)s."
+msgstr "पूरा होने का अनुमान: %(date)s। लक्ष्य की तारीख: %(target)s।"
+
+#: planner/templates/planner/_forecast.html
+#, python-format
+msgid "You need about %(needed)s minutes on each study day; this goal has %(current)s."
+msgstr "आपको पढ़ाई के हर दिन लगभग %(needed)s मिनट चाहिए; इस लक्ष्य के लिए अभी %(current)s मिनट हैं।"
+
+#: planner/templates/planner/_session.html
+msgid "Undo"
+msgstr "वापस लें"
+
+#: planner/templates/planner/session_form.html
+msgid "Study session"
+msgstr "पढ़ाई का सेशन"
+
+#: planner/templates/planner/session_form.html
+msgid "Change session"
+msgstr "सेशन बदलें"
+
+#: planner/templates/planner/session_form.html planner/templates/planner/timetable.html
+msgid "Add a session"
+msgstr "सेशन जोड़ें"
+
+#: planner/templates/planner/session_form.html
+msgid "Save session"
+msgstr "सेशन सेव करें"
+
+#: planner/templates/planner/session_form.html
+msgid "Delete session"
+msgstr "सेशन हटाएँ"
+
+#: planner/templates/planner/timetable.html templates/base.html
+msgid "Timetable"
+msgstr "समय-सारणी"
+
+#: planner/templates/planner/timetable.html
+msgid "Your timetable"
+msgstr "आपकी समय-सारणी"
+
+#: planner/templates/planner/timetable.html
+msgid "Make my timetable"
+msgstr "मेरी समय-सारणी बनाएँ"
+
+#: planner/templates/planner/timetable.html
+msgid ""
+"Your goals, topics or study time have changed. Make the timetable again to include everything. "
+"Finished sessions and the ones you changed stay."
+msgstr ""
+"आपके लक्ष्य, टॉपिक या पढ़ाई का समय बदल गया है। सब कुछ शामिल करने के लिए समय-सारणी फिर से बनाएँ। "
+"पूरे हो चुके और आपके बदले हुए सेशन वैसे ही रहेंगे।"
+
+#: planner/templates/planner/timetable.html
+msgid "Weeks"
+msgstr "हफ़्ते"
+
+#: planner/templates/planner/timetable.html
+msgid "Previous week"
+msgstr "पिछला हफ़्ता"
+
+#: planner/templates/planner/timetable.html
+msgid "This week"
+msgstr "यह हफ़्ता"
+
+#: planner/templates/planner/timetable.html
+msgid "Next week"
+msgstr "अगला हफ़्ता"
+
+#: planner/templates/planner/timetable.html
+msgid "No sessions"
+msgstr "कोई सेशन नहीं"
+
+#: planner/templates/planner/timetable.html
+#, python-format
+msgid "%(minutes)s of %(limit)s minutes"
+msgstr "%(limit)s में से %(minutes)s मिनट"
+
+#: planner/views.py
+#, python-format
+msgid "Your timetable is ready. Sessions: %(count)d"
+msgstr "आपकी समय-सारणी तैयार है। सेशन: %(count)d"
+
+#: planner/views.py
+msgid "Your session is saved."
+msgstr "आपका सेशन सेव हो गया है।"
+
+#: planner/views.py
+msgid "The session is deleted."
+msgstr "सेशन हटा दिया गया है।"
 
 #: syllabus/admin.py
 #, python-format

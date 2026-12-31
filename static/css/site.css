@@ -17,3 +17,7 @@
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
+
+.session-time {
+  min-width: 5.5rem;
+}

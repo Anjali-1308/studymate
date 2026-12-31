@@ -1,0 +1,22 @@
+{% load i18n %}
+<li class="list-group-item d-flex flex-wrap align-items-center gap-2">
+  <div class="session-time fw-semibold">{{ session.starts_at|time:"g:i A" }}</div>
+  <div class="flex-grow-1">
+    <div class="text-break{% if session.is_completed %} text-decoration-line-through{% endif %}">{{ session.topic.title }}</div>
+    <div class="small text-body-secondary text-break">
+      {{ session.goal.title }} · {% blocktranslate with minutes=session.minutes %}{{ minutes }} minutes{% endblocktranslate %}
+      {% if session.kind == "revision" %}<span class="badge text-bg-info">{{ session.get_kind_display }}</span>{% endif %}
+      {% if session.is_completed %}<span class="badge text-bg-success">{{ session.get_status_display }}</span>{% endif %}
+    </div>
+  </div>
+  <form class="d-flex gap-2" method="post" action="{% url 'planner:session_action' session.pk %}">
+    {% csrf_token %}
+    {% if origin %}<input type="hidden" name="from" value="{{ origin }}">{% endif %}
+    {% if session.is_completed %}
+      <button class="btn btn-outline-secondary btn-sm" type="submit" name="action" value="undo">{% translate "Undo" %}</button>
+    {% else %}
+      <button class="btn btn-success btn-sm" type="submit" name="action" value="done">{% translate "Done" %}</button>
+      <a class="btn btn-outline-secondary btn-sm" href="{% url 'planner:session_edit' session.pk %}">{% translate "Edit" %}</a>
+    {% endif %}
+  </form>
+</li>

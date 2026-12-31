@@ -3,6 +3,7 @@ from django.shortcuts import redirect
 from django.views.generic import TemplateView
 
 from goals import selectors
+from planner.selectors import local_today, sessions_between
 
 
 class LandingView(TemplateView):
@@ -19,8 +20,10 @@ class HomeView(LoginRequiredMixin, TemplateView):
 
     def get_context_data(self, **kwargs):
         user = self.request.user
+        today = local_today(user)
         return super().get_context_data(
             goals=selectors.active_goals(user),
             daily_load=selectors.daily_load(user),
+            sessions=sessions_between(user, today, today),
             **kwargs,
         )

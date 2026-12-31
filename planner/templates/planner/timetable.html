@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Timetable" %} | StudyMate{% endblock %}
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">{% translate "Your timetable" %}</h1>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-outline-primary" href="{% url 'planner:session_add' %}">{% translate "Add a session" %}</a>
+      <form method="post" action="{% url 'planner:generate' %}">
+        {% csrf_token %}
+        <button class="btn btn-primary" type="submit">{% translate "Make my timetable" %}</button>
+      </form>
+    </div>
+  </div>
+  {% if needs_update %}
+    <div class="alert alert-info">{% translate "Your goals, topics or study time have changed. Make the timetable again to include everything. Finished sessions and the ones you changed stay." %}</div>
+  {% endif %}
+  {% if forecasts %}
+    <section class="mb-4" aria-labelledby="forecast-heading">
+      <h2 class="h5" id="forecast-heading">{% translate "Your goals" %}</h2>
+      <ul class="list-group">
+        {% for item in forecasts %}{% include "planner/_forecast.html" %}{% endfor %}
+      </ul>
+    </section>
+  {% else %}
+    <p>{% translate "You have no active goals. Create one to start learning." %} <a href="{% url 'goals:start' %}">{% translate "New goal" %}</a></p>
+  {% endif %}
+  <nav class="d-flex flex-wrap justify-content-between gap-2 mb-3" aria-label="{% translate 'Weeks' %}">
+    <a class="btn btn-outline-secondary btn-sm" href="{{ previous_url }}">← {% translate "Previous week" %}</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'planner:timetable' %}">{% translate "This week" %}</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ next_url }}">{% translate "Next week" %} →</a>
+  </nav>
+  {% for day in days %}
+    <section class="mb-3" aria-labelledby="day-{{ day.date|date:'Y-m-d' }}">
+      <h2 class="h6" id="day-{{ day.date|date:'Y-m-d' }}">
+        {{ day.date|date:"l, j F" }}
+        {% if day.is_today %}<span class="badge text-bg-primary">{% translate "Today" %}</span>{% endif %}
+        {% if day.sessions %}<span class="fw-normal {% if day.is_over_limit %}text-danger{% else %}text-body-secondary{% endif %}">{% blocktranslate with minutes=day.minutes limit=day.limit %}{{ minutes }} of {{ limit }} minutes{% endblocktranslate %}</span>{% endif %}
+      </h2>
+      {% if day.sessions %}
+        <ul class="list-group">{% for session in day.sessions %}{% include "planner/_session.html" %}{% endfor %}</ul>
+      {% else %}
+        <p class="text-body-secondary small mb-0">{% translate "No sessions" %}</p>
+      {% endif %}
+    </section>
+  {% endfor %}
+{% endblock %}

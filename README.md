@@ -5,7 +5,7 @@ A personal learning and growth platform, built with Django, Django REST Framewor
 - Requirements: [STUDYMATE_SRS.md](STUDYMATE_SRS.md)
 - Architecture decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-**Status:** Phase 3 of 14 (topics and syllabus).
+**Status:** Phase 4 of 14 (smart timetable).
 
 ## Run it locally
 
@@ -125,7 +125,22 @@ All paths start with `/api/v1/goals/` and need a login.
 
 `GET /api/v1/syllabus/templates/?q=python&category=coding` lists the published syllabi that match. Both filters are optional.
 
+## Timetable API
+
+All paths start with `/api/v1/timetable/` and need a login. Dates and times you send are in the user's timezone; answers use UTC offsets.
+
+| Method | Path | Body |
+| --- | --- | --- |
+| GET | `?first=2027-01-04&days=7` (both optional) | |
+| POST | `generate/` | |
+| POST | `sessions/` | `topic`, `date`, `start_time`, `minutes` |
+| GET, PUT, DELETE | `sessions/<id>/` | For PUT, `date`, `start_time`, `minutes` |
+| POST | `sessions/<id>/done/` | `done`: true or false |
+
 ## Known limitations
+
+- Missed sessions stay in the timetable without a special mark until Phase 5. Making the timetable again plans their topics anew.
+- A timetable covers up to one year. For longer goals, make it again later.
 
 - Ready syllabi cover the subjects in the starter library. For anything else, users add their own topics.
 - Some messages that come from Django REST Framework or the admin site may stay in English.

@@ -7,6 +7,18 @@
     <a class="btn btn-primary" href="{% url 'goals:start' %}">{% translate "New goal" %}</a>
   </div>
   {% include "goals/_load_warning.html" %}
+  <section class="mb-4" aria-labelledby="today-heading">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="h5 mb-0" id="today-heading">{% translate "Today" %}</h2>
+      <a href="{% url 'planner:timetable' %}">{% translate "Full timetable" %}</a>
+    </div>
+    {% if sessions %}
+      <ul class="list-group">{% for session in sessions %}{% include "planner/_session.html" with origin="dashboard" %}{% endfor %}</ul>
+    {% else %}
+      <p class="mb-0">{% translate "No sessions today." %}</p>
+    {% endif %}
+  </section>
+  <h2 class="h5">{% translate "Your goals" %}</h2>
   <div class="row g-3">
     {% for goal in goals %}
       <div class="col-md-6 col-lg-4">{% include "goals/_card.html" %}</div>

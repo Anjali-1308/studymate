@@ -14,6 +14,10 @@
 - Applying a syllabus copies its topics into the goal. Learners change their copy; the shared syllabus stays the same.
 - Exam syllabi share topics such as Percentage, so one lesson will serve several exams.
 - Starter syllabi load unpublished. Exam and school lists cannot be published in bulk until an administrator marks them as checked.
+- Sessions last at most 15 minutes, with a 5-minute break. Breaks do not count as study time.
+- A finished topic is revised after 2 and 7 days, for 15 minutes each, but not after the target date.
+- The scheduling rules are plain Python in `planner/scheduler.py`, without Django.
+- The generator never exceeds the daily limit. A manual change may, after a warning.
 - AI-written syllabi are postponed. The Gemini API terms exclude services that people under 18 are likely to use.
 - `SyllabusRequest` counts searches without a result. It stores no user.
 - Profile pictures are private and served only by a view to their owner. Nginx must not serve the `media` folder publicly.

@@ -1,0 +1,19 @@
+from django.contrib import admin
+
+from .models import StudySession
+
+
+@admin.register(StudySession)
+class StudySessionAdmin(admin.ModelAdmin):
+    """For support only: administrators can look, but timetables belong to their users."""
+
+    list_display = ("starts_at", "user", "topic", "kind", "minutes", "status", "is_locked")
+    list_filter = ("status", "kind")
+    search_fields = ("user__email", "topic__title")
+    list_select_related = ("user", "topic")
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False

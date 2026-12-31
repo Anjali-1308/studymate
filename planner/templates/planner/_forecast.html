@@ -1,0 +1,20 @@
+{% load i18n %}
+<li class="list-group-item">
+  <div class="fw-semibold text-break"><a href="{% url 'goals:detail' item.goal.pk %}">{{ item.goal.title }}</a></div>
+  {% if item.state == "no_topics" %}
+    <div>{% translate "This goal has no topics yet." %}</div>
+  {% elif item.state == "done" %}
+    <div class="text-success">{% translate "All study for this goal is done." %}</div>
+  {% elif item.state == "not_planned" %}
+    <div>{% translate "Not in the timetable yet." %}</div>
+  {% else %}
+    <div>{% blocktranslate with date=item.finish_date|date:"j F Y" target=item.goal.target_date|date:"j F Y" %}Expected finish: {{ date }}. Target: {{ target }}.{% endblocktranslate %}</div>
+  {% endif %}
+  {% if item.state == "late" or item.state == "incomplete" %}
+    <div class="alert alert-warning mt-2 mb-0">
+      {% if item.state == "late" %}{% translate "At this pace you will miss the target date." %}{% else %}{% translate "Some of the work does not fit in the timetable." %}{% endif %}
+      {% if item.needed_per_day %}{% blocktranslate with needed=item.needed_per_day current=item.goal.daily_minutes %}You need about {{ needed }} minutes on each study day; this goal has {{ current }}.{% endblocktranslate %}{% endif %}
+      {% translate "Give the goal more time, choose a later date, or remove some topics." %}
+    </div>
+  {% endif %}
+</li>
